@@ -10,3 +10,24 @@ if(location.pathname.endsWith('/')||location.pathname.endsWith('index.html')){co
 })();
 
 (()=>{const stage=document.querySelector('.mk-showcase');if(!stage)return;const orbit=document.createElement('div');orbit.className='mk-art-orbit';orbit.setAttribute('aria-hidden','true');for(let i=0;i<3;i++){const ring=document.createElement('i');ring.className='mk-art-ring';orbit.append(ring)}stage.prepend(orbit);})();
+
+/* 2026-12-16 / 制作見本 */
+(()=>{
+ const stage=document.querySelector('html[lang=ja] .mk-showcase');
+ if(!stage)return;
+ const links=[...stage.querySelectorAll('a')].filter(a=>a.querySelector('img'));
+ if(links.length!==3)return;
+ const names=['会社ホームページ','多言語メニュー','会社案内'];
+ const gallery=document.createElement('figure');
+ gallery.className='atelier';
+ gallery.innerHTML='<div class="atelier-scene"><div class="atelier-light"></div><div class="atelier-prints"></div></div><div class="atelier-controls"><span class="atelier-count"></span><a class="atelier-title"></a><button aria-label="前の制作見本">←</button><button aria-label="次の制作見本">→</button><button aria-label="自動切り替えを停止">Ⅱ</button></div><figcaption>掲載している制作物は架空の会社・店舗の見本です。</figcaption>';
+ const prints=gallery.querySelector('.atelier-prints');
+ links.forEach((a,i)=>{const img=a.querySelector('img');img.loading='eager';a.replaceChildren(img);a.className='atelier-print';a.setAttribute('aria-label',names[i]+'の見本を見る');prints.append(a)});
+ const [prev,next,pause]=gallery.querySelectorAll('button'),title=gallery.querySelector('.atelier-title');
+ const reduced=matchMedia('(prefers-reduced-motion: reduce)');
+ let index=0,playing=!reduced.matches,timer;
+ function show(n){index=(n+3)%3;links.forEach((a,i)=>{a.classList.toggle('shown',i===index);a.inert=i!==index;a.setAttribute('aria-hidden',String(i!==index))});title.textContent=names[index]+' ↗';title.href=links[index].href;gallery.querySelector('.atelier-count').textContent='0'+(index+1)+'  /  03'}
+ function play(on){clearInterval(timer);playing=on;gallery.classList.toggle('still',!on);pause.textContent=on?'Ⅱ':'▷';pause.setAttribute('aria-label',on?'自動切り替えを停止':'自動切り替えを開始');if(on)timer=setInterval(()=>{if(!document.hidden&&!prints.matches(':hover')&&!prints.contains(document.activeElement)&&document.activeElement!==title)show(index+1)},7500)}
+ prev.onclick=()=>{play(false);show(index-1)};next.onclick=()=>{play(false);show(index+1)};pause.onclick=()=>play(!playing);
+ reduced.addEventListener('change',()=>play(!reduced.matches));show(0);play(playing);stage.replaceWith(gallery);
+})();
