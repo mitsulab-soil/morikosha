@@ -11,13 +11,13 @@ if(location.pathname.endsWith('/')||location.pathname.endsWith('index.html')){co
 
 (()=>{const stage=document.querySelector('.mk-showcase');if(!stage)return;const orbit=document.createElement('div');orbit.className='mk-art-orbit';orbit.setAttribute('aria-hidden','true');for(let i=0;i<3;i++){const ring=document.createElement('i');ring.className='mk-art-ring';orbit.append(ring)}stage.prepend(orbit);})();
 
-/* Folded paper sculpture */
+/* Glass knot */
 (()=>{
  const old=document.querySelector('html[lang=ja] .mk-showcase');
  if(!old)return;
  const art=document.createElement('figure');
  art.className='fold';
- art.innerHTML='<div class="fold-space"><canvas role="img" aria-label="白と深緑の紙が螺旋状に重なり、金の縁が光を受けて回る立体作品"></canvas></div><figcaption><span>紙のかたち　<i>ORI</i></span><button type="button">動きを止める</button></figcaption><nav aria-label="制作見本"><a href="website.html#works">ホームページ ↗</a><a href="menu/mihon.html#gin">メニュー ↗</a><a href="annai.html">会社案内 ↗</a></nav>';
+ art.innerHTML='<div class="fold-space"><canvas role="img" aria-label="透明な青緑のガラスと金の糸が三つの輪を結ぶ立体作品"></canvas></div><figcaption><span>結び　<i>MUSUBI</i></span><button type="button">動きを止める</button></figcaption><nav aria-label="制作見本"><a href="website.html#works">ホームページ ↗</a><a href="menu/mihon.html#gin">メニュー ↗</a><a href="annai.html">会社案内 ↗</a></nav>';
  const canvas=art.querySelector('canvas'),ctx=canvas.getContext('2d'),button=art.querySelector('button');
  if(!ctx)return;
  old.replaceWith(art);
@@ -25,41 +25,41 @@ if(location.pathname.endsWith('/')||location.pathname.endsWith('index.html')){co
  let phase=0,last=0,frame=0,active=true,paused=media.matches,x=0,y=0,tx=0,ty=0;
  function draw(){
  const w=canvas.width;ctx.setTransform(w/1000,0,0,w/1000,0,0);ctx.clearRect(0,0,1000,1000);
- ctx.save();ctx.translate(505,896);ctx.scale(1,.14);
- const shadow=ctx.createRadialGradient(0,0,0,0,0,365);shadow.addColorStop(0,'#34291542');shadow.addColorStop(.55,'#4434211c');shadow.addColorStop(1,'#44342100');ctx.fillStyle=shadow;ctx.fillRect(-370,-370,740,740);ctx.restore();
- const a=.63+.17*sin(phase*.53)+y,b=-.31+.16*cos(phase*.41)+x;
- function project(X,Y,Z){
- let u=X*cos(b)-Z*sin(b),v=Z*cos(b)+X*sin(b),h=Y*cos(a)-v*sin(a),z=v*cos(a)+Y*sin(a),k=1650/(1850-z);
- return [500+(u*.94+h*.342)*k,474+(h*.94-u*.342)*k,z]
+ const a=.32*sin(phase*.61)+y,b=.52*sin(phase*.46)+x,c=.24+phase*.095;
+ const ca=cos(a),sa=sin(a),cb=cos(b),sb=sin(b),cc=cos(c),sc=sin(c);
+ function point(t){
+ const r=250+93*cos(3*t),X=r*cos(2*t),Y=r*sin(2*t),Z=154*sin(3*t);
+ const u=X*cb-Z*sb,v=X*sb+Z*cb,h=Y*ca-v*sa,z=Y*sa+v*ca,k=1800/(1900-z);
+ return [500+(u*cc-h*sc)*k,465+(h*cc+u*sc)*k,z,k*(77+19*sin(3*t+.5*phase))];
  }
- const sheets=[],N=130;
- for(let i=0;i<N;i++){
- const t=TAU*i/N+phase*.115,twist=t*2+phase*.29+.3*sin(t*2+phase*.3),ct=cos(t),st=sin(t);
- function point(u,v){
- const r=277+u*cos(twist)-v*sin(twist),z=u*sin(twist)+v*cos(twist)+46*sin(2*t+phase*.31);
- const sweep=.34*u+.1*v+18*sin(u/83);
- return project(r*ct-sweep*st,r*st+sweep*ct,z)
- }
- const q=[point(-151,-68),point(151,-68),point(151,68),point(-151,68)];
- const l=.5+.5*cos(t*2+phase*.37-.8),gold=i%17===0;
- const green=Math.min(1,Math.max(0,(sin(t*1+phase*.21+.8)+.32)*1.6));
- const tone=(shade)=>'rgb('+[0,1,2].map(j=>Math.round(((1-green)*[249,243,223][j]+green*[41,90,80][j])*(.69+.31*l)*shade)).join(',')+')';
- sheets.push({q,z:point(0,0)[2],tone,gold,green});
- }
- sheets.sort((a,b)=>a.z-b.z);
- for(const {q,tone,gold,green} of sheets){
- const [A,B,C,D]=q;
- ctx.beginPath();ctx.moveTo(A[0],A[1]);for(const p of [B,C,D])ctx.lineTo(p[0],p[1]);ctx.closePath();
- const g=ctx.createLinearGradient(A[0],A[1],C[0],C[1]);
- g.addColorStop(0,tone(.66));g.addColorStop(.43,tone(.93));g.addColorStop(.76,tone(1.04));g.addColorStop(1,tone(.84));
- ctx.fillStyle=g;ctx.fill();ctx.lineWidth=gold?2.6:1.05;ctx.strokeStyle=gold?'#cda357':green>.65?'#b8cbb58c':'#72644878';ctx.stroke();
- ctx.beginPath();ctx.moveTo(A[0],A[1]);ctx.lineTo(C[0],C[1]);ctx.lineTo(D[0],D[1]);ctx.fillStyle='#1a1e1914';ctx.fill();
- ctx.beginPath();ctx.moveTo(B[0],B[1]);ctx.lineTo(C[0],C[1]);ctx.lineWidth=gold?3:1.65;ctx.strokeStyle=gold?'#f5d491':'#fffbe0b0';ctx.stroke();
+ ctx.save();ctx.translate(510,898);ctx.scale(1,.095);
+ let shadow=ctx.createRadialGradient(0,0,0,0,0,370);shadow.addColorStop(0,'#24575543');shadow.addColorStop(1,'#24575500');ctx.fillStyle=shadow;ctx.fillRect(-370,-370,740,740);ctx.restore();
+ const N=360,P=Array.from({length:N},(_,i)=>point(TAU*i/N));
+ const sections=P.map(([u,v,z,r],i)=>{
+ const l=P[(i+N-1)%N],h=P[(i+1)%N],angle=Math.atan2(h[1]-l[1],h[0]-l[0]),dx=-sin(angle)*r,dy=cos(angle)*r;
+ return {u,v,z,dx,dy,angle};
+ });
+ const list=sections.map((p,i)=>({p,q:sections[(i+1)%N],i})).sort((a,b)=>a.p.z-b.p.z);
+ for(const {p,q,i} of list){
+ const {u,v,z,dx,dy,angle}=p;
+ const light=.5+.5*cos(angle*2-phase*.32),shine=.5+.5*sin(angle*3+phase*.63);
+ const gradient=ctx.createLinearGradient(u-dx,v-dy,u+dx,v+dy);
+ const stops=[[0,'#173d41ed'],[.022,'#507b7e'],[.047,'#eeffff'],[.066,'#98c6c9cb'],[.11,'#31565cde'],[.19,'#91c7c9a8'],[.34,'#edfffcb0'],[.51,'#d5eae87a'],[.67,'#77aaad80'],[.81,'#416e76ad'],[.89,'#16383de0'],[.92,'#d3ae72'],[.94,'#fffce7'],[.967,'#72979b'],[1,'#203b41']];
+ for(const [t,color] of stops)gradient.addColorStop(t,color);
+ const sx=cos(angle)*.8,sy=sin(angle)*.8;
+ ctx.beginPath();ctx.moveTo(u-dx-sx,v-dy-sy);ctx.lineTo(q.u-q.dx+sx,q.v-q.dy+sy);ctx.lineTo(q.u+q.dx+sx,q.v+q.dy+sy);ctx.lineTo(u+dx-sx,v+dy-sy);ctx.closePath();
+ ctx.fillStyle=gradient;ctx.fill();ctx.fillStyle='rgba(8,45,55,'+Math.max(0,.19-light*.19-z*.00046)+')';ctx.fill();
+ const line=(k,k2,width,color)=>{ctx.beginPath();ctx.moveTo(u+dx*k,v+dy*k);ctx.lineTo(q.u+q.dx*k2,q.v+q.dy*k2);ctx.strokeStyle=color;ctx.lineWidth=width;ctx.stroke()};
+ const fil=j=>.64*sin(TAU*j/N*5+phase*.68);
+ line(fil(i),fil(i+1),2.2,'rgba(255,255,255,.87)');
+ line(fil(i)-.055,fil(i+1)-.055,1.3,'#99733d99');
+ line(-.68,-.68,1+shine*7,'rgba(255,255,255,'+(.16+shine*.76)+')');
+ line(.61,.61,1.2,'#ffffffce');
  }
  }
  function tick(now){frame=0;if(paused||!active||document.hidden)return;if(now-last>32){phase+=Math.min(.07,(now-last)/1000)*.55;last=now;x+=(tx-x)*.08;y+=(ty-y)*.08;draw()}frame=requestAnimationFrame(tick)}
  function sync(){cancelAnimationFrame(frame);button.textContent=paused?'動かす':'動きを止める';button.setAttribute('aria-pressed',String(paused));if(!paused&&active&&!document.hidden)frame=requestAnimationFrame(tick)}
- function size(){canvas.width=canvas.height=Math.min(1650,Math.round(canvas.clientWidth*Math.min(2,devicePixelRatio||1)));draw()}
+ function size(){canvas.width=canvas.height=Math.min(1400,Math.round(canvas.clientWidth*Math.min(2,devicePixelRatio||1)));draw()}
  size();new ResizeObserver(size).observe(canvas);
  new IntersectionObserver(([e])=>{active=e.isIntersecting;sync()}).observe(canvas);
  canvas.onpointermove=e=>{if(e.pointerType==='mouse'){const r=canvas.getBoundingClientRect();tx=((e.clientX-r.left)/r.width-.5)*.75;ty=((e.clientY-r.top)/r.height-.5)*.65}};
