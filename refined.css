@@ -260,3 +260,50 @@ html{scroll-padding-top:96px}
 .mk-artband figcaption{color:#6b665c}
 /* 12周目：5案を同じ大きさに（2段目は中央寄せ） */
 @media(min-width:1100px){.mk-designs>*{grid-column:span 2!important}.mk-designs>:nth-child(4){grid-column:2/span 2!important}.mk-designs>:nth-child(5){grid-column:4/span 2!important}}
+
+/* 2026-12-16 / 杜工舎 */
+html body.mk-shell{--ink:#192e29;--rule:#cfcabf;--muted:#515d56;background-color:#faf9f5!important;background-image:linear-gradient(#faf9f5ad,#faf9f5ad),url(assets/site/washi-photo.jpg)!important}
+body.mk-shell .mk-header{background:#faf9f5f5!important;border-bottom:1px solid #dcd8ce!important;box-shadow:none!important}
+.mk-shell .mk-hero{grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr)!important;gap:5%!important;align-items:center;padding:clamp(44px,5vw,90px) 5.5%!important}
+.mk-shell .mk-hero h1{font:500 clamp(38px,4.3vw,73px)/1.53 var(--serif)!important;letter-spacing:.055em!important;margin:22px 0 28px!important}
+.mk-shell .mk-hero .mk-lead{font-size:clamp(14px,1.07vw,17px)!important;line-height:2!important;margin:0 0 10px!important}
+.mk-shell .mk-hero .mk-hero-pricebox{border:0!important;border-top:1px solid #b8ac90!important;background:none!important;padding:18px 0 0!important;margin:30px 0 0!important;box-shadow:none!important}
+.mk-shell .mk-hero .mk-hero-price{font:500 17px/1.8 var(--serif)!important;margin:0 0 8px!important}
+.mk-shell .mk-hero .mk-hero-notes{font:400 13px/1.9 var(--sans)!important}
+.mk-shell .mk-hero .mk-hero-notes span{display:block}
+.mk-shell .mk-hero .mk-eyebrow,.mk-shell .mk-heading .mk-eyebrow,.mk-shell .mk-subhero .mk-eyebrow{display:flex;align-items:center;gap:15px;font:500 11px/1.7 var(--sans)!important;letter-spacing:.17em!important;color:#76603a!important}
+.mk-shell .mk-eyebrow:before{content:'';width:28px;height:1px;background:#ae915f;display:inline-block;vertical-align:middle}
+.mk-shell .mk-button,.mk-shell .mk-nav .mk-nav-contact{background:#19372f!important;border:1px solid #19372f!important;color:#fff!important;box-shadow:none!important;border-radius:2px!important;transition:background .3s}
+.mk-shell .mk-button:hover,.mk-shell .mk-nav .mk-nav-contact:hover{background:#385548!important}
+.mk-shell .mk-section:before{display:none!important}
+.mk-shell .mk-section,.mk-shell .mk-subhero{border-color:#b7ab925c!important}
+.mk-shell .mk-service figure,.mk-shell .mk-design img{background:#eeeae1!important;border:0!important;outline:0!important}
+.mk-shell .mk-services .mk-service figure img,.mk-shell .mk-subhero figure img,.mk-shell .mk-designs .mk-design img{outline:none!important;box-shadow:0 9px 25px #29251914!important}
+.mk-shell .mk-services .mk-service{border-top:1px solid #b4a58b!important}
+.mk-shell .mk-service h3,.mk-shell .mk-section h2{font-family:var(--serif)!important;font-weight:500!important;letter-spacing:.065em!important}
+.mk-shell .mk-cta{background:#e8ebe4!important;border:0!important}
+.atelier{width:100%;min-width:0;margin:0;position:relative}
+.atelier-scene{position:relative;isolation:isolate;aspect-ratio:1/1.04;background:#30352d url(preview/img/sk-washitsu.jpg) center/cover;overflow:hidden;display:grid;place-items:center}
+.atelier-scene:before{content:'';position:absolute;inset:0;background:linear-gradient(125deg,#151d1666,#2720161f 54%,#110f09a6);backdrop-filter:blur(2px);z-index:-1}
+.atelier-scene:after{content:'';position:absolute;inset:15px;border:1px solid #f8e2ae62;pointer-events:none}
+.atelier-light{position:absolute;width:82%;aspect-ratio:1;border:1px solid #eed7a3ad;border-radius:50%;transform:rotateX(24deg);animation:halo 21s ease-in-out infinite alternate;pointer-events:none}
+.atelier-light:after{content:'';position:absolute;inset:-7px;border:1px solid #ffedc540;border-radius:50%}
+@keyframes halo{to{transform:perspective(900px) rotateX(-12deg) rotateY(32deg) rotateZ(25deg)}}
+.atelier.still .atelier-light{animation-play-state:paused}
+.atelier-prints{position:absolute;inset:0;perspective:1050px}
+.atelier-print{position:absolute;inset:12% 9%;display:flex;align-items:center;justify-content:center;opacity:0;transform:translateY(8px) rotateY(13deg);transition:opacity .6s,transform 1.25s cubic-bezier(.19,1,.22,1);pointer-events:none}
+.atelier-print.shown{opacity:1;transform:rotateY(-5deg) rotateZ(-2deg);pointer-events:auto;z-index:1}
+.atelier-print.shown:hover{transform:none}
+.mk-shell .mk-hero .atelier-print img{display:block;width:auto!important;height:auto!important;max-width:100%!important;max-height:100%!important;object-fit:contain!important;box-shadow:0 20px 38px #0b090679,0 0 0 1px #ffffff38!important;outline:none!important}
+.atelier-controls{display:flex;align-items:center;gap:8px;padding:14px 0;border-bottom:1px solid #c9bfab}
+.atelier-count{font:italic 15px Georgia,serif;letter-spacing:.08em;color:#806636;margin-right:8px}
+.atelier-title{font:500 17px var(--serif);text-decoration:none;margin-right:auto}
+.atelier-controls button{height:44px;width:44px;border:1px solid #bdb6a5;background:transparent;border-radius:50%;color:#233e35;font-size:17px;padding:0}
+.atelier-controls button:hover{background:#203c32;color:white}
+.atelier figcaption{font:12px/1.8 var(--sans);color:#68655a;margin-top:12px}
+@media(max-width:1000px){.atelier-count{display:none}.atelier-title{font-size:15px}.atelier-controls{gap:5px}}
+@media(max-width:800px){.mk-shell .mk-hero{display:flex!important;flex-direction:column;align-items:stretch;padding:40px 6% 56px!important;gap:32px!important}.mk-shell .mk-hero h1{font-size:clamp(30px,9.6vw,50px)!important}.atelier-scene{aspect-ratio:1.05}.mk-shell .mk-hero .mk-hero-notes{font-size:14px!important}.atelier-controls button{font-size:15px}.mk-shell .mk-hero .mk-eyebrow{font-size:10px!important}}
+@media(max-width:360px){.atelier-title{font-size:13px}}
+@media(prefers-reduced-motion:reduce){.atelier-light{animation:none!important}.atelier-print{transition:none!important}}
+
+@media(max-width:640px){.mk-shell .mk-facts small{max-width:none;flex-shrink:0;font-size:12px!important}.mk-shell .mk-facts div{gap:8px;flex-wrap:wrap}.mk-shell .mk-facts strong{margin-left:auto}}
