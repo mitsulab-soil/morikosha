@@ -453,4 +453,6 @@ html[lang=en] body.mk-shell{letter-spacing:.015em}
 .mk-shell .mk-cta{background:linear-gradient(120deg,#e3efec,#f8f6ee 60%,#f1e8d4)!important}
 .mk-shell .mk-eyebrow:before{background:linear-gradient(90deg,#ae915f,rgba(174,145,95,.15))!important}
 @media(max-width:800px){.sumi canvas{opacity:.7;-webkit-mask-image:linear-gradient(180deg,#000,rgba(0,0,0,.35) 75%);mask-image:linear-gradient(180deg,#000,rgba(0,0,0,.35) 75%)}.mk-shell .mk-hero .mk-hero-pricebox{padding:20px 18px 12px!important}}
+/* 見本の写真に重なる立体は外した（2026-12-20）。写真を枠いっぱいに */
+.mk-shell .mk-subhero .ms-product img{max-width:100%!important;margin:0 0 18px!important}
 /* ══ 2026-12-20 ここまで ══ */
