@@ -424,4 +424,33 @@ html[lang=en] body.mk-shell{letter-spacing:.015em}
 .mk-shell .mk-hero .mk-hero-notes span{position:relative;padding-left:18px;font-weight:400!important;color:#4a463e}
 .mk-shell .mk-hero .mk-hero-notes span:before{content:'';position:absolute;left:0;top:.82em;width:9px;height:1px;background:#ae915f}
 .mk-shell .mk-hero-youi{margin-top:6px;font-size:13.5px!important;letter-spacing:.06em}
+/* ── 透明感・グラデーション・生成アート（墨流し）。外すときは、ここから「ここまで」の手前までと refined.js の末尾の塊を消す ── */
+.mk-shell .mk-cta{position:relative;isolation:isolate;overflow:hidden}
+.sumi{position:absolute;inset:0;z-index:-1;overflow:hidden;pointer-events:none}
+.sumi canvas{position:absolute;inset:0;width:100%;height:100%;-webkit-mask-image:linear-gradient(90deg,rgba(0,0,0,.3),#000 58%);mask-image:linear-gradient(90deg,rgba(0,0,0,.3),#000 58%)}
+.sumi:before{content:"";position:absolute;inset:-18%;background:radial-gradient(36% 40% at 68% 36%,rgba(150,210,201,.5),transparent 70%),radial-gradient(28% 34% at 88% 68%,rgba(228,203,152,.36),transparent 70%),radial-gradient(32% 38% at 50% 82%,rgba(188,212,232,.34),transparent 70%),radial-gradient(26% 30% at 22% 12%,rgba(214,232,226,.5),transparent 70%);filter:blur(34px);animation:sumi-drift 28s ease-in-out infinite alternate;will-change:transform}
+@keyframes sumi-drift{to{transform:translate3d(-4%,3%,0) rotate(7deg) scale(1.09)}}
+.ms-still .sumi:before{animation:none}
+@media(prefers-reduced-motion:reduce){.sumi:before{animation:none}}
+.mk-shell .mk-cta .sumi canvas{-webkit-mask-image:linear-gradient(90deg,transparent 12%,#000 70%);mask-image:linear-gradient(90deg,transparent 12%,#000 70%)}
+.mk-shell .mk-subhero{overflow:clip}
+/* 頭の帯：すりガラス */
+.mk-shell .mk-header{background:linear-gradient(180deg,rgba(250,249,245,.82),rgba(247,246,241,.64))!important;-webkit-backdrop-filter:blur(18px) saturate(1.35);backdrop-filter:blur(18px) saturate(1.35);border-bottom-color:rgba(190,196,180,.5)!important}
+/* 見出しと番号：墨から青磁、金へ */
+@supports ((-webkit-background-clip:text) or (background-clip:text)){
+.mk-shell .mk-hero h1 span,.mk-shell .mk-subhero h1{background:linear-gradient(98deg,#15302c 18%,#27635c 68%,#7d6c45 112%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:transparent;padding-bottom:.08em}
+.mk-shell .mk-steps span{background:linear-gradient(120deg,#2f6f67,#b08e54);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;display:inline-block;padding-right:.15em}
+.mk-shell .mk-hero-price b{background:linear-gradient(100deg,#15302c,#2c6a62);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+}
+/* 釦：深い緑のグラデーション */
+.mk-shell .mk-button:not(.light),.mk-shell .mk-nav .mk-nav-contact{background:linear-gradient(115deg,#14302c 0%,#1f4a44 48%,#2f6b63 100%)!important;background-size:180% 100%!important;background-position:0 0!important;border-color:transparent!important;box-shadow:0 14px 30px -16px rgba(20,60,54,.55),inset 0 1px 0 rgba(255,255,255,.14)!important;transition:background-position .6s cubic-bezier(.2,.7,.2,1),transform .3s,box-shadow .3s!important}
+@media(hover:hover){.mk-shell .mk-button:not(.light):hover,.mk-shell .mk-nav .mk-nav-contact:hover{background-position:100% 0!important;box-shadow:0 18px 34px -16px rgba(20,60,54,.6),inset 0 1px 0 rgba(255,255,255,.2)!important}}
+/* ガラスの板：扉の料金・3つの要点・仕事の札 */
+.mk-shell .mk-hero .mk-hero-pricebox{border:1px solid rgba(255,255,255,.85)!important;background:linear-gradient(135deg,rgba(255,255,255,.62),rgba(255,255,255,.26))!important;-webkit-backdrop-filter:blur(10px) saturate(1.2);backdrop-filter:blur(10px) saturate(1.2);padding:22px 24px 14px!important;max-width:37em!important;box-shadow:0 24px 50px -34px rgba(24,66,60,.45),inset 0 0 0 1px rgba(176,160,124,.16)!important}
+.mk-shell .mk-facts{background:linear-gradient(90deg,rgba(255,255,255,.7),rgba(226,241,237,.5) 55%,rgba(246,238,220,.5))!important;-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}
+.mk-shell .mk-service figure{background:linear-gradient(140deg,rgba(210,233,228,.8),rgba(250,247,238,.75) 52%,rgba(234,222,196,.6))!important;border:1px solid rgba(255,255,255,.9)!important;box-shadow:inset 0 0 0 1px rgba(176,160,124,.16),0 30px 56px -38px rgba(24,66,60,.5)}
+.mk-shell .mk-service figure:after{content:"";position:absolute;inset:0;background:linear-gradient(115deg,rgba(255,255,255,.42),transparent 38%);pointer-events:none}
+.mk-shell .mk-cta{background:linear-gradient(120deg,#e3efec,#f8f6ee 60%,#f1e8d4)!important}
+.mk-shell .mk-eyebrow:before{background:linear-gradient(90deg,#ae915f,rgba(174,145,95,.15))!important}
+@media(max-width:800px){.sumi canvas{opacity:.7;-webkit-mask-image:linear-gradient(180deg,#000,rgba(0,0,0,.35) 75%);mask-image:linear-gradient(180deg,#000,rgba(0,0,0,.35) 75%)}.mk-shell .mk-hero .mk-hero-pricebox{padding:20px 18px 12px!important}}
 /* ══ 2026-12-20 ここまで ══ */
