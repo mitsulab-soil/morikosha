@@ -94,3 +94,51 @@ if(location.pathname.endsWith('/')||location.pathname.endsWith('index.html')){co
  main.querySelectorAll('.mk-service,.mk-heading,.mk-design,.mk-steps article,.mk-two>div,.mk-comparison figure,.legacy-content .lede,.legacy-content .mn5 li,.legacy-content .mn-h,.legacy-content .pr-row,.legacy-content .qa,.mk-faq details,.mk-story-text,.mk-cta>div').forEach(el=>{el.classList.add('ms-enter');io.observe(el)});
  state();
 })();
+
+/* 2026-12-20 墨流し：等高線で描く生成アート（扉・各ページの頭・相談の帯の背景）。動きを止める／動きを減らす設定に従う */
+(()=>{
+ const root=document.documentElement,reduced=matchMedia('(prefers-reduced-motion: reduce)');
+ const hosts=[...document.querySelectorAll('.mk-hero,.mk-subhero,.mk-cta')];
+ if(!hosts.length||!('IntersectionObserver'in window))return;
+ const scenes=hosts.map((host,i)=>{
+  const wrap=document.createElement('div');wrap.className='sumi';wrap.setAttribute('aria-hidden','true');
+  const c=document.createElement('canvas');wrap.appendChild(c);host.appendChild(wrap);
+  const o={host,c,ctx:c.getContext('2d'),seed:i*2.7+location.pathname.length%7,vis:false,w:0,h:0,mx:-9,my:-9,tx:-9,ty:-9,drawn:false};
+  host.addEventListener('pointermove',e=>{if(e.pointerType==='touch')return;const r=host.getBoundingClientRect();o.tx=(e.clientX-r.left)/330;o.ty=(e.clientY-r.top)/330},{passive:true});
+  host.addEventListener('pointerleave',()=>{o.tx=o.ty=-9},{passive:true});
+  return o;
+ });
+ const LV=17,LO=-2.4,ST=4.8/(LV-1);
+ function size(o){const r=o.host.getBoundingClientRect(),d=Math.min(devicePixelRatio||1,2);o.w=Math.round(r.width);o.h=Math.round(r.height);o.c.width=o.w*d;o.c.height=o.h*d;o.ctx.setTransform(d,0,0,d,0,0);o.drawn=false}
+ function paint(o,t){
+  const{ctx,w,h,seed:s}=o;if(!w||!h)return;
+  o.mx+=(o.tx-o.mx)*.08;o.my+=(o.ty-o.my)*.08;
+  const cs=w<700?10:12,nx=Math.ceil(w/cs)+1,ny=Math.ceil(h/cs)+1,f=o.f&&o.f.length===nx*ny?o.f:(o.f=new Float32Array(nx*ny));
+  for(let j=0;j<ny;j++){const y=j*cs/330;for(let i=0;i<nx;i++){const x=i*cs/330;
+   let v=Math.sin(x*1.3+t*.11+1.7*Math.sin(y*.9-t*.07+s))+Math.sin(y*1.7-t*.09+1.5*Math.sin(x*.8+t*.05+s*2))+.6*Math.sin((x+y)*2.1+t*.13+s);
+   const dx=x-o.mx,dy=y-o.my,d2=dx*dx+dy*dy;if(d2<1.2)v+=1.1*Math.exp(-d2*7);
+   f[j*nx+i]=v}}
+  ctx.clearRect(0,0,w,h);ctx.lineWidth=1;ctx.lineCap='round';
+  for(let l=0;l<LV;l++){
+   const L=LO+l*ST,gold=l%4===2;ctx.beginPath();
+   for(let j=0;j<ny-1;j++)for(let i=0;i<nx-1;i++){
+    const a=f[j*nx+i],b=f[j*nx+i+1],c=f[(j+1)*nx+i+1],d=f[(j+1)*nx+i];
+    const k=(a>L?8:0)|(b>L?4:0)|(c>L?2:0)|(d>L?1:0);if(k===0||k===15)continue;
+    const x0=i*cs,y0=j*cs,T=[x0+cs*(L-a)/(b-a),y0],R=[x0+cs,y0+cs*(L-b)/(c-b)],B=[x0+cs*(L-d)/(c-d),y0+cs],Lf=[x0,y0+cs*(L-a)/(d-a)];
+    const seg=(p,q)=>{ctx.moveTo(p[0],p[1]);ctx.lineTo(q[0],q[1])};
+    switch(k){case 1:case 14:seg(Lf,B);break;case 2:case 13:seg(B,R);break;case 3:case 12:seg(Lf,R);break;case 4:case 11:seg(T,R);break;case 6:case 9:seg(T,B);break;case 7:case 8:seg(Lf,T);break;case 5:seg(Lf,T);seg(B,R);break;case 10:seg(Lf,B);seg(T,R);break}
+   }
+   ctx.strokeStyle=gold?'rgba(176,142,84,.46)':'rgba(38,104,97,.22)';ctx.stroke();
+  }
+  o.drawn=true;
+ }
+ let raf=0,last=0;const t0=performance.now();
+ const still=()=>reduced.matches||root.classList.contains('ms-still');
+ function loop(now){raf=0;if(document.hidden)return;if(now-last>=50){last=now;const t=(now-t0)*.001*1.6;scenes.forEach(o=>{if(o.vis&&(!still()||!o.drawn))paint(o,still()?8:t)})}if(!still()&&scenes.some(o=>o.vis))raf=requestAnimationFrame(loop)}
+ const kick=()=>{if(!raf)raf=requestAnimationFrame(loop)};
+ const io=new IntersectionObserver(es=>{es.forEach(e=>{const o=scenes.find(x=>x.host===e.target);o.vis=e.isIntersecting});kick()},{rootMargin:'80px'});
+ const ro='ResizeObserver'in window?new ResizeObserver(es=>{es.forEach(e=>{const o=scenes.find(x=>x.host===e.target);if(o){size(o);if(o.vis&&still())paint(o,8)}});kick()}):null;
+ scenes.forEach(o=>{size(o);io.observe(o.host);if(ro)ro.observe(o.host)});
+ new MutationObserver(kick).observe(root,{attributes:true,attributeFilter:['class']});
+ document.addEventListener('visibilitychange',kick);reduced.addEventListener('change',kick);
+})();
