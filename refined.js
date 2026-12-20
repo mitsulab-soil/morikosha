@@ -82,7 +82,7 @@ if(location.pathname.endsWith('/')||location.pathname.endsWith('index.html')){co
  if(home){studio.insertAdjacentHTML('beforeend','<nav aria-label="制作見本"><a href="website.html#works">ホームページ ↗</a><a href="menu/mihon.html#gin">メニュー ↗</a><a href="annai.html">会社案内 ↗</a></nav>');home.replaceWith(studio)}
  else if(old){
  const product=['website','kaishu','menu','annai','hikaku'].includes(page)&&!en;
- if(product){old.classList.add('ms-product');const inset=document.createElement('div');inset.className='ms-inset';scene(inset,'glass',mode);old.prepend(inset);old.append(switcher)}
+ if(product){old.classList.add('ms-product');old.append(switcher)}
  else old.replaceWith(studio)
  }
  hero.addEventListener('pointermove',e=>{if(e.pointerType==='mouse'){const b=hero.getBoundingClientRect();mx=(e.clientX-b.left)/b.width-.5;my=(e.clientY-b.top)/b.height-.5}});
