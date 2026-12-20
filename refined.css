@@ -412,4 +412,16 @@ html body.mk-shell .mk-eyebrow.mk-eyebrow{display:flex!important;align-items:cen
 html[lang=en] body.mk-shell :is(h1,h2,h3),html[lang=en] body.mk-shell .legacy-content :is(h2,h3){font-family:'Cormorant Garamond','Zen Old Mincho',serif!important;font-weight:500!important;letter-spacing:.015em!important;font-feature-settings:"lnum" 1}
 html[lang=en] body.mk-shell .mk-hero h1,html[lang=en] body.mk-shell .mk-subhero h1{line-height:1.25!important;font-size:clamp(38px,4.4vw,70px)!important}
 html[lang=en] body.mk-shell{letter-spacing:.015em}
+/* トップの料金：値段を主役に、条件は細い印つきの箇条に */
+.mk-shell .mk-hero .mk-hero-pricebox{padding-top:22px!important;margin-top:34px!important;max-width:33em}
+.mk-shell .mk-hero .mk-hero-price{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 18px;font-size:15px!important;line-height:1.5!important;margin:0 0 14px!important;text-wrap:wrap}
+.mk-shell .mk-hero-price .hp-main{display:inline-flex;align-items:baseline;white-space:nowrap}
+.mk-shell .mk-hero-price .hp-label{font:500 13px/1 var(--sans);letter-spacing:.1em;color:var(--muted);margin-right:12px}
+.mk-shell .mk-hero-price b{font:500 30px/1 var(--serif);letter-spacing:.04em;margin-right:2px}
+.mk-shell .mk-hero-price .hp-tax{font-size:12.5px;color:var(--muted);letter-spacing:.02em}
+.mk-shell .mk-hero-price .hp-tag{font:500 12.5px/1 var(--sans);letter-spacing:.1em;padding:7px 12px 6px;border:1px solid #b8ac90;color:#5c4b2b;white-space:nowrap;align-self:center}
+.mk-shell .mk-hero .mk-hero-notes{display:grid;gap:5px;margin-top:0;line-height:1.75!important}
+.mk-shell .mk-hero .mk-hero-notes span{position:relative;padding-left:18px;font-weight:400!important;color:#4a463e}
+.mk-shell .mk-hero .mk-hero-notes span:before{content:'';position:absolute;left:0;top:.82em;width:9px;height:1px;background:#ae915f}
+.mk-shell .mk-hero-youi{margin-top:6px;font-size:13.5px!important;letter-spacing:.06em}
 /* ══ 2026-12-20 ここまで ══ */
