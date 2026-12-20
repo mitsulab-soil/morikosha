@@ -362,3 +362,54 @@ body.mk-shell .mk-header{background:#fbfdfac9!important;backdrop-filter:blur(22p
 @media(prefers-reduced-motion:reduce){.ms-enter.ms-in{animation:none!important}}
 .mk-shell .mk-subhero:has(.ms-product){overflow:clip}
 .ms-product .ms-inset{right:-2%;top:-9%}
+
+/* ══ 2026-12-20 書体と組みの磨き（ここから下だけで完結。外すときはこの塊を消す） ══ */
+:root{--serif:'Zen Old Mincho','Shippori Mincho','Hiragino Mincho ProN','Yu Mincho',serif;--sans:'Zen Kaku Gothic New','Hiragino Kaku Gothic ProN','Yu Gothic Medium','Yu Gothic',sans-serif;--latin:'Cormorant Garamond','Zen Old Mincho','Hiragino Mincho ProN',serif}
+html:root{--ff-ja:var(--serif);--ff-go:var(--sans);--ff-en:'Cormorant Garamond','Zen Old Mincho',serif}
+html body.mk-shell{font-family:var(--sans);font-size:15.5px;line-height:1.95;letter-spacing:.045em;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;text-rendering:optimizeLegibility;line-break:strict;font-kerning:normal}
+/* 見出し：明朝はプロポーショナル詰め＋少し広めの字送り。行は釣り合いよく折る */
+.mk-shell :is(h1,h2,h3),.mk-shell .mk-brand strong,.mk-shell .mk-hero-price,.mk-shell .mk-facts strong{font-feature-settings:"palt" 1;text-wrap:balance}
+.mk-shell .mk-hero h1,.mk-shell .mk-subhero h1{letter-spacing:.09em!important;line-height:1.5!important;font-weight:500!important}
+.mk-shell .mk-section h2,.mk-shell .mk-heading h2,.mk-shell .mk-cta h2{letter-spacing:.09em!important;line-height:1.6!important}
+.mk-shell .mk-service h3,.mk-shell .mk-steps h3{letter-spacing:.08em!important}
+.mk-shell p,.mk-shell li,.mk-shell dd{text-wrap:pretty}
+/* 屋号 */
+.mk-shell .mk-brand{gap:11px!important}
+.mk-shell .mk-brand strong{font:500 24px/1.15 var(--serif)!important;letter-spacing:.3em!important;margin-right:-.3em}
+.mk-shell .mk-brand small{font:500 11px/1.4 var(--latin)!important;letter-spacing:.3em!important;margin-top:5px;color:var(--muted);font-variant-numeric:lining-nums}
+/* 案内 */
+.mk-shell .mk-nav a{font-size:13px!important;font-weight:500;letter-spacing:.07em}
+.mk-shell .mk-nav a[lang=en],.mk-shell .mk-nav a[lang=ja]{font-family:var(--latin);font-size:14px!important;letter-spacing:.16em}
+/* 欧文の小見出し・番号は Cormorant Garamond にそろえる */
+html body.mk-shell .mk-eyebrow.mk-eyebrow{font-family:var(--latin)!important;font-weight:500!important;font-size:13.5px!important;letter-spacing:.24em!important;font-variant-numeric:lining-nums;line-height:1.6!important}
+.mk-shell .mk-steps span{font:italic 500 40px/1.15 var(--latin)!important;font-variant-numeric:lining-nums;letter-spacing:.02em}
+.mk-shell .atelier-count,.mk-shell .fold i,.mk-shell .ms-studio i{font-family:var(--latin)!important;font-variant-numeric:lining-nums}
+.mk-shell .ms-studio i{font-size:13px!important;font-weight:500;letter-spacing:.2em!important}
+.mk-shell .fold i{font-size:16px!important}.mk-shell .atelier-count{font-size:17px!important}
+/* 本文の大きさの段：16（リード）／15（本文）／13（注記）。12px より小さい字は使わない */
+.mk-shell .mk-lead{font-size:16px!important;line-height:2.15!important;letter-spacing:.06em}
+.mk-shell .mk-heading>p,.mk-shell .mk-service p:not(.mk-eyebrow),.mk-shell .mk-steps p,.mk-shell .mk-cta p:not(.mk-eyebrow){font-size:15px!important;line-height:2!important}
+.mk-shell .mk-note,.mk-shell .mk-hero-notes span,.mk-shell .mk-facts small,.mk-shell .mk-artband figcaption,.mk-shell .mk-footer-bottom span,.mk-shell .ms-switch{font-size:13px!important}
+.mk-shell .mk-artband figcaption{font-size:12px!important;letter-spacing:.06em}
+.mk-shell .mk-button,.mk-shell .mk-nav .mk-nav-contact{font-weight:500;letter-spacing:.12em}
+.mk-shell .mk-text-link{letter-spacing:.08em}
+.mk-shell .mk-hero-price{letter-spacing:.07em!important}
+.mk-shell strong,.mk-shell b{font-weight:500}
+.mk-shell .mk-need strong,.mk-shell .mk-legal h2{font-weight:700}
+.mk-shell .mk-hero-notes span{text-wrap:pretty;letter-spacing:.02em}
+html body.mk-shell .mk-eyebrow.mk-eyebrow{display:flex!important;align-items:center;gap:14px;color:#76603a!important;font-variant-numeric:lining-nums!important;font-feature-settings:"lnum" 1!important}
+.mk-shell .mk-steps span,.mk-shell .atelier-count,.mk-shell .fold i,.mk-shell .ms-studio i,.mk-shell .mk-brand small{font-feature-settings:"lnum" 1!important}
+/* 仕事ごとのページ（多言語メニュー・会社案内・料金・代表）：見出しを明朝にそろえる。前後の見本が下の見出しに重ならないようにする */
+.mk-shell .legacy-content :is(h2,h3){font-family:var(--serif)!important;font-weight:500!important;font-feature-settings:"palt" 1;letter-spacing:.08em}
+.mk-shell .legacy-content .ba a{height:auto!important}
+.mk-shell .mk-subhero h1+p,.mk-shell .mk-subhero .mk-lead{max-width:36em;text-wrap:pretty;word-break:auto-phrase}
+.mk-shell :is(h1,h2,h3),.mk-shell .mk-lead{word-break:auto-phrase}
+@media(max-width:800px){html body.mk-shell .mk-eyebrow.mk-eyebrow{font-size:12px!important;letter-spacing:.16em!important;gap:10px}.mk-shell .mk-eyebrow:before{width:20px!important;flex:none}.mk-shell .mk-lead{font-size:15.5px!important;line-height:2.05!important}.mk-shell .mk-brand strong{font-size:22px!important}.mk-shell .ms-studio nav a{font-size:12.5px!important}}
+.mk-shell *{font-variant-numeric:lining-nums}
+.mk-shell .mk-hero-notes span,.mk-shell .mk-facts strong,.mk-shell .mk-note,.mk-shell .legacy-content p{word-break:auto-phrase}
+.mk-shell .mk-facts strong{text-wrap:balance}
+/* 英語ページ：見出しは欧文の書体で */
+html[lang=en] body.mk-shell :is(h1,h2,h3),html[lang=en] body.mk-shell .legacy-content :is(h2,h3){font-family:'Cormorant Garamond','Zen Old Mincho',serif!important;font-weight:500!important;letter-spacing:.015em!important;font-feature-settings:"lnum" 1}
+html[lang=en] body.mk-shell .mk-hero h1,html[lang=en] body.mk-shell .mk-subhero h1{line-height:1.25!important;font-size:clamp(38px,4.4vw,70px)!important}
+html[lang=en] body.mk-shell{letter-spacing:.015em}
+/* ══ 2026-12-20 ここまで ══ */
