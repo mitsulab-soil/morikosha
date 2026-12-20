@@ -79,7 +79,7 @@ if(location.pathname.endsWith('/')||location.pathname.endsWith('index.html')){co
  const studio=document.createElement('figure');studio.className='ms-studio';studio.setAttribute('aria-label',en?'Rotating layers of glass':'透明な板が光を受け、ゆっくりと開いていく立体作品');
  scene(studio,'glass',mode);
  const caption=document.createElement('figcaption');caption.innerHTML='<span>光の層　<i>STRATA &nbsp; / &nbsp; '+String(mode+1).padStart(2,'0')+'</i></span>';caption.append(switcher);studio.append(caption);
- if(home){studio.insertAdjacentHTML('beforeend','<nav aria-label="制作見本"><a href="website.html#works">ホームページ ↗</a><a href="menu/mihon.html#gin">メニュー ↗</a><a href="annai.html">会社案内 ↗</a></nav>');home.replaceWith(studio)}
+ if(home){studio.insertAdjacentHTML('beforeend','<nav aria-label="制作見本"><a href="website.html#works">ホームページ ↗</a><a href="menu/mihon.html#gin">メニュー ↗</a><a href="town.html#walk">アプリ開発 ↗</a></nav>');home.replaceWith(studio)}
  else if(old){
  const product=['website','kaishu','menu','annai','hikaku'].includes(page)&&!en;
  if(product){old.classList.add('ms-product');old.append(switcher)}
