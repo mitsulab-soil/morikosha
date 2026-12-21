@@ -14,8 +14,6 @@ const services=[
 ['ホームページ','Web','新規制作・改修　1ページ 98,000円（税込）','会社の仕事や強みを整理し、見本を選んでいただいてから、文章と写真を一つのページにまとめます。','sp-kenchiku-2.jpg','ホームページ制作見本 ｜ 建築'],
 ['アプリ開発','Applications','まち歩き、学習、施設案内のWebアプリ','町の中で目印を見つけ、気づいたことを記録する。現場での体験を、スマートフォンで使える道具に仕立てます。','town.png','まちの観察帳 ｜ 自社試作']]
 const $=s=>document.querySelector(s)
-$('#shelf').innerHTML=books.map(([n],i)=>`<button onclick="show('b${i}')"><img loading="lazy" src="${n}1.jpg" alt="">${n}　↗</button>`).join('')+'<button onclick="show(\'town\')"><img src="town.png" alt="">日本の町　↗</button>'
-$('#more').onclick=function(){let open=$('#shelf').classList.toggle('all');this.setAttribute('aria-expanded',open);this.textContent=open?'作品を折りたたむ　−':'すべての作品を見る　＋';if(!open)$('#works').scrollIntoView();else $('#shelf button:nth-child(5)').focus()}
 const prices=['描く範囲・点数・用途からお見積もり','約2週間　／　制作の月額料金なし','機能・画面数・更新方法からお見積もり']
 const paths=['jobs','chichibu','year','first','today','goodbye','forgotten','seed','bando','saikoku']
 const thumbnails=['おしごと図鑑4.jpg','web.jpg','town.png']
@@ -47,8 +45,8 @@ function show(id,from=''){
  if(id==='s1'){location.href='website.html';return}
  if(id==='town')html=`<small>3D MODEL</small><h2>日本の町</h2>${preview('town.png','日本の町の立体模型')}<p>銭湯、商店、バス停。図鑑の絵に登場する町の部品を立体にした、制作中の素材集です。</p><button class="outline" onclick="show('s0','town')">町や施設の絵を相談する　→</button> <a class="solid" href="town.html">町を探索・3D素材を見る　→</a>`
  else if(id[0]==='b'){
-  let [n,d]=books[i],s=0
-  html=`<small>自社作品　／　制作見本</small><h2>${n}</h2><p>${d}</p><div class="spread">${[4,5].map(p=>preview(n+p+'.jpg',n+' 本文見本'+(p-3))).join('')}</div>
+  let [n,d]=books[i],s=0,buy={"おしごと図鑑": "https://mitsulab.booth.pm/items/9459182", "ちちぶ札所図鑑": "https://mitsulab.booth.pm/items/9459211", "ことしは図鑑": "https://mitsulab.booth.pm/items/9459192", "はじめまして図鑑": "https://mitsulab.booth.pm/items/9459201", "きょうは図鑑": "https://mitsulab.booth.pm/items/9459199", "さよなら図鑑": "https://mitsulab.booth.pm/items/9459205", "わすれもの図鑑": "https://mitsulab.booth.pm/items/9459206", "ばんどう札所図鑑": "https://mitsulab.booth.pm/items/9459213", "さいこく札所図鑑": "https://mitsulab.booth.pm/items/9459218"}[n]
+  html=`<small>自社作品　／　試し読み</small><h2>${n}</h2><p>${d}</p>${buy?`<a class="solid" href="${buy}">PDF版を購入　500円 ↗</a>`:""}<div class="spread">${[4,5].map(p=>preview(n+p+'.jpg',n+' 本文見本'+(p-3))).join('')}</div>
   <div class="tools"><button class="solid" onclick="show('s${s}','${id}')">${services[s][0]}の制作について　→</button><button class="outline" onclick="show('b${(i+1)%books.length}')">次の本　→</button><a class="pageLink" href="${paths[i]}.html">この本の紹介ページ　→</a></div>`
  }else{
   let [n,e,d,p,img,cap]=services[i]

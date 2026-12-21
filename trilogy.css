@@ -17,3 +17,12 @@
 .appset{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:3vw;margin:36px 0}
 .appset img,.appset a:first-child{width:100%}.appset h3{font-size:clamp(18px,1.55vw,25px);margin:16px 0 0}.appset p{font-size:15px;min-height:8em}.appset a,.trio a.outline,#works>a{margin-bottom:10px}.trio .solid{margin-bottom:10px}#apps{background:#eef1e9}
 @media(max-width:960px){.appset{grid-template-columns:1fr;gap:32px}.appset p{min-height:0}}
+
+.editions{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:44px 2.6vw;margin:36px 0}
+.editions>div,.editions .jacket{display:flex;flex-direction:column;align-items:center;text-align:center}
+.editions img{width:100%;aspect-ratio:182/257;object-fit:contain;box-shadow:3px 7px 16px #36261022}
+.editions b{margin:16px 0 4px;font:500 clamp(15px,1.25vw,24px)/1.6 'Yu Mincho',serif}
+.editions small{font-size:13px;letter-spacing:.04em}
+.editions .solid{padding:6px 12px;margin-top:auto}
+@media(max-width:1100px){.editions{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:640px){.editions{grid-template-columns:repeat(2,minmax(0,1fr));gap:26px 5vw}.editions .solid{font-size:13px;padding:5px 9px}}
