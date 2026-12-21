@@ -1,25 +1,28 @@
 (()=>{
-const $=s=>document.querySelector(s), canvas=$('.viewport canvas'), still=$('.viewport img'), visit=$('.visit');
-const buttons=[...document.querySelectorAll('.directory button')];
+const exhibit=document.querySelector('mk-exhibit')?.shadowRoot;
+const scope=exhibit||document, en=document.documentElement.lang==='en';
+const cover=exhibit&&document.querySelector('.booktop .preview img');
+const $=s=>scope.querySelector(s), canvas=$('.viewport canvas'), still=$('.viewport img'), visit=$('.visit');
+const buttons=[...scope.querySelectorAll('.directory button')];
 const labels=['ブランドの事例を見る','パッケージの事例を見る','HP制作の内容を見る','アプリを試す','図鑑を読む','3D素材を見る'];
-const samples=['asamugi.jpg','kasane.jpg','web.jpg','hikari.png','cover-jobs.jpg','town.png'];
+const samples=['asamugi.jpg','kasane.jpg','web.jpg','hikari.png','cover-jobs.jpg','town.png','logo.svg','logo.svg'];
 let current=0, renderer, scene, camera, model, angle, pitch, frame;
 const T=window.THREE;
 function fallback(){
  canvas.hidden=true;$('.spin').hidden=true;still.hidden=false;
- still.src=samples[current];still.alt=labels[current].replace(/を見る|を試す|を読む/,'');
+ still.src=cover?.src||samples[current];still.alt=en?'Design preview':(labels[current]||'杜工舎').replace(/を見る|を試す|を読む/,'');
 }
 function select(i){
  current=i;buttons.forEach((b,k)=>b.setAttribute('aria-pressed',i===k));
- visit.href=buttons[i].dataset.url;visit.textContent=labels[i]+'　↗';
+ if(visit){visit.href=buttons[i].dataset.url;visit.textContent=labels[i]+'　↗';}
  if(!renderer||canvas.hidden)return fallback();
  if(model){scene.remove(model);model.traverse(o=>{if(o.isMesh){o.geometry.dispose();o.material.map?.dispose();o.material.dispose()}})}
  model=new T.Group();scene.add(model);
- [bakery,tea,()=>device(false),()=>device(true),book,post][i]();
+ [bakery,tea,()=>device(false),()=>device(true),book,post,letter,plaque][i]();
  const bounds=new T.Box3().setFromObject(model),center=bounds.getCenter(new T.Vector3());
  model.children.forEach(o=>o.position.sub(center));
- angle=[-.55,-.24,-.33,-.4,-.42,-.52][i];pitch=[.42,.32,.22,.21,.28,.4][i];
- canvas.setAttribute('aria-label',buttons[i].textContent.slice(2)+'の3D模型。左右ドラッグ・矢印キーで回転');
+ angle=[-.55,-.24,-.33,-.4,-.42,-.52,-.28,-.4][i];pitch=[.42,.32,.22,.21,.28,.4,.18,.24][i];
+ canvas.setAttribute('aria-label',en?'3D model. Drag or use arrow keys to rotate.':(buttons[i]?.textContent.slice(2)||document.querySelector('h1').innerText)+'の3D模型。左右ドラッグ・矢印キーで回転');
  draw();
 }
 function draw(){
@@ -29,7 +32,7 @@ function draw(){
  renderer.setSize(w,h,false);
  model.rotation.set(pitch,angle,0);
  const extent=new T.Box3().setFromObject(model,true).getSize(new T.Vector3());
- const y=Math.max([3.4,2.45,2.94,2.92,3.0,2.6][current],extent.y*.535,extent.x*h/w*.535);
+ const y=Math.max([3.4,2.45,2.94,2.92,3.0,2.6,2.55,2.7][current],extent.y*.535,extent.x*h/w*.535);
  camera.top=y;camera.bottom=-y;camera.right=y*w/h;camera.left=-camera.right;
  camera.updateProjectionMatrix();renderer.render(scene,camera);
  });
@@ -51,8 +54,8 @@ function inkArt(obj,kind){
  g.fillStyle=['#a5b9a2','#72947b','#426c5e','#173e38'][k];
  g.beginPath();g.moveTo(0,768);for(let x=0;x<=768;x++)g.lineTo(x,365+k*85+74*Math.sin(x*.009+k*1.9)+12*Math.sin(x*.034+k));g.lineTo(768,768);g.fill();
  }
- g.fillStyle='#193d32';g.font='bold 58px serif';g.fillText(kind==='book'?'森の図鑑':'杜 工 舎',52,98);
- if(kind==='phone'){g.fillStyle='#fff5e3';g.fillRect(40,490,688,237);g.fillStyle='#16463b';g.font='48px sans-serif';g.fillText('撮影プラン',84,574);g.fillRect(86,635,590,6);g.fillStyle='#c16733';g.beginPath();g.arc(425,638,24,0,7);g.fill()}
+ g.fillStyle='#193d32';g.font='bold 58px serif';g.fillText(kind==='book'?'杜工舎の図鑑':'杜 工 舎',52,98);
+ if(kind==='phone'){g.fillStyle='#fff5e3';g.fillRect(40,490,688,237);g.fillStyle='#16463b';g.font='48px sans-serif';g.fillText(en?'Estimate':location.pathname.endsWith('party.html')?'ケータリング':location.pathname.endsWith('clean.html')?'お掃除プラン':'撮影プラン',84,574);g.fillRect(86,635,590,6);g.fillStyle='#c16733';g.beginPath();g.arc(425,638,24,0,7);g.fill()}
  const map=new T.CanvasTexture(c);map.colorSpace=T.SRGBColorSpace;obj.material.map=map;
 }
 function slab(w,d){box(0,-.14,0,w,.28,d,cream);box(0,-.32,0,w-.18,.1,d-.18,oak)}
@@ -108,7 +111,32 @@ function device(phone){
 }
 function book(){
  for(let j=0;j<3;j++){const c=[green,red,ink][j];box(.22*j,.14*j,-.55*j,3.1,4.22,.45,cream);for(let k of [-1,1])box(.22*j,.14*j,-.55*j+k*.24,3.22,4.36,.045,c);box(-1.56+.22*j,.14*j,-.55*j,.1,4.36,.5,c)}
- inkArt(box(0,0,.27,3.18,4.33,.018,0xffffff),'book')
+ const face=box(0,0,.27,3.18,4.33,.018,0xffffff);
+ if(cover && location.protocol!=='file:'){
+  new T.TextureLoader().load(cover.src,map=>{
+   map.colorSpace=T.SRGBColorSpace;face.material.map=map;face.material.needsUpdate=true;draw()
+  },undefined,()=>{inkArt(face,'book');face.material.needsUpdate=true;draw()});
+ }else inkArt(face,'book')
+}
+function letter(){
+ box(0,0,0,5.6,3.4,.2,0xf9e8c4);
+ for(const k of [-1,1]){
+  box(k*1.4,.74,.145,3.42,.046,.035,oak).rotation.z=k*.595;
+  box(k*1.05,-1.05,.135,2.36,.025,.02,honey).rotation.z=k*-.56;
+ }
+ cyl(0,-.19,.2,.47,.16,red,20).rotation.x=Math.PI/2;
+ cyl(0,-.19,.29,.29,.025,gold,20).rotation.x=Math.PI/2;
+}
+function plaque(){
+ box(0,-1.63,0,4.4,.35,1.5,oak);
+ box(0,.14,0,3.9,3.36,.23,green);
+ const panel=box(0,.14,.125,3.7,3.16,.035,0xfff9e8);
+ if(location.protocol!=='file:')new T.TextureLoader().load('logo.svg',map=>{
+  map.colorSpace=T.SRGBColorSpace;
+  const logo=mesh(new T.PlaneGeometry(1.88,2.35),0xffffff,0,.14,.155);
+  logo.material.transparent=true;logo.material.map=map;draw();
+ });
+ else inkArt(panel,'book');
 }
 function post(){
  slab(4.5,3.15);tree(1.3,-.5);
@@ -125,11 +153,11 @@ try{
  scene=new T.Scene();camera=new T.OrthographicCamera(-5,5,5,-5,.1,60);camera.position.z=16;
  scene.add(new T.HemisphereLight(0xfff7ed,0xd4bb9d,2));
  const sun=new T.DirectionalLight(0xfff2dd,2.3);sun.position.set(-4,8,6);sun.castShadow=true;sun.shadow.mapSize.set(1024,1024);sun.shadow.normalBias=.022;scene.add(sun);
- select(0);new ResizeObserver(draw).observe(canvas);
+ select(exhibit?Number(document.querySelector(".mk-view button").dataset.model):0);new ResizeObserver(draw).observe(canvas);
 }catch(e){console.warn('3D display unavailable',e.message);fallback();return}
 canvas.addEventListener('webglcontextlost',fallback);
 function turn(delta){angle+=delta;draw()}
-document.querySelectorAll('.spin button').forEach((b,i)=>b.onclick=()=>turn(i ? .45 : -.45));
+scope.querySelectorAll('.spin button').forEach((b,i)=>b.onclick=()=>turn(i ? .45 : -.45));
 canvas.onkeydown=e=>{if(['ArrowLeft','ArrowRight'].includes(e.key)){e.preventDefault();turn(e.key==='ArrowLeft'?-.25:.25)}};
 let last;
 canvas.onpointerdown=e=>{canvas.setPointerCapture(e.pointerId);last=e.clientX};
