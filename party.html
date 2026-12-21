@@ -1,0 +1,81 @@
+<!doctype html><html lang="ja"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>ケータリングの見積もり</title><style>
+*{box-sizing:border-box}body{margin:0;background:#edeae2;color:#1d3d45;font:16px/1.7 sans-serif}main{max-width:980px;margin:5vh auto;background:#fffef9;display:grid;grid-template-columns:1.45fr 1fr;box-shadow:0 12px 60px #23342812}section,aside{padding:clamp(21px,4vw,52px)}aside{background:#733b31;color:#fff9eb}h1,h2,strong{font:normal 30px/1.45 'Yu Mincho',serif;letter-spacing:.04em}small{letter-spacing:.13em}label,select,button,input,a{font:inherit;display:block;min-height:46px;color:inherit}label{margin:20px 0 0}select,input,button{padding:10px;width:100%;border:1px solid #9caea9;border-radius:5px;background:white;min-width:0}input[type=checkbox]{width:21px;min-height:21px;accent-color:#164149}label:has([type=checkbox]){display:flex;gap:10px;align-items:center}button{background:#ffcf95;color:#733b31;border:0;cursor:pointer;margin:16px 0}pre{white-space:pre-wrap;font:inherit;line-height:2;border-block:1px solid #ffffff55;padding:18px 0}footer{max-width:980px;margin:auto;padding:20px}svg{width:68px;float:right}p{font-size:14px}strong{display:block;margin:10px 0}a{padding:8px 0}@media(max-width:720px){main{display:block;margin:0}h1{font-size:25px}}@media print{section,footer,button{display:none}main{display:block}aside{color:black}}
+
+label{display:grid;grid-template-columns:1fr 85px;align-items:center;border-top:1px solid #ddd;padding:10px 0;margin:0}label small{display:block;letter-spacing:0}input{text-align:center}h1{font-size:clamp(22px,3vw,30px)}#note{font-size:16px;color:#ffcf95}button:disabled{opacity:.5;cursor:default}aside small{font-family:Georgia}#badge{float:right;font-size:34px;color:#ffcf95}section,aside{min-width:0}pre{overflow-wrap:anywhere}button{color:#182521}@media print{#note,#badge{color:black}}
+</style><main><section><small id="shop"></small><h1>ケータリングの見積もり</h1>
+<p id="rule"></p><p>数量を0〜99の整数で入力してください。</p><div id="inputs"></div></section>
+<aside><span id="badge">❀</span><small>CATERING</small><h2>概算明細</h2><div aria-live="polite"><pre id="lines"></pre><p id="note"></p>合計（税込）<strong id="total"></strong></div>
+<button id="save">明細を保存（テキスト）</button><button id="print">印刷する</button><p>試算専用です。注文・予約・送信は行いません。</p></aside></main>
+<footer>杜工舎の自主制作例。店名・料金は架空です。店舗での利用にはライセンスをご購入ください。<a href="./#apps">購入・個別制作のご相談 →</a></footer>
+<script>
+// 店舗設定
+const cfg={
+  "shop": "木の実食堂　 /　 KONOMI",
+  "rows": [
+    [
+      "大人プレート",
+      "人",
+      3300,
+      8
+    ],
+    [
+      "お子さまセット",
+      "人",
+      1650,
+      2
+    ],
+    [
+      "ドリンク",
+      "人",
+      550,
+      10
+    ],
+    [
+      "取り皿セット",
+      "組",
+      110,
+      0
+    ]
+  ],
+  "minimum": 30000,
+  "delivery": 2200
+}
+const el=id=>document.getElementById(id),yen=n=>n.toLocaleString('ja-JP')+'円',note=el('note')
+el('shop').textContent=cfg.shop
+el('rule').textContent=`料理とドリンクで${yen(cfg.minimum)}から。取り皿と配送料は対象外です。`
+const fields=cfg.rows.map(([name,unit,cost,start])=>{
+ const label=document.createElement('label'),span=document.createElement('span'),price=document.createElement('small'),box=document.createElement('input')
+ price.textContent=yen(cost)+' / '+unit
+ span.append(name,price)
+ Object.assign(box,{type:'number',min:0,max:99,step:1,value:start,required:true,inputMode:'numeric'})
+ label.append(span,box);el('inputs').append(label);return box
+})
+function fail(msg){
+ el('lines').textContent=msg;note.textContent='';el('total').textContent='—'
+ el('save').disabled=el('print').disabled=true;return false
+}
+function update(){
+ if(fields.some(b=>!b.validity.valid||!/^\d+$/.test(b.value)))return fail('すべての数量を0〜99の整数にしてください')
+ const counts=fields.map(b=>Number(b.value)),sum=counts.reduce((a,b)=>a+b,0),details=[]
+ let total=0
+ counts.forEach((n,i)=>{if(n){const [name,unit,cost]=cfg.rows[i];total+=cost*n;details.push(name+' × '+n+unit+'　'+yen(cost*n))}})
+ if(!counts[0]&&!counts[1])return fail('料理を1人分以上選んでください')
+ const gap=cfg.minimum-total+counts[3]*cfg.rows[3][2]
+ details.push('配送料　'+yen(cfg.delivery))
+ total+=cfg.delivery
+ note.textContent=(counts[0]+counts[1])+'名分　'+(gap>0?'最低注文額まであと'+yen(gap):'最低注文額を満たしています')
+ el('lines').textContent=details.join('\n')
+ el('total').textContent=yen(total)
+ el('save').disabled=el('print').disabled=false
+ return true
+}
+document.addEventListener('input',update);update()
+el('print').onclick=()=>{if(update())window.print()}
+el('save').onclick=()=>{
+ if(!update())return
+ const a=document.createElement('a')
+ const text=[cfg.shop,'ケータリングの概算（注文・予約未成立）',el('lines').textContent,note.textContent,'税込合計 '+el('total').textContent].join('\n')
+ a.href=URL.createObjectURL(new Blob(['\ufeff'+text],{type:'text/plain;charset=utf-8'}))
+ a.download='party-estimate.txt';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000)
+}
+</script></html>
