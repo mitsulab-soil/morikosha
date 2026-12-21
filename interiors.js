@@ -11,6 +11,28 @@ panel.id='inside';panel.setAttribute('aria-label','杜工舎の島・室内展�
 panel.innerHTML='<div class="tour"><div class="tour-head"><button class="leave" autofocus>← 島に戻る</button><nav aria-label="建物を移動">'+names.map(n=>'<button>'+n+'</button>').join('')+'</nav></div><div class="hall"><canvas aria-hidden="true"></canvas><img alt="" hidden><button class="step back" aria-label="前の展示">←</button><button class="step forward" aria-label="次の展示">→</button></div><div class="caption"><div aria-live="polite" aria-atomic="true"><small></small><h2></h2><p></p></div><div class="routes-in"><a class="explore"></a><a class="more-in"></a></div></div><div class="dots" role="group" aria-label="作品を選ぶ"></div></div>';
 document.body.append(panel);
 const get=s=>panel.querySelector(s),tabs=[...panel.querySelectorAll('nav button')],hall=get('.hall'),canvas=get('canvas'),img=get('img');
+hall.insertAdjacentHTML('beforeend',`
+ <div class="pilot" hidden>
+  <button class="pad" aria-label="室内を歩く。動きたい方向にドラッグ"><i></i></button>
+  <span class="instructions"></span>
+  <button class="inspect">作品を見る</button>
+ </div>`);
+const pilot=get('.pilot'),pad=get('.pad'),inspect=get('.inspect');
+const detail=document.createElement('dialog');
+detail.id='artwork';detail.setAttribute('aria-label','展示作品の拡大');
+detail.innerHTML='<button>×　展示室に戻る</button><img alt=""><h2></h2><a></a>';
+document.body.append(detail);
+const dismiss=detail.querySelector('button');
+dismiss.onclick=()=>detail.close();
+inspect.onclick=()=>{
+ const [title,,src,href,label]=exhibits[room][item];
+ view?.stop();
+ const picture=detail.querySelector('img'),link=detail.querySelector('a');
+ picture.src=src;picture.alt=title;
+ detail.querySelector('h2').textContent=title;
+ link.href=href;link.textContent=label+' ↗';
+ detail.showModal();
+};
 const reduced=matchMedia('(prefers-reduced-motion:reduce)');
 let room=-1,item=0,returnTo,entryTimer,view;
 function route(r,n){return '#room-'+rooms[r]+'-'+(n+1)}
@@ -20,9 +42,9 @@ function readRoute(){
  const r=rooms.indexOf(m[1]),n=Number(m[2])-1;
  return exhibits[r][n]?[r,n]:null;
 }
-function fallback(){view?.dispose();view=null;canvas.hidden=true;img.hidden=false}
+function fallback(){pilot.hidden=true;view?.dispose();view=null;canvas.hidden=true;img.hidden=false}
 canvas.addEventListener('webglcontextlost',fallback);
-function show(r,n,dir=0){
+function show(r,n,walking=false){
  clearTimeout(entryTimer);
  const changed=r!==room;
  room=r;item=n;
@@ -42,18 +64,19 @@ function show(r,n,dir=0){
   }));
  }
  [...get('.dots').children].forEach((b,i)=>b.setAttribute('aria-pressed',i===n));
- if(!canvas.hidden){
-  try{view??=makeHall();view.walk(r,n,dir)}catch(e){console.warn('展示画像に切り替えます',e);fallback()}
+ if(!canvas.hidden&&!walking){
+  try{view??=makeHall();view.walk(r,n,changed)}catch(e){console.warn('展示画像に切り替えます',e);fallback()}
  }
 }
 function move(step){
  if(!step||room<0)return;
  const n=(item+step+exhibits[room].length)%exhibits[room].length;
- history.replaceState(history.state,'',route(room,n));show(room,n,Math.sign(step));
+ history.replaceState(history.state,'',route(room,n));show(room,n);
 }
 function close(){
  clearTimeout(entryTimer);
  if(room===-1)return;
+ if(detail.open)detail.close();
  if(panel.open)panel.close();
  document.documentElement.classList.remove('in-tour');
  view?.dispose();view=null;room=-1;
@@ -86,16 +109,36 @@ panel.addEventListener('cancel',e=>{e.preventDefault();leave()});
 get('.leave').onclick=leave;
 tabs.forEach((b,i)=>b.onclick=()=>{if(room!==i){history.replaceState(history.state,'',route(i,0));show(i,0)}});
 get('.back').onclick=()=>move(-1);get('.forward').onclick=()=>move(1);
-panel.addEventListener('keydown',e=>{if(e.altKey||e.ctrlKey||e.metaKey)return;const k=e.key.toLowerCase();if(['arrowleft','arrowright','a','d'].includes(k)){e.preventDefault();if(!e.repeat)move(k==='arrowleft'||k==='a'?-1:1)}});
+const arrows={arrowleft:'a',arrowright:'d',arrowup:'w',arrowdown:'s',a:'a',d:'d',w:'w',s:'s'};
+panel.addEventListener('keydown',e=>{
+ if(e.altKey||e.ctrlKey||e.metaKey)return;
+ const k=arrows[e.key.toLowerCase()];
+ if(k){
+  e.preventDefault();
+  if(view)view.key(k,true);
+  else if(!e.repeat&&(k==='a'||k==='d'))move(k==='a'?-1:1);
+ }else if(view&&e.key==='Enter'&&e.target===canvas){e.preventDefault();if(!e.repeat)inspect.click()}
+});
+window.addEventListener('keyup',e=>view?.key(arrows[e.key.toLowerCase()],false));
+window.addEventListener('blur',()=>view?.stop());
+document.addEventListener('visibilitychange',()=>view?.stop());
+canvas.tabIndex=0;canvas.removeAttribute('aria-hidden');
+canvas.setAttribute('aria-label','展示室。矢印キーまたはWASDで移動、Enterで作品を拡大');
 let start;
-hall.addEventListener('pointerdown',e=>{if(!e.target.closest('button'))start=[e.clientX,e.clientY]});
+hall.addEventListener('pointerdown',e=>{if(!e.target.closest('button,.pilot'))start=[e.clientX,e.clientY]});
 hall.onpointercancel=()=>start=null;
 hall.addEventListener('pointerup',e=>{
  if(!start)return;
  const dx=e.clientX-start[0],dy=e.clientY-start[1];start=null;
  if(Math.abs(dx)>44&&Math.abs(dx)>Math.abs(dy)){move(dx<0?1:-1);return}
  if(Math.hypot(dx,dy)>10)return;
- const x=(e.clientX-hall.getBoundingClientRect().left)/hall.clientWidth;
+ const rect=hall.getBoundingClientRect(),x=(e.clientX-rect.left)/rect.width;
+ if(view){
+  const picked=view.pick(x,(e.clientY-rect.top)/rect.height);
+  if(picked>=0){move(picked-item);inspect.click()}
+  else canvas.focus({preventScroll:true});
+  return;
+ }
  if(x<.28||x>.72)move(x<.28?-1:1);else get('.explore').click();
 });
 function makeHall(){
@@ -104,7 +147,8 @@ function makeHall(){
  const camera=new T.PerspectiveCamera(43,1,.1,70);
  const pi=Math.PI,oak=0xa9693c,pine=0x663d2a,ivory=0xfff3d9,ink=0x173b42,blue=0x468fa0,amber=0xf5ad37,red=0xbb4731;
  const cube=new T.BoxGeometry(),tube=new T.CylinderGeometry(1,1,1,20),leaf=new T.IcosahedronGeometry(1,0);
- let scene,job,epoch=0,direction=0,guest;
+ let scene,job,epoch=0,guest,shadow;
+ const lights=[],pictures=[];
  const loader=new T.TextureLoader(),textures=[],forms=new Map(),obj=new T.Object3D();
  function part(g,c,x,y,z,w,h,d,rz=0,ry=0){
   if(!forms.has(g))forms.set(g,[]);
@@ -121,14 +165,14 @@ function makeHall(){
   forms.clear();
  }
  function clear(){
-  epoch++;cancelAnimationFrame(job);
+  pictures.length=lights.length=0;epoch++;cancelAnimationFrame(job);
   scene?.traverse(o=>{if(o.isMesh){o.material.dispose();if(o.isInstancedMesh)o.dispose();else o.geometry.dispose()}});
   textures.splice(0).forEach(t=>t.dispose());
  }
  function picture(file,x,y,z,w,h){
   const ticket=epoch;
   const m=new T.Mesh(new T.PlaneGeometry(w,h),new T.MeshBasicMaterial({color:ivory}));
-  m.position.set(x,y,z);scene.add(m);
+  m.position.set(x,y,z);scene.add(m);pictures.push(m);
   const tex=loader.load(file,t=>{
    if(ticket!==epoch)return;
    t.colorSpace=T.SRGBColorSpace;t.anisotropy=Math.min(4,renderer.capabilities.getMaxAnisotropy());
@@ -155,21 +199,47 @@ function makeHall(){
   for(let j of [-1,0,1])box(ivory,x+j*.87,3.22,.42,.065,4,.08);
   box(ivory,x,3.37,.42,1.8,.065,.08);box(oak,x,1.18,.46,2.14,.16,.46);
  }
- function roomSet(r,n){
+ function roomSet(r){
   const accent=[0x14585b,0x9b4938,0x295775][r],wall=[0xe9e7d6,0xf1d9ad,0xa5d0cf][r];
   scene=new T.Scene();scene.background=new T.Color(wall);
   const night=weather()==='night',dusk=weather()==='sunset';
   scene.add(new T.HemisphereLight(night?0xa3b6ee:0xfffaef,0xf3d6ba,night?.86:1.7));
   for(let i=-1;i<=1;i++){
    const lamp=new T.PointLight(0xffc076,night?3.7:1.65,6,1.6);
-   lamp.position.set(i*8.5,4.85,2.28);scene.add(lamp);
+   lights.push(lamp);lamp.position.set(i*8.5,4.85,2.28);scene.add(lamp);
   }
   const sun=new T.DirectionalLight(night?0x8ebaff:dusk?0xffd19c:0xffefda,night?.95:1.48);sun.position.set(-6,8,5);scene.add(sun);
-  box(wall,0,3,-.25,40,8,.4);
-  box(pine,0,-.14,7,40,.21,15);
-  for(let j=-36;j<=36;j++)box([0xcd925c,0xc98a53,0xe0a86d][Math.abs(j)%3],j*.55,0,7,.538,.05,15);
-  for(let k=-2;k<=2;k++){
-   const x=k*8.5,work=exhibits[r][(n+k+exhibits[r].length)%exhibits[r].length];
+  const count=exhibits[r].length,width=count*8.5,mid=(width-8.5)/2;
+  box(wall,mid,3,-.25,width,8,.4);
+  box(0xc08b58,mid,6.45,3,width,.14,6.2);
+  box(pine,mid,6.22,5.92,width,.29,.24);
+  box(pine,mid,-.14,7,width,.21,15);
+  for(const side of [-1,1]){
+   const edge=mid+side*width/2;
+   box(wall,edge,3,5,.18,8,11);
+   for(let z=0;z<11;z+=2){
+    box(pine,edge,3,z,.34,7,.18);
+    const at=edge-side*.12;
+    box(accent,at,.65,z+1,.08,1.3,1.9);
+    box(oak,at,1.3,z+1,.18,.12,2);
+    box(ink,at,3.3,z+1,.09,3.46,1.63);
+    box(night?0x28456a:dusk?0xffbea0:0xa2deed,at-side*.06,3.3,z+1,.05,3.26,1.47);
+    box(blue,at-side*.09,2.2,z+1,.04,1.02,1.47);
+    box(ivory,at-side*.13,3.3,z+1,.04,3.26,.052);
+    box(ivory,at-side*.13,3.3,z+1,.04,.052,1.47);
+   }
+  }
+  for(let k=0;k<count;k++){
+   const x=k*8.5,work=exhibits[r][k];
+   for(let j=-8;j<=8;j++)box([0xcd925c,0xc98a53,0xe0a86d][(j+9)%3],x+j*.5,0,7,.49,.05,15);
+   // Inlaid brass motif and a continuous woven runner along the gallery.
+   box(accent,x,.043,5.55,8.5,.02,1.68);
+   for(const side of [-1,1]){
+    box(amber,x,.058,5.55+side*.74,8.5,.01,.025);
+    for(let j=1;j<=3;j++)box(ivory,x+side*j*.95,.06,5.55,.12,.01,.12,0,pi/4);
+   }
+   box(amber,x,.06,5.55,.42,.01,.42,0,pi/4);
+   box(accent,x,.069,5.55,.3,.01,.3,0,pi/4);
    windowBay(x-4.25);
    for(let side of [-1,1])box(pine,x+side*3.14,3.25,.15,.22,6.5,.38);
    box(accent,x,.64,.08,6.1,1.23,.16);box(oak,x,1.25,.19,6.14,.11,.2);
@@ -186,7 +256,7 @@ function makeHall(){
    box(oak,x,1.5,1.15,5.65,.19,2.12);
    box(0xf1bf7e,x,1.61,1.15,5.67,.05,2.13);
    if(r===0){
-    box(ink,x,2,.92,.44,.92,.22);box(ink,x,1.7,1,1.68,.12,.82);
+    box(ink,x,1.82,.83,.44,.4,.12);box(ink,x,1.7,1,1.68,.12,.82);
     box(ink,x,3.24,.88,4.04,2.69,.22);
     picture(work[2],x,3.24,1.01,3.85,2.52);
     box(ivory,x,1.69,1.77,2.09,.09,.57);
@@ -211,7 +281,18 @@ function makeHall(){
    }else{
     box(ink,x,3.32,.46,4.97,2.84,.28);box(0xd5cbb4,x,3.32,.63,4.8,2.66,.08);
     picture(work[2],x,3.32,.69,4.79,2.65);
-    for(let i=-2;i<3;i++){
+    if(k===1){
+     box(ivory,x,2.09,1.54,3.12,.69,.9);
+     box(red,x,1.88,1.54,3.13,.15,.93);
+     for(let j=-3;j<=3;j++)box(ink,x+j*.418,2.25,2,.36,.27,.04);
+     for(const side of [-1,1])part(leaf,ink,x+side,1.78,1.98,.23,.22,.12);
+    }else if(k===3||k===4){
+     for(let j=-2;j<=2;j++){
+      const a=x+j*.91;
+      box(pine,a,1.91,1.51,.13,.55,.13);
+      part(leaf,k===3?0xffabc0:[0x80af69,0x38885b,red,amber,ivory][j+2],a,2.28,1.51,.52,.38,.44,0,j);
+     }
+    }else for(let i=-2;i<3;i++){
      const bx=x+i*.93,ht=.36+.12*(i+2);
      box([red,amber,ivory,blue,red][i+2],bx,1.64+ht/2,1.44,.71,ht,.73);
      box(ink,bx,1.67+ht,1.44,.8,.12,.82);
@@ -223,39 +304,103 @@ function makeHall(){
    part(tube,amber,x,.076,3.5,2.21,.02,1.13);
    part(tube,accent,x,.09,3.5,2.16,.014,1.09);
   }
+  windowBay(mid+width/2);
   assemble();
   guest=window.makeIslandGuest?.();
+  if(!guest)throw Error("主人公を読み込めません");
   if(guest){
-   guest.scale.setScalar(.057);scene.add(guest);
+   guest.scale.setScalar(.072);scene.add(guest);
    guest.children.forEach(limb=>limb.rotation.set(0,0,0));
+   shadow=new T.Mesh(new T.CircleGeometry(.59,24),new T.MeshBasicMaterial({color:0x341b12,transparent:true,opacity:.31}));
+   shadow.rotation.x=-pi/2;shadow.scale.y=.62;scene.add(shadow);
   }
  }
- function draw(progress){
-  const aspect=hall.clientWidth/Math.max(1,hall.clientHeight);
-  camera.aspect=aspect;camera.fov=2*Math.atan(Math.max(3.42,3.58/aspect)/8.2)*180/pi;
-  camera.position.set(-direction*8.5*progress,3.38+.11*Math.sin(progress*pi*2),9.15+(direction?.38:3)*progress);
+ const keys=new Set(),knob=pad.querySelector('i');
+ let x=0,z=5.1,face=pi,phase=0,last=0,touch=null,ax=0,az=0;
+ function draw(step=0){
+  if(!scene||!hall.clientHeight)return;
+  const aspect=hall.clientWidth/hall.clientHeight;
+  camera.aspect=aspect;
+  camera.fov=2*Math.atan(Math.max(4.42,3.54/aspect)/10.8)*180/pi;
+  camera.position.set(x,6.7,12.6+Math.max(0,z-5)*.76);
+  camera.lookAt(x,2.05,2.65+Math.max(0,z-5)*.76);
+  camera.updateProjectionMatrix();
+  lights.forEach((l,i)=>l.position.x=(item+i-1)*8.5);
   if(guest){
-   const step=direction&&progress>0?Math.sin(progress*32)*.5:0;
-   guest.position.set(camera.position.x-1.26,.07+Math.abs(step)*.12,2.65);
-   guest.rotation.y=Math.PI-direction*1.57*Math.min(1,progress*8);
+   guest.position.set(x,.115+Math.abs(step)*.12,z);
+   guest.rotation.set(0,face,0);
    guest.children[1].rotation.x=guest.children[4].rotation.x=step;
    guest.children[2].rotation.x=guest.children[3].rotation.x=-step;
+   shadow.position.set(x,.106,z);
   }
-  camera.lookAt(camera.position.x*.93,2.54,0);camera.updateProjectionMatrix();renderer.render(scene,camera);
+  renderer.render(scene,camera);
  }
- function resize(){if(scene){renderer.setSize(hall.clientWidth,hall.clientHeight,false);draw(0)}}
+ function tick(now){
+  job=0;
+  const dt=Math.min(.075,(now-last)/1000);last=now;
+  const dx=ax+keys.has('d')-keys.has('a'),dz=az+keys.has('s')-keys.has('w');
+  const speed=Math.hypot(dx,dz);
+  if(speed<.08){draw();return}
+  const dist=dt*5/Math.max(1,speed),oldX=x,oldZ=z;
+  x=T.MathUtils.clamp(x+dist*dx,-3,(exhibits[room].length-1)*8.5+3);
+  z=T.MathUtils.clamp(z+dist*dz,2.98,6.36);
+  face=Math.atan2(dx,dz);
+  const moved=Math.hypot(x-oldX,z-oldZ);
+  phase+=moved*4;
+  const n=Math.round(x/8.5);
+  if(n!==item){
+   history.replaceState(history.state,'',route(room,n));show(room,n,true);
+  }
+  draw(moved&&!reduced.matches?Math.sin(phase)*.56:0);
+  job=requestAnimationFrame(tick);
+ }
+ function run(){
+  if(job)return;
+  last=performance.now()-25;job=requestAnimationFrame(tick);
+ }
+ function stop(){
+  keys.clear();ax=az=0;touch=null;knob.style.transform='';
+  cancelAnimationFrame(job);job=0;
+  if(scene&&panel.open)draw();
+ }
+ function steer(e){
+  const rect=pad.getBoundingClientRect(),radius=rect.width*.29;
+  const u=e.clientX-rect.left-rect.width/2,v=e.clientY-rect.top-rect.height/2;
+  const len=Math.max(radius,Math.hypot(u,v));
+  ax=u/len;az=v/len;
+  knob.style.transform='translate('+ax*radius+'px,'+az*radius+'px)';run();
+ }
+ pad.onpointerdown=e=>{
+  if(touch!==null)return;
+  touch=e.pointerId;pad.setPointerCapture(touch);steer(e);
+ };
+ pad.onpointermove=e=>{if(e.pointerId===touch)steer(e)};
+ pad.onpointerup=pad.onpointercancel=pad.onlostpointercapture=e=>{if(e.pointerId===touch)stop()};
+ pad.oncontextmenu=e=>e.preventDefault();
+ function resize(){if(scene){renderer.setSize(hall.clientWidth,hall.clientHeight,false);draw()}}
  const observer=new ResizeObserver(resize);observer.observe(hall);
  return {
-  walk(r,n,dir){
-   clear();direction=dir;roomSet(r,n);renderer.setSize(hall.clientWidth,hall.clientHeight,false);
-   const start=performance.now();
-   function tick(now){
-    const p=reduced.matches?1:Math.min(1,Math.max(0,(now-start)/740));
-    draw(1-p*p*(3-2*p));if(p<1)job=requestAnimationFrame(tick);
-   }
-   tick(start);
+  stop,
+  pick(u,v){
+   const ray=new T.Raycaster();
+   ray.setFromCamera({x:2*u-1,y:1-2*v},camera);
+   return pictures.indexOf(ray.intersectObjects(pictures,false)[0]?.object);
   },
-  dispose(){observer.disconnect();clear();cube.dispose();leaf.dispose();tube.dispose();renderer.dispose()}
+  key(k,down){
+   if(!k)return;
+   if(down){keys.add(k);canvas.focus({preventScroll:true});run()}
+   else keys.delete(k);
+  },
+  walk(r,n,changed){
+   stop();
+   if(changed||!scene){clear();roomSet(r)}
+   x=n*8.5;z=5.1;face=pi;
+   pilot.hidden=false;
+   if(changed)canvas.focus({preventScroll:true});
+   get('.instructions').textContent=matchMedia('(pointer:coarse)').matches?'スティックで歩く':'矢印キーで歩く　Enterで拡大';
+   resize();
+  },
+  dispose(){observer.disconnect();stop();clear();cube.dispose();leaf.dispose();tube.dispose();renderer.dispose()}
  };
 }
 if(one('#sea').hidden){
