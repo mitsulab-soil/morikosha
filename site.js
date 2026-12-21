@@ -63,11 +63,6 @@ function show(id,from=''){
  detail.scrollTop=0
  $('.close').focus()
 }
-function menu(open){$('#toggle').setAttribute('aria-expanded',open);$('#nav').classList.toggle('open',open);$('#toggle').textContent=open?'閉じる':'メニュー'}
-$('#toggle').onclick=()=>menu(!$('#nav').classList.contains('open'))
-document.addEventListener('click',e=>{if(!e.target.closest('#toggle'))menu(false)})
-document.addEventListener('keydown',e=>{if(e.key==='Escape')menu(false)})
-
 const links=[...document.querySelectorAll('#nav a[href^="#"]')]
 function mark(){
  const current=links.filter(a=>$(a.hash).getBoundingClientRect().top<=innerHeight*.36).sort((a,b)=>$(a.hash).offsetTop-$(b.hash).offsetTop).pop()

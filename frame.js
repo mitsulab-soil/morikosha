@@ -1,7 +1,8 @@
 (()=>{
- const toggle=document.querySelector('#frame-toggle'),nav=document.querySelector('#frame-nav');
+ const toggle=document.querySelector('.studio-head button'),nav=document.querySelector('.studio-head nav');
  if(toggle&&nav){
   function open(state){toggle.setAttribute('aria-expanded',state);toggle.textContent=document.documentElement.lang==='en'?(state?'Close':'Menu'):(state?'閉じる':'メニュー');nav.classList.toggle('open',state)}
+  matchMedia('(max-width:960px)').addEventListener('change',()=>open(false));
   toggle.onclick=()=>open(!nav.classList.contains('open'));
   document.addEventListener('click',e=>{if(!toggle.contains(e.target))open(false)});
   document.addEventListener('keydown',e=>{if(e.key==='Escape'&&nav.classList.contains('open')){open(false);toggle.focus()}});
