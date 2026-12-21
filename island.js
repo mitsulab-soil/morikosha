@@ -14,7 +14,7 @@ const sun=new T.DirectionalLight(0xfff0d2,2.38);
 sun.position.set(-9,17,8);sun.castShadow=true;
 Object.assign(sun.shadow.camera,{left:-10,right:10,top:10,bottom:-10,near:1,far:50});
 sun.shadow.mapSize.set(1024,1024);sun.shadow.bias=-.00025;sun.shadow.normalBias=.018;
-scene.add(new T.HemisphereLight(0xfff9ed,0xbde2e9,1.86),sun);
+const sky=new T.HemisphereLight(0xfff9ed,0xbde2e9,1.86);scene.add(sky,sun);
 const pi=Math.PI,cream=0xffefcf,teal=0x145966,red=0xdf5130,gold=0xffb13b,glass=0x3f8294,wood=0xad663a,white=0xfff9ec;
 let seed=125;
 const rnd=()=>((seed=seed*16807%2147483647)/2147483647);
@@ -159,6 +159,120 @@ for(const [g,items] of buckets){
  items.forEach(([m,c],i)=>{group.setMatrixAt(i,m);group.setColorAt(i,c)});
  group.castShadow=group.receiveShadow=true;scene.add(group);
 }
+// Lanterns and reflected light sit in the same world as the buildings.
+const glowCanvas=document.createElement('canvas');glowCanvas.width=glowCanvas.height=128;
+const pen=glowCanvas.getContext('2d'),gradient=pen.createRadialGradient(64,64,0,64,64,64);
+for(const [at,a] of [[0,1],[.08,.85],[.24,.38],[.55,.095],[1,0]])gradient.addColorStop(at,'rgba(255,255,255,'+a+')');
+pen.fillStyle=gradient;pen.fillRect(0,0,128,128);
+const glowTex=new T.CanvasTexture(glowCanvas),lights=new T.Group();scene.add(lights);
+function halo(x,y,z,r,c=0xffae45){
+ const glow=new T.Sprite(new T.SpriteMaterial({map:glowTex,blending:T.AdditiveBlending,color:c,depthWrite:false,transparent:true}));
+ glow.position.set(x,y,z);glow.scale.set(r,r,1);lights.add(glow);return glow;
+}
+const lampMat=new T.MeshBasicMaterial({color:0xffdf88});
+function lit(x,y,z,w,h,d){
+ const pane=new T.Mesh(cube,lampMat);pane.position.set(x,y,z);pane.scale.set(w,h,d);lights.add(pane);
+}
+for(let i=-3;i<=3;i++){
+ lit(i*.53,2.26,-.055,.379,.78,.026);
+ if(i%2===0)halo(i*.53,2.36,.02,1.48);
+}
+for(let i=0;i<4;i++)lit(2.08,2.22,-.57-i*.55,.02,1,.3);
+for(let i=-2;i<=2;i++)lit(bx+i*.41,1.27,bz+.887,.3,.77,.018);
+for(let x of [2.57,4.13])for(let z of [2.3,3.92,5.8]){
+ lit(x,.85,z,.14,.18,.14);halo(x,.93,z,.94);
+}
+for(let [x,z] of [[-1.09,1.48],[1.09,1.48],[-.75,3.42],[.74,3.42],[-2.23,2.5],[-3.94,2.5],[2.2,2.6]]){
+ const pole=mesh(cylinder,teal,x,.93,z);pole.scale.set(.046,.72,.046);
+ lit(x,1.38,z,.19,.29,.19);halo(x,1.43,z,1.18);
+ const cap=mesh(cone,red,x,1.61,z);cap.scale.set(.22,.16,.22);
+}
+const beacon=halo(lx,3.78,lz+.39,2.8,0xffd789);
+lit(lx,3.75,lz,.62,.5,.61);
+const beam=new T.Mesh(new T.CylinderGeometry(.98,.05,5.35,32,1,true),new T.ShaderMaterial({
+ transparent:true,depthWrite:false,side:T.DoubleSide,blending:T.AdditiveBlending,
+ vertexShader:'varying float k;void main(){k=uv.y;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',
+ fragmentShader:'varying float k;void main(){gl_FragColor=vec4(1.,.75,.36,.18*pow(1.-k,1.5));}'
+}));
+const swivel=new T.Group();lights.add(swivel);swivel.position.set(lx,3.76,lz);swivel.add(beam);
+beam.rotation.z=-1.68;beam.position.set(2.66,-.28,0);
+const shine=[];
+for(let i=0;i<37;i++){
+ const s=halo((rnd()-.5)*13,rnd()*3.3+.63,(rnd()-.42)*10,.07+rnd()*.14,0xffec94);
+ shine.push(s);
+}
+const birds=[];
+for(let i=0;i<4;i++){
+ const bird=new T.Group();scene.add(bird);
+ for(const k of [-1,1]){
+  const wing=mesh(new T.SphereGeometry(1,8,6),white,.15*k,0,0,bird);
+  wing.scale.set(.18,.026,.062);wing.rotation.z=.38*k;
+ }
+ birds.push(bird);
+}
+const hours=[...document.querySelectorAll('.hours button')];
+const palettes=[
+ [0xfff9ed,0xbde2e9,1.86,0xfff0d2,2.38,'day'],
+ [0xffe4cf,0xadb2e9,1.32,0xffb365,2.28,'sunset'],
+ [0xadc8ff,0x7876b5,.98,0x86bcff,1.32,'night']
+];
+function setLight(i){
+ const [a,b,ambient,c,key,name]=palettes[i];
+ q('.island').dataset.light=name;
+ document.documentElement.dataset.isleLight=name;
+ sky.color.setHex(a);sky.groundColor.setHex(b);sky.intensity=ambient;
+ sun.color.setHex(c);sun.intensity=key;lights.visible=i!==0;
+ glowTex.needsUpdate=true;
+ hours.forEach((el,j)=>el.setAttribute('aria-pressed',i===j));
+ for(const m of ripple)m.material.color.setHex([0xf8fffa,0xffdfae,0x6ec9e0][i]);
+ try{sessionStorage.setItem('island-light',String(i))}catch{}
+}
+let initial=1;
+try{const saved=sessionStorage.getItem('island-light');if(['0','1','2'].includes(saved))initial=Number(saved)}catch{}
+setLight(initial);
+hours.forEach((b,i)=>b.onclick=()=>{setLight(i);update()});
+// The original 24-year-old traveler from きょうは図鑑. Adjacent voxels are combined by color and joint.
+const traveler=new T.Group(),limbs=[];
+scene.add(traveler);
+for(const [x,y] of [[0,0],[-1.5,5],[1.5,5],[-4.5,11],[4.5,11]]){
+ const pivot=new T.Group();pivot.position.set(x,y,0);limbs.push(pivot);traveler.add(pivot);
+}
+const pieces=[[-6.0,7.0,4.0,3,4,3,"#d98b4f",3],[-6.0,9.5,4.0,1,1,1,"#1d2a33",3],[-4.5,5.5,0.0,2,1,3,"#f6c9a0",3],[-4.5,9.0,0.0,2,6,3,"#27406b",3],[-5.0,19.0,-1.0,1,6,5,"#4a2c1c",0],[0.0,13.5,0.5,9,1,8,"#f6c9a0",0],[0.0,17.5,-4.0,9,7,1,"#4a2c1c",0],[0.0,17.5,0.0,9,7,7,"#f6c9a0",0],[-4.0,14.5,4.0,1,1,1,"#f19a86",0],[-3.5,18.0,4.0,2,6,1,"#f6c9a0",0],[-2.5,20.0,5.0,4,2,1,"#4a2c1c",0],[0.5,21.5,-1.0,10,1,5,"#4a2c1c",0],[0.0,21.5,3.0,9,1,3,"#4a2c1c",0],[0.0,8.5,-0.5,7,7,4,"#27406b",0],[-3.0,8.5,2.0,1,7,1,"#27406b",0],[0.0,12.0,3.0,7,2,1,"#e23b32",0],[0.0,12.5,0.0,7,1,5,"#e23b32",0],[-2.0,14.5,4.0,3,1,1,"#f6c9a0",0],[0.0,22.5,0.5,7,1,6,"#4a2c1c",0],[-1.5,0.5,0.5,2,1,4,"#1d2a33",1],[-1.5,3.0,0.0,2,4,3,"#3c5468",1],[-2.0,8.5,2.0,1,7,1,"#b97f14",0],[0.0,8.5,-4.0,5,5,3,"#f0b429",0],[0.0,11.5,-4.0,5,1,3,"#b97f14",0],[-2.0,16.0,4.0,1,2,1,"#1d2a33",0],[1.0,19.0,4.0,7,4,1,"#f6c9a0",0],[0.0,8.5,2.0,3,7,1,"#27406b",0],[0.0,16.0,4.0,3,2,1,"#f6c9a0",0],[0.0,14.5,4.0,1,1,1,"#dda67c",0],[2.0,20.5,5.0,5,1,1,"#4a2c1c",0],[0.0,24.0,1.0,1,2,1,"#4a2c1c",0],[1.5,0.5,0.5,2,1,4,"#1d2a33",2],[1.5,3.0,0.0,2,4,3,"#3c5468",2],[2.0,14.5,4.0,3,1,1,"#f6c9a0",0],[1.5,24.5,1.0,2,1,1,"#4a2c1c",0],[2.0,8.5,2.0,1,7,1,"#b97f14",0],[2.5,8.5,3.0,2,1,1,"#b32824",0],[2.5,10.0,3.0,2,2,1,"#e23b32",0],[2.0,16.0,4.0,1,2,1,"#1d2a33",0],[3.0,8.5,2.0,1,7,1,"#27406b",0],[3.5,16.0,4.0,2,2,1,"#f6c9a0",0],[3.5,19.5,5.0,2,1,1,"#4a2c1c",0],[4.5,5.5,0.0,2,1,3,"#f6c9a0",4],[4.5,9.0,0.0,2,6,3,"#27406b",4],[4.0,14.5,4.0,1,1,1,"#f19a86",0],[5.0,18.5,-1.0,1,5,5,"#4a2c1c",0]];
+const travelerPaint=new Map();
+for(const [x,y,z,w,h,d,color,j] of pieces){
+ if(!travelerPaint.has(color))travelerPaint.set(color,new T.MeshStandardMaterial({color,roughness:.87,emissive:color,emissiveIntensity:.19}));
+ const part=new T.Mesh(cube,travelerPaint.get(color));
+ part.position.set(x,y,z).sub(limbs[j].position);part.scale.set(w,h,d);limbs[j].add(part);
+}
+traveler.scale.setScalar(.065);
+const shade=new T.Mesh(new T.CircleGeometry(.4,30),new T.MeshBasicMaterial({color:0x432d21,transparent:true,opacity:.22,depthWrite:false}));
+shade.rotation.x=-Math.PI/2;scene.add(shade);
+function stroll(){
+ const phase=(t+3)%16;
+ const moving=phase<4||phase>9&&phase<13;
+ const ease=x=>.5-.5*Math.cos(Math.PI*Math.min(1,Math.max(0,x)));
+ const distance=ease(phase/4)-ease((phase-9)/4);
+ const swing=moving?Math.sin(phase*Math.PI*3)*.48:0;
+ const wave=phase>4&&phase<8?ease((phase-4)*2)-ease((phase-7.5)*2):0;
+ traveler.position.set(-.09,.64+.105*Math.abs(swing),1.94+2.27*distance);
+ traveler.rotation.y=.17+.23*distance+Math.PI*(ease((phase-8)/1)+ease((phase-13)/1));
+ limbs[1].rotation.x=swing;limbs[2].rotation.x=-swing;
+ limbs[3].rotation.x=-swing;limbs[4].rotation.x=swing;
+ limbs[4].rotation.z=wave*(2.12+.24*Math.sin(phase*7));
+ shade.position.set(traveler.position.x,.642,traveler.position.z);
+}
+function weather(){
+ stroll();
+ swivel.rotation.y=.38+Math.sin(t*.45)*.85;
+ beacon.material.opacity=.82+.17*Math.sin(3*t);
+ shine.forEach((s,i)=>{s.material.opacity=.55+.45*Math.sin(t*1.7+i*4)});
+ birds.forEach((bird,i)=>{
+  const a=t*.17+i*.235;
+  bird.position.set(-3.1+2.45*Math.sin(a),4.58+.28*Math.sin(a*3)+i*.16,-2.3+1.55*Math.cos(a));
+  bird.rotation.y=a;bird.rotation.z=.16*Math.sin(a*2);
+  bird.children.forEach((wing,j)=>wing.rotation.z=(j?1:-1)*(.27+.36*Math.sin(t*3+i)));
+ });
+}
 const destinations=[
  [0,3,-1,'#make','HP制作を体験する',5.7],
  [bx,1.8,bz,'#works','図鑑を試し読み',2.65],
@@ -180,14 +294,14 @@ function render(){
  renderer.render(scene,camera);
 }
 function frame(now){
- if(!inside||document.hidden||canvas.hidden)return;
+ if(document.documentElement.classList.contains("in-tour")||!inside||document.hidden||canvas.hidden)return;
  const delta=Math.min(65,now-last);
  if(delta<(Math.abs(zoom-scale)>.002||Math.abs(angle-yaw)>.002?32:50)){raf=requestAnimationFrame(frame);return}
  last=now;
  const k=reduce.matches||paused?1:1-Math.exp(-delta/195);
  angle+=(yaw-angle)*k;scale+=(zoom-scale)*k;focus.lerp(target,k);
  if(!paused){
-  t+=delta*.001;
+  t+=delta*.001;weather();
   boat.position.y=.025+.07*Math.sin(t*1.7);boat.rotation.z=.075*Math.sin(t*1.5);
   cursor.position.y=4.22+.13*Math.sin(2*t);cursor.position.x=1.18+.12*Math.cos(2*t);
   ripple.forEach((m,i)=>{const a=(t*.23+i/3)%1;m.scale.setScalar((6.29+a*1.52)/(6.35+i*.4));m.material.opacity=.75*(1-a)});
@@ -205,11 +319,13 @@ function choose(i){
   target.set(d[0],d[1],d[2]);zoom=i===0?1.71:1.97;yaw=i===1?-.29:.28;
   guide.lastElementChild.href=d[3];guide.lastElementChild.textContent=d[4]+' ↘';
  }else{target.set(0,1.02,0);zoom=1;yaw=.34}
- places.hidden=controls.hidden=!!d;guide.hidden=!d;update();
+ places.hidden=controls.hidden=!!d;guide.hidden=true;update();
+ if(d)document.dispatchEvent(new CustomEvent('island-in',{detail:i}));
+ else document.dispatchEvent(new Event('island-cancel'));
 }
-pins.forEach((p,i)=>p.onclick=()=>{choose(i);guide.lastElementChild.focus({preventScroll:true})});
+pins.forEach((p,i)=>p.onclick=()=>{choose(i)});
 function reset(){const old=choice;choose(-1);pins[old]?.focus({preventScroll:true})}
-q('#resetView').onclick=reset;
+document.addEventListener('island-out',()=>choose(-1));
 q('#west').onclick=()=>{yaw-=.37;update()};q('#east').onclick=()=>{yaw+=.37;update()};
 function playback(){
  q('#tide').textContent=paused?'▶':'Ⅱ';q('#tide').setAttribute('aria-label',paused?'動きを再生':'動きを止める');update();
@@ -230,15 +346,15 @@ canvas.onpointerup=e=>{
   const hit=ray.intersectObjects(scene.children,true)[0];
   if(hit){
    const {x,z}=hit.point;
-   if(x<-1.8&&z>0)choose(1);else if(x>2.05)choose(2);else if(Math.abs(x)<2.4&&z<1.5)choose(0);
+   if(hit.object.parent?.parent===traveler||x<-1.8&&z>0)choose(1);else if(x>2.05)choose(2);else if(Math.abs(x)<2.4&&z<1.5)choose(0);
   }
  }drag=null;
 };
 canvas.onpointercancel=()=>{drag=null};
-guide.lastElementChild.addEventListener('click',()=>{choose(-1)});
+
 canvas.addEventListener('webglcontextlost',fallback);
 document.addEventListener('visibilitychange',update);
 new ResizeObserver(resize).observe(canvas);
 new IntersectionObserver(([entry])=>{inside=entry.isIntersecting;update()}).observe(canvas);
-controls.hidden=places.hidden=false;resize();still.hidden=true;playback();
+weather();controls.hidden=places.hidden=false;resize();still.hidden=true;playback();
 })();
