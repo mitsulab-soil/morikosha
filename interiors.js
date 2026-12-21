@@ -113,19 +113,19 @@ const arrows={arrowleft:'a',arrowright:'d',arrowup:'w',arrowdown:'s',a:'a',d:'d'
 panel.addEventListener('keydown',e=>{
  if(e.altKey||e.ctrlKey||e.metaKey)return;
  const k=arrows[e.key.toLowerCase()];
+ if(view&&view.key(e,true))return;
  if(k){
   e.preventDefault();
-  if(view)view.key(k,true);
-  else if(!e.repeat&&(k==='a'||k==='d'))move(k==='a'?-1:1);
+  if(!view&&!e.repeat&&(k==='a'||k==='d'))move(k==='a'?-1:1);
  }else if(view&&e.key==='Enter'&&e.target===canvas){e.preventDefault();if(!e.repeat)inspect.click()}
 });
-window.addEventListener('keyup',e=>view?.key(arrows[e.key.toLowerCase()],false));
+window.addEventListener('keyup',e=>view?.key(e,false));
 window.addEventListener('blur',()=>view?.stop());
 document.addEventListener('visibilitychange',()=>view?.stop());
 canvas.tabIndex=0;canvas.removeAttribute('aria-hidden');
 canvas.setAttribute('aria-label','展示室。矢印キーまたはWASDで移動、Enterで作品を拡大');
 let start;
-hall.addEventListener('pointerdown',e=>{if(!e.target.closest('button,.pilot'))start=[e.clientX,e.clientY]});
+hall.addEventListener('pointerdown',e=>{if(!view&&!e.target.closest('button,.pilot'))start=[e.clientX,e.clientY]});
 hall.onpointercancel=()=>start=null;
 hall.addEventListener('pointerup',e=>{
  if(!start)return;
@@ -211,7 +211,7 @@ function makeHall(){
   const sun=new T.DirectionalLight(night?0x8ebaff:dusk?0xffd19c:0xffefda,night?.95:1.48);sun.position.set(-6,8,5);scene.add(sun);
   const count=exhibits[r].length,width=count*8.5,mid=(width-8.5)/2;
   box(wall,mid,3,-.25,width,8,.4);
-  box(0xc08b58,mid,6.45,3,width,.14,6.2);
+  box(0xc08b58,mid,6.45,5,width,.14,11.2);
   box(pine,mid,6.22,5.92,width,.29,.24);
   box(pine,mid,-.14,7,width,.21,15);
   for(const side of [-1,1]){
@@ -305,6 +305,23 @@ function makeHall(){
    part(tube,accent,x,.09,3.5,2.16,.014,1.09);
   }
   windowBay(mid+width/2);
+  // 振り返ったときの手前の壁：腰板・格子窓・灯り・鉢
+  box(wall,mid,3,10.6,width,8,.2);box(pine,mid,6.22,10.35,width,.29,.24);
+  for(let k=0;k<count;k++){
+   const x=k*8.5;
+   box(accent,x,.64,10.42,8.5,1.23,.16);box(oak,x,1.27,10.36,8.5,.1,.22);
+   for(const side of [-1,1]){
+    const wx=x+side*2.15;
+    box(ink,wx,3.3,10.46,2.3,3.5,.12);box(night?0x28456a:dusk?0xffbea0:0xa2deed,wx,3.3,10.4,2.1,3.3,.05);
+    box(blue,wx,2.2,10.37,2.1,1.05,.03);
+    for(let j=-1;j<=1;j++)box(ivory,wx+j*.7,3.3,10.34,.05,3.3,.05);
+    box(ivory,wx,3.3,10.34,2.1,.05,.05);box(oak,wx,1.55,10.25,2.5,.12,.35);
+   }
+   box(pine,x,1.4,10.38,.12,2.8,.12);part(tube,amber,x,3.3,10.3,.26,.38,.26);part(leaf,0xffedab,x,3.3,10.25,.2,.2,.2);
+   part(tube,red,x+3.4,.38,9.85,.42,.76,.42);for(let i=0;i<7;i++)part(leaf,i%2?0x51804b:0x73984d,x+3.4+Math.sin(i*2.3)*.28,.95+i*.17,9.85+Math.cos(i*2.3)*.22,.21,.5,.21,Math.cos(i*3)*.8,i);
+   // 回廊の真ん中に、座って眺める低い腰掛け
+   box(oak,x,.42,7.7,2.6,.12,.66);for(const sx of [-1,1])box(pine,x+sx*1.05,.2,7.7,.14,.4,.5);
+  }
   assemble();
   guest=window.makeIslandGuest?.();
   if(!guest)throw Error("主人公を読み込めません");
@@ -315,16 +332,24 @@ function makeHall(){
    shadow.rotation.x=-pi/2;shadow.scale.y=.62;scene.add(shadow);
   }
  }
- const keys=new Set(),knob=pad.querySelector('i');
- let x=0,z=5.1,face=pi,phase=0,last=0,touch=null,ax=0,az=0;
+ pad.hidden=true;
+ const roam=window.Roam(canvas,{yaw:0,pitch:.22,dist:3.7,min:1.5,max:6.5,low:-.1,high:1.05,onInput:()=>run(),
+  onTap:e=>{const b=hall.getBoundingClientRect(),hit=api.pick((e.clientX-b.left)/b.width,(e.clientY-b.top)/b.height);
+   if(hit>=0){if(hit!==item){history.replaceState(history.state,'',route(room,hit));show(room,hit,true)}inspect.click()}else canvas.focus({preventScroll:true})}});
+ const look=new T.Vector3(0,1.4,5.1),eyeAt=look.clone();
+ let x=0,z=5.1,face=pi,phase=0,last=0,idle=0;
  function draw(step=0){
   if(!scene||!hall.clientHeight)return;
   const aspect=hall.clientWidth/hall.clientHeight;
-  camera.aspect=aspect;
-  camera.fov=2*Math.atan(Math.max(4.42,3.54/aspect)/10.8)*180/pi;
-  camera.position.set(x,6.7,12.6+Math.max(0,z-5)*.76);
-  camera.lookAt(x,2.05,2.65+Math.max(0,z-5)*.76);
-  camera.updateProjectionMatrix();
+  camera.aspect=aspect;camera.fov=aspect<1?78:58;camera.updateProjectionMatrix();
+  eyeAt.set(x,1.95,z);look.lerp(eyeAt,.25);
+  roam.place(camera,look.x,look.y,look.z);
+  // 部屋の壁・床・天井の内側にカメラをとどめる
+  const end=(exhibits[room].length-1)*8.5;
+  camera.position.x=T.MathUtils.clamp(camera.position.x,-3.95,end+3.95);
+  camera.position.z=T.MathUtils.clamp(camera.position.z,.6,10.1);
+  camera.position.y=T.MathUtils.clamp(camera.position.y,.45,6.05);
+  camera.lookAt(look);camera.updateMatrixWorld();
   lights.forEach((l,i)=>l.position.x=(item+i-1)*8.5);
   if(guest){
    guest.position.set(x,.115+Math.abs(step)*.12,z);
@@ -338,13 +363,19 @@ function makeHall(){
  function tick(now){
   job=0;
   const dt=Math.min(.075,(now-last)/1000);last=now;
-  const dx=ax+keys.has('d')-keys.has('a'),dz=az+keys.has('s')-keys.has('w');
-  const speed=Math.hypot(dx,dz);
-  if(speed<.08){draw();return}
-  const dist=dt*5/Math.max(1,speed),oldX=x,oldZ=z;
-  x=T.MathUtils.clamp(x+dist*dx,-3,(exhibits[room].length-1)*8.5+3);
-  z=T.MathUtils.clamp(z+dist*dz,2.98,6.36);
-  face=Math.atan2(dx,dz);
+  const go=roam.input(dt),dx=go.x,dz=go.z;
+  const speed=go.m;
+  if(speed<.08){
+   draw();
+   if(roam.busy()||look.distanceToSquared(eyeAt)>1e-4||++idle<12)job=requestAnimationFrame(tick);
+   return;
+  }
+  idle=0;
+  const dist=dt*4.6,oldX=x,oldZ=z;
+  x=T.MathUtils.clamp(x+dist*dx,-3.3,(exhibits[room].length-1)*8.5+3.3);
+  z=T.MathUtils.clamp(z+dist*dz,2.98,9.55);
+  if(Math.abs(z-7.7)<.55&&Math.abs(x-Math.round(x/8.5)*8.5)<1.45){x=oldX;z=oldZ}
+  const want=Math.atan2(dx,dz);face+=Math.atan2(Math.sin(want-face),Math.cos(want-face))*Math.min(1,dt*11);
   const moved=Math.hypot(x-oldX,z-oldZ);
   phase+=moved*4;
   const n=Math.round(x/8.5);
@@ -359,49 +390,37 @@ function makeHall(){
   last=performance.now()-25;job=requestAnimationFrame(tick);
  }
  function stop(){
-  keys.clear();ax=az=0;touch=null;knob.style.transform='';
+  roam.stop();
   cancelAnimationFrame(job);job=0;
   if(scene&&panel.open)draw();
  }
- function steer(e){
-  const rect=pad.getBoundingClientRect(),radius=rect.width*.29;
-  const u=e.clientX-rect.left-rect.width/2,v=e.clientY-rect.top-rect.height/2;
-  const len=Math.max(radius,Math.hypot(u,v));
-  ax=u/len;az=v/len;
-  knob.style.transform='translate('+ax*radius+'px,'+az*radius+'px)';run();
- }
- pad.onpointerdown=e=>{
-  if(touch!==null)return;
-  touch=e.pointerId;pad.setPointerCapture(touch);steer(e);
- };
- pad.onpointermove=e=>{if(e.pointerId===touch)steer(e)};
- pad.onpointerup=pad.onpointercancel=pad.onlostpointercapture=e=>{if(e.pointerId===touch)stop()};
- pad.oncontextmenu=e=>e.preventDefault();
  function resize(){if(scene){renderer.setSize(hall.clientWidth,hall.clientHeight,false);draw()}}
  const observer=new ResizeObserver(resize);observer.observe(hall);
- return {
-  stop,
+ const api={
+  stop,roam,
   pick(u,v){
    const ray=new T.Raycaster();
    ray.setFromCamera({x:2*u-1,y:1-2*v},camera);
    return pictures.indexOf(ray.intersectObjects(pictures,false)[0]?.object);
   },
-  key(k,down){
-   if(!k)return;
-   if(down){keys.add(k);canvas.focus({preventScroll:true});run()}
-   else keys.delete(k);
+  key(e,down){
+   if(!roam.key(e,down))return false;
+   if(down){canvas.focus({preventScroll:true});run()}
+   return true;
   },
   walk(r,n,changed){
    stop();
    if(changed||!scene){clear();roomSet(r)}
-   x=n*8.5;z=5.1;face=pi;
+   x=n*8.5;z=5.1;face=pi;const tall=hall.clientHeight>hall.clientWidth*.9;roam.state.yaw=0;roam.state.pitch=tall?.2:.08;roam.state.dist=4.6;
+   look.set(x,1.95,z);roam.enable(true);
    pilot.hidden=false;
    if(changed)canvas.focus({preventScroll:true});
-   get('.instructions').textContent=matchMedia('(pointer:coarse)').matches?'スティックで歩く':'矢印キーで歩く　Enterで拡大';
+   get('.instructions').textContent=matchMedia('(pointer:coarse)').matches?'左で歩く・右で見回す　作品をタップ':'WASDで歩く　ドラッグで見回す　作品をクリック';
    resize();
   },
-  dispose(){observer.disconnect();stop();clear();cube.dispose();leaf.dispose();tube.dispose();renderer.dispose()}
+  dispose(){roam.destroy();observer.disconnect();stop();clear();cube.dispose();leaf.dispose();tube.dispose();renderer.dispose()}
  };
+ return api;
 }
 if(one('#sea').hidden){
  const entrance=one('.places');
