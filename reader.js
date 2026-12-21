@@ -3,13 +3,23 @@
  const pics=[...read.querySelectorAll('.sample-leaf img')];
  const tools=document.createElement('div');
  tools.className='leaf-tools';
- tools.innerHTML='<button type="button" aria-label="前の見本">← 前へ</button><output aria-live="polite"></output><button type="button" aria-label="次の見本">次へ →</button>';
+ tools.innerHTML='<button type="button" aria-label="前の見本">← 前へ</button><output aria-hidden="true"></output><button type="button" aria-label="次の見本">次へ →</button>';
  const [prev,next]=tools.querySelectorAll('button');
- tools.append(viewer.querySelector('.close'));viewer.prepend(tools);
+ const closeButton=viewer.querySelector('.close');
+ closeButton.onclick=()=>viewer.close();
+ closeButton.autofocus=true;
+ tools.append(closeButton);viewer.prepend(tools);
  const photo=viewer.querySelector('img');
+ const description=document.createElement('span');
+ description.id='page-description';
+ description.setAttribute('aria-live','polite');
+ description.style.cssText='position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)';
+ viewer.append(description);
+ viewer.setAttribute('aria-describedby',description.id);
  let pos=0;
  function change(i){
   if(i<0||i>=pics.length)return;
+  description.textContent='見本'+(i+1)+'枚目、全'+pics.length+'枚。'+pics[i].alt;
   pos=i;photo.src=pics[i].src;photo.alt=pics[i].alt;
   tools.querySelector('output').textContent=(i+1)+' / '+pics.length;
   prev.disabled=i===0;next.disabled=i===pics.length-1;
@@ -26,6 +36,7 @@
   const i=pics.indexOf(b.querySelector('img'));
   prev.hidden=next.hidden=tools.querySelector('output').hidden=i<0;
   if(i>=0)change(i);
+  else description.textContent=b.querySelector('img').alt;
  },true));
  let start=null;
  photo.addEventListener('touchcancel',()=>{start=null},{passive:true});
@@ -46,7 +57,7 @@
  button.hidden=false;reset();
  button.onclick=()=>{
   if(active){stop();return}
-  const voice=new SpeechSynthesisUtterance(pics.map(p=>p.alt).join('　'));
+  const voice=new SpeechSynthesisUtterance(pics.map((p,i)=>'見本'+(i+1)+'枚目。'+p.alt).join('　'));
   voice.lang='ja-JP';voice.rate=.93;active=voice;
   voice.onend=()=>{if(active===voice)reset()};
   voice.onerror=()=>{if(active===voice)reset('音声を再生できません。絵の下の説明をご覧ください。')};
