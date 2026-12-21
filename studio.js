@@ -59,3 +59,46 @@ if('IntersectionObserver' in window && Element.prototype.animate){
  },{threshold:.08});
  document.querySelectorAll('.case>img,.studio>img,.editions>div,.appset>div').forEach(el=>observer.observe(el));
 }
+
+(()=>{
+ const menu=document.querySelector('#business');
+ if(!menu)return;
+ const moods=[...document.querySelectorAll('.moods button')];
+ const proof=document.querySelector('.proof'),picture=proof.querySelector('img');
+ let selected=0;
+ function showChoice(i){
+  selected=i;
+  const id=menu.value+'-'+(i+1);
+  const sector=menu.selectedOptions[0].textContent;
+  moods.forEach((el,j)=>el.setAttribute('aria-pressed',i===j));
+  picture.src='assets/card-'+id+'.jpg';
+  picture.alt=sector+'のホームページ見本・'+moods[i].textContent;
+  proof.href='preview/'+id+'.html';
+  document.querySelector('#journey').href='website.html?gyoshu='+menu.value+'&style='+(i+1)+'#flow';
+  document.querySelector('#mood').textContent=sector+'　／　'+moods[i].getAttribute('aria-label');
+  if(!matchMedia('(prefers-reduced-motion: reduce)').matches){
+   proof.querySelector('div').animate?.([{transform:'rotateY(-24deg) translateZ(-60px)',opacity:.5},{transform:'rotateY(0deg)',opacity:1}],{duration:570,easing:'cubic-bezier(.16,.75,.28,1)'});
+  }
+ }
+ menu.onchange=()=>showChoice(selected);
+ moods.forEach((el,i)=>el.onclick=()=>showChoice(i));
+ if(menu.value!=='kenchiku')showChoice(0);
+})();
+
+(()=>{
+ const reduced=matchMedia('(prefers-reduced-motion: reduce)');
+ if(!window.IntersectionObserver||!Element.prototype.animate)return;
+ const enter=new IntersectionObserver(entries=>{
+  for(const item of entries){
+   if(!item.isIntersecting)continue;
+   const el=item.target;
+   enter.unobserve(el);
+   if(reduced.matches)continue;
+   const right=el.parentElement.matches(':nth-child(even)');
+   el.animate([{transform:'perspective(1100px) translateY(36px) rotateX(12deg) rotateY('+(right?-7:7)+'deg)',opacity:.6},
+    {transform:'perspective(1100px) translateY(0) rotateX(0) rotateY(0)',opacity:1}],
+    {duration:760,easing:'cubic-bezier(.15,.68,.2,1)'});
+  }
+ },{threshold:.1});
+ document.querySelectorAll('.work-grid a>div,.bookstage,.invitation h2').forEach(el=>enter.observe(el));
+})();

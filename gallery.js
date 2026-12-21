@@ -4,12 +4,14 @@ const scope=exhibit||document, en=document.documentElement.lang==='en';
 const cover=document.querySelector(exhibit?'.booktop .preview img':'.editions .jacket img');
 const $=s=>scope.querySelector(s), canvas=$('.viewport canvas'), still=$('.viewport img'), visit=$('.visit');
 const buttons=[...scope.querySelectorAll('.directory button')];
-const labels=['朝麦パン店の事例','和菓子「花ごよみ」の事例','HP制作 1ページ98,000円','アプリ体験・各3,000円','試し読み・各500円','素材を見る・各1,500円'];
+const play=scope.querySelector('#play');
+let running=false,clock=0,tick,visible=true;
+const labels=['朝麦パン店のロゴ','和菓子「花ごよみ」の事例','HP制作を体験','アプリ体験・各3,000円','試し読み・各500円','素材を見る・各1,500円'];
 const samples=['asamugi.jpg','hanagoyomi.webp','web.jpg','hikari.png','cover-jobs.jpg','town.png','logo.svg','logo.svg'];
 let current=0, renderer, scene, camera, model, angle, pitch, frame;
 const T=window.THREE;
 function fallback(){
- canvas.hidden=true;$('.spin').hidden=true;still.hidden=false;
+ running=false;cancelAnimationFrame(tick);canvas.hidden=true;$('.spin').hidden=true;still.hidden=false;
  still.src=(current===4&&cover?.src)||samples[current];still.alt=en?'Design preview':(cover?.alt||['朝麦パン店の看板','花ごよみの贈答箱','ホームページ制作例','撮影プランの見積もり画面','おしごと図鑑の表紙','日本の町の収録例','杜工舎のロゴ','杜工舎のロゴ'][current]);
 }
 let motion,finishMotion;
@@ -19,12 +21,23 @@ function reveal(){
  stopMotion();
  if(reduced.matches)return;
  const start=performance.now(),end=angle;
+ const pieces=model.children.map(o=>[o,o.scale.clone(),o.position.clone()]);
+ const restore=()=>pieces.forEach(([o,size,pos])=>{o.scale.copy(size);o.position.copy(pos);o.geometry.setDrawRange(0,Infinity)});
+
  const lid=model.children.filter(o=>o.userData.lid).map(o=>[o,o.position.clone()]);
- finishMotion=()=>{model.position.x=0;for(const [part,p] of lid)part.position.copy(p)};
+ finishMotion=()=>{restore();model.position.x=0;for(const [part,p] of lid)part.position.copy(p)};
  function step(now){
-  const t=Math.min(1,Math.max(0,(now-start)/(lid.length?1450:950)));
+  const t=Math.min(1,Math.max(0,(now-start)/(lid.length?1650:1380)));
   const k=reduced.matches?0:(1-t)**3;
   angle=end-.48*k;
+  if(!lid.length)pieces.forEach(([o,size,pos],i)=>{
+   const u=reduced.matches?1:Math.min(1,Math.max(.001,(t-.28*i/pieces.length)/.72));
+   const v=1-(1-u)**3;
+   o.scale.copy(size).multiplyScalar(v);
+   o.position.copy(pos).multiplyScalar(v);
+   o.position.z+=Math.sin(u*Math.PI)*.8;
+   if(o.geometry.type==='TorusGeometry')o.geometry.setDrawRange(0,3*Math.floor(o.geometry.index.count*u/3));
+  });
   if(lid.length)model.position.x=-2.25*k*Math.cos(angle);
   for(const [part,p] of lid)part.position.set(p.x+4.6*k,p.y+.39*k+.86*Math.sin(Math.PI*k),p.z+.17*k);
   draw();
@@ -33,18 +46,19 @@ function reveal(){
  step(start);
 }
 function select(i){
+ clock=0;
  stopMotion();
  current=i;buttons.forEach((b,k)=>{b.setAttribute('aria-pressed',i===k);b.tabIndex=i===k?0:-1});
  if(visit){visit.href=buttons[i].dataset.url;visit.textContent=labels[i]+'　↗';}
  if(!renderer||canvas.hidden)return fallback();
  if(model){scene.remove(model);model.traverse(o=>{if(o.isMesh){o.geometry.dispose();o.material.map?.dispose();o.material.dispose()}})}
  model=new T.Group();scene.add(model);
- [bakery,gift,()=>device(false),()=>device(true),book,post,letter,plaque][i]();
+ [symbol,gift,()=>device(false),()=>device(true),book,post,letter,plaque][i]();
  const bounds=new T.Box3().setFromObject(model),center=bounds.getCenter(new T.Vector3());
  model.children.forEach(o=>o.position.sub(center));
- angle=[-.55,-.32,-.33,-.4,-.42,-.52,-.28,-.4][i];pitch=[.42,.83,.22,.21,.28,.4,.18,.24][i];
+ angle=[-.35,-.32,-.33,-.4,-.42,-.52,-.28,-.4][i];pitch=[.18,.83,.22,.21,.28,.4,.18,.24][i];
  canvas.setAttribute('role','img');
- canvas.setAttribute('aria-label',en?'3D model. Drag or use arrow keys to rotate.':(cover?.alt&&i===4?cover.alt:['パン屋の店舗と看板','花の和菓子を六つ収めた贈答箱','山並みを描いたWebサイト','見積もりアプリ','図鑑','赤いポストと植木','封蝋を押した手紙','杜工舎の印'][i])+'の3D模型。左右ドラッグ・矢印キーで回転');
+ canvas.setAttribute('aria-label',en?'3D model. Drag or use arrow keys to rotate.':(cover?.alt&&i===4?cover.alt:['朝麦パン店の食パンと日の出のロゴ','花の和菓子を六つ収めた贈答箱','建築会社のWebサイト見本','見積もりアプリ','図鑑','赤いポストと植木','封蝋を押した手紙','杜工舎の印'][i])+'の3D模型。左右ドラッグ・矢印キーで回転');
  draw();reveal();
 }
 function draw(){
@@ -85,34 +99,38 @@ function tree(x,z){
  cyl(x,.35,z,.28,.7,red,9);cyl(x,.68,z,.34,.12,oak,9);cyl(x,1,z,.07,1.1,oak);
  for(let j=0;j<7;j++)orb(x+Math.sin(j*5)*.28,1.26+j*.115,z+Math.cos(j*5)*.23,.34,[green,0x588153,0x789340][j%3]);
 }
-function bakery(){
- slab(6.9,4.7);box(0,1.61,-.43,5.4,3.2,3.1,oak);
- for(let i=0;i<31;i++)box(-2.63+i*.175,1.62,1.15,.13,3.14,.12,i%3?honey:oak);
- for(const side of [-1,1])for(let i=0;i<15;i++)box(side*2.71,1.59,-1.91+i*.2,.06,3.17,.14,honey);
- for(const side of [-1,1]){
-  box(side*2.78,1.62,-.65,.12,1.74,1.84,dark);
-  for(let j=0;j<3;j++)for(let k=0;k<2;k++)box(side*2.856,1.24+k*.76,-1.18+j*.53,.05,.66,.44,k?cream:honey);
-  box(side*2.87,.75,-.65,.3,.12,2.04,oak);
+function symbol(){
+ // A loaf silhouette, with a sunrise cut into the face.
+ const face=new T.Shape();
+ face.moveTo(-1.82,-1.65);face.lineTo(-1.82,.22);
+ face.bezierCurveTo(-2.86,1.9,-1.2,2.15,0,2.15);
+ face.bezierCurveTo(1.2,2.15,2.86,1.9,1.82,.22);
+ face.lineTo(1.82,-1.65);face.closePath();
+ function solid(shape,depth,z,color){
+  return mesh(new T.ExtrudeGeometry(shape,{depth,bevelSegments:3,bevelSize:.025,bevelThickness:.025,curveSegments:32}),color,0,0,z);
  }
- box(2.74,2.89,.81,1.06,.07,.09,dark);
- box(3.13,2.36,.81,.82,.85,.13,green);
- cyl(3.13,2.36,.81,.23,.16,gold).rotation.x=Math.PI/2;
- box(0,3.23,-.42,5.95,.22,3.74,dark);
- for(let j=0;j<27;j++)box(-2.86+j*.22,3.37,-.42,.09,.09,3.72,green);
- box(-1.39,1.2,1.27,1.45,2.4,.15,dark);
- box(-1.39,1.19,1.37,1.19,2.25,.07,green);
- box(-.99,1.02,1.45,.065,.45,.09,gold);
- box(.88,1.32,1.27,2.52,1.88,.16,dark);
- box(.88,1.32,1.38,2.32,1.7,.09,0x754128);
+ solid(face,.44,-.52,0x8a301d);
+ solid(face,.09,-.04,0xe74414);
+ solid(face,.055,.07,0xfff2d7).scale.set(.92,.91,1);
+ const sun=new T.Shape();sun.absarc(0,-1.08,.78,0,Math.PI,false);sun.closePath();
+ solid(sun,.16,.14,0xeb4919);
+ for(let j=0;j<9;j++){
+  const a=.065+j*Math.PI/9,b=(j+1)*Math.PI/9-.065;
+  const ray=new T.Shape();
+  for(const [u,r] of [[a,.94],[a+.02,1.5+1.02*Math.sin(a)],[b-.02,1.5+1.02*Math.sin(b)],[b,.94]]){
+   const x=r*Math.cos(u),y=r*Math.sin(u)-1.08;
+   if(!ray.curves.length&&r===.94&&u===a)ray.moveTo(x,y);else ray.lineTo(x,y);
+  }
+  ray.closePath();solid(ray,.1,.14,0xea4a18);
+ }
  for(let j=0;j<2;j++){
- box(.88,.58+j*.7,1.57,2.55,.09,.46,honey);
- for(let i=0;i<5;i++)orb(.02+i*.43,.8+j*.7,1.57,.2,i%2?gold:0xe69742).scale.set(1,.88,.8)
+  const rim=mesh(new T.TorusGeometry(2.95+j*.22,.008,6,128),0xb47a30,0,.18,-.28);
+  rim.rotation.set(.34+j*.43,-.32+j*.48,.1);
  }
- for(let i=0;i<9;i++){const x=-2.21+i*.55;box(x,2.51,1.62,.55,.12,1.16,i%2?cream:green).rotation.x=.31;box(x,2.21,2.16,.55,.27,.08,i%2?cream:green)}
- box(0,2.98,1.27,2.06,.58,.11,green);
- const sign=cyl(0,2.96,1.35,.19,.05,gold);sign.rotation.x=Math.PI/2;
- for(let i of [-1,1])box(.57*i,2.96,1.35,.48,.035,.04,gold);
- tree(2.74,1.62);box(-1.4,.07,1.85,1.7,.14,.74,honey)
+ for(let j=0;j<12;j++){
+  const a=j*Math.PI/6;
+  mesh(new T.SphereGeometry(j%3?.043:.094,16,12),j%3?green:0xd97021,3.12*Math.cos(a),.15+2.66*Math.sin(a),.8*Math.sin(a));
+ }
 }
 function gift(){
  const x=1.35;
@@ -155,7 +173,17 @@ function gift(){
 function device(phone){
  const w=phone?2.36:5.6,h=phone?4.65:3.48;
  box(0,0,0,w,h,.24,ink);
- inkArt(box(0,.025,.128,w-.18,h-.31,.016,0xffffff),phone?'phone':'web');
+ const screen=box(0,.025,.128,w-.18,h-.31,.016,0xffffff);
+ inkArt(screen,phone?'phone':'web');
+ if(!phone){
+  const owner=model;
+  const source=document.querySelector('.proof img')?.src||'assets/card-kenchiku-1.jpg';
+  new T.TextureLoader().load(source,map=>{
+   if(model!==owner){map.dispose();return}
+   map.colorSpace=T.SRGBColorSpace;
+   screen.material.map.dispose();screen.material.map=map;screen.material.needsUpdate=true;draw();
+  });
+ }
  if(phone){box(0,2.09,.15,.65,.13,.045,ink);box(-1.2,.85,0,.05,.68,.1,oak);box(0,-2.1,.15,.72,.035,.02,cream)}
  else{box(0,-2.1,0,.58,1,.2,ink);box(0,-2.58,0,2.35,.15,1.15,ink);box(0,-2.58,1.23,3,.1,.83,oak);for(let i=0;i<13;i++)for(let j=0;j<3;j++)box((i-6)*.217,-2.5,1+j*.22,.187,.07,.18,cream)}
 }
@@ -199,13 +227,13 @@ function post(){
  box(-.6,1.87,.69,.12,.45,.05,cream)
 }
 buttons.forEach((b,i)=>{
- b.onclick=()=>select(i);
+ b.onclick=()=>{pause();select(i)};
  b.onkeydown=e=>{
   const next={ArrowRight:i+1,ArrowLeft:i-1,ArrowDown:i+2,ArrowUp:i-2,Home:0,End:buttons.length-1}[e.key];
   if(next===undefined)return;
   e.preventDefault();
   const k=(next+buttons.length)%buttons.length;
-  select(k);buttons[k].focus();
+  pause();select(k);buttons[k].focus();
  };
 });
 try{
@@ -214,12 +242,43 @@ try{
  scene=new T.Scene();camera=new T.OrthographicCamera(-5,5,5,-5,.1,60);camera.position.z=16;
  scene.add(new T.HemisphereLight(0xfff7ed,0xd4bb9d,2));
  const sun=new T.DirectionalLight(0xfff2dd,2.3);sun.position.set(-4,8,6);sun.castShadow=true;sun.shadow.mapSize.set(1024,1024);sun.shadow.normalBias=.022;scene.add(sun);
- select(exhibit?Number(document.querySelector(".mk-view button").dataset.model):1);new ResizeObserver(draw).observe(canvas);
-}catch(e){console.warn('3D display unavailable',e.message);renderer=null;select(exhibit?Number(document.querySelector('.mk-view button').dataset.model):1);return}
+ select(exhibit?Number(document.querySelector(".mk-view button").dataset.model):0);new ResizeObserver(draw).observe(canvas);
+}catch(e){console.warn('3D display unavailable',e.message);renderer=null;select(exhibit?Number(document.querySelector('.mk-view button').dataset.model):0);return}
 canvas.addEventListener('webglcontextlost',fallback);
-function turn(delta){stopMotion();angle+=delta;draw()}
-scope.querySelectorAll('.spin button').forEach((b,i)=>b.onclick=()=>turn(i ? .45 : -.45));
+function turn(delta){pause();stopMotion();angle+=delta;draw()}
+scope.querySelectorAll('.spin button:not(#play)').forEach((b,i)=>b.onclick=()=>turn(i ? .45 : -.45));
 canvas.onkeydown=e=>{if(['ArrowLeft','ArrowRight'].includes(e.key)){e.preventDefault();turn(e.key==='ArrowLeft'?-.25:.25)}};
+let previous=0;
+function pause(){
+ running=false;cancelAnimationFrame(tick);
+ if(play){play.textContent='▶';play.setAttribute('aria-label','自動再生を開始')}
+}
+function animate(now){
+ if(!running||!visible||document.hidden)return;
+ const dt=Math.min(65,now-previous);
+ if(dt>=32){
+  previous=now;clock+=dt;
+  if(clock>5700)select((current+1)%buttons.length);
+  if(clock>1700){angle+=dt*.000115*Math.cos((clock-1700)/1450);draw()}
+  buttons[current].style.setProperty('--progress',clock/5700);
+ }
+ tick=requestAnimationFrame(animate);
+}
+function resume(){
+ running=true;play.textContent='Ⅱ';play.setAttribute('aria-label','自動再生を停止');
+ restart();
+}
+function restart(){cancelAnimationFrame(tick);if(running&&visible&&!document.hidden)tick=requestAnimationFrame(animate)}
+if(play){
+ play.onclick=()=>{if(running){pause();stopMotion();draw()}else resume()};
+ for(const el of [canvas,visit,...buttons])el.addEventListener('focus',pause);
+ visit.addEventListener('pointerenter',pause);
+ canvas.addEventListener('pointerdown',pause);
+ reduced.addEventListener('change',()=>{pause();stopMotion();draw()});
+ document.addEventListener('visibilitychange',restart);
+ new IntersectionObserver(([entry])=>{visible=entry.isIntersecting;restart()}).observe(canvas);
+ if(reduced.matches)pause();else resume();
+}
 let last;
 canvas.onpointerdown=e=>{canvas.setPointerCapture(e.pointerId);last=e.clientX};
 canvas.onpointermove=e=>{if(canvas.hasPointerCapture(e.pointerId)){turn((e.clientX-last)*.012);last=e.clientX}};
