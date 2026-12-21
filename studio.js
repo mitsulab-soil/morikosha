@@ -44,3 +44,18 @@
  for(const row of [shelf,nav])row.querySelectorAll('button').forEach((b,j)=>b.onclick=()=>showBook(j?1:-1));
  showBook(0);
 })();
+
+if('IntersectionObserver' in window && Element.prototype.animate){
+ const preference=matchMedia('(prefers-reduced-motion: reduce)');
+ const observer=new IntersectionObserver(entries=>{
+  for(const entry of entries){
+   if(!entry.isIntersecting)continue;
+   observer.unobserve(entry.target);
+   if(!preference.matches)entry.target.animate([
+    {opacity:.4,transform:'translateY(22px)'},
+    {opacity:1,transform:'translateY(0)'}
+   ],{duration:720,easing:'cubic-bezier(.2,.7,.2,1)'});
+  }
+ },{threshold:.08});
+ document.querySelectorAll('.case>img,.studio>img,.editions>div,.appset>div').forEach(el=>observer.observe(el));
+}
