@@ -79,3 +79,10 @@ html[data-isle-light=night] #portfolio .peek{background:linear-gradient(150deg,#
  #inside .pad{height:80px;width:80px}
  #inside .pilot{bottom:6px}
 }
+
+/* 360度の視点（roam.js） */
+#inside .hall.roaming,#inside .hall.roaming canvas{touch-action:none;cursor:grab}
+#inside .hall.roaming canvas:active{cursor:grabbing}
+#inside .pilot{justify-content:flex-end}
+#inside .hall .roam-joy{bottom:84px;left:clamp(66px,14vw,96px)}
+#inside .hall .roam-tip{inset:auto 0 35.5%}

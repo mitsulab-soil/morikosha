@@ -6,7 +6,7 @@ const still=q('.atlas'),reduce=matchMedia('(prefers-reduced-motion: reduce)');
 let renderer,raf;
 function fallback(){if(document.documentElement.classList.contains("walking"))toggleWalk(false);q(".walk-start").hidden=q(".walk-hud").hidden=true;cancelAnimationFrame(raf);still.hidden=false;canvas.hidden=controls.hidden=places.hidden=guide.hidden=true}
 try{renderer=new T.WebGLRenderer({alpha:true,canvas,antialias:true,powerPreference:'low-power'})}catch{fallback();return}
-const scene=new T.Scene(),camera=new T.OrthographicCamera(-9,9,7,-7,.1,100);
+const scene=new T.Scene(),camera=new T.OrthographicCamera(-9,9,7,-7,.1,100),eye=new T.PerspectiveCamera(58,1,.05,260);
 renderer.setPixelRatio(Math.min(1.5,devicePixelRatio));
 renderer.shadowMap.enabled=true;renderer.shadowMap.type=T.PCFSoftShadowMap;
 renderer.shadowMap.autoUpdate=false;renderer.shadowMap.needsUpdate=true;
@@ -15,6 +15,37 @@ sun.position.set(-9,17,8);sun.castShadow=true;
 Object.assign(sun.shadow.camera,{left:-10,right:10,top:10,bottom:-10,near:1,far:50});
 sun.shadow.mapSize.set(1024,1024);sun.shadow.bias=-.00025;sun.shadow.normalBias=.018;
 const sky=new T.HemisphereLight(0xfff9ed,0xbde2e9,1.86);scene.add(sky,sun);
+// 歩くときだけ見える遠景：空の球・海・遠くの島・雲・夜の星
+const vista=new T.Group();vista.visible=false;scene.add(vista);
+const dome=new T.Mesh(new T.SphereGeometry(120,32,16),new T.ShaderMaterial({side:T.BackSide,depthWrite:false,fog:false,
+ uniforms:{top:{value:new T.Color()},mid:{value:new T.Color()},low:{value:new T.Color()},sunDir:{value:new T.Vector3(-.5,.35,.4).normalize()},glow:{value:new T.Color()}},
+ vertexShader:'varying vec3 p;void main(){p=normalize(position);gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',
+ fragmentShader:'uniform vec3 top,mid,low,glow,sunDir;varying vec3 p;void main(){float h=p.y;vec3 c=h>0.?mix(mid,top,pow(clamp(h*1.6,0.,1.),.7)):mix(mid,low,clamp(-h*5.,0.,1.));float s=max(dot(p,sunDir),0.);c+=glow*(pow(s,9.)*.55+pow(s,90.)*.8);gl_FragColor=vec4(c,1.);\n#include <colorspace_fragment>\n}'}));
+dome.renderOrder=-10;vista.add(dome);
+const waterMat=new T.ShaderMaterial({transparent:false,fog:true,
+ uniforms:T.UniformsUtils.merge([T.UniformsLib.fog,{deep:{value:new T.Color(0x1b7f8c)},near:{value:new T.Color(0x67c3c3)},sheen:{value:new T.Color(0xfff2d4)},time:{value:0}}]),
+ vertexShader:'#include <fog_pars_vertex>\nvarying vec2 w;varying float r;void main(){w=position.xy;r=length(position.xy);vec4 mvPosition=modelViewMatrix*vec4(position,1.);gl_Position=projectionMatrix*mvPosition;\n#include <fog_vertex>\n}',
+ fragmentShader:'#include <fog_pars_fragment>\nuniform vec3 deep,near,sheen;uniform float time;varying vec2 w;varying float r;void main(){float k=smoothstep(6.,26.,r);vec3 c=mix(near,deep,k);float wave=sin(w.x*1.7+time*.9)*sin(w.y*1.3-time*.7)+sin((w.x+w.y)*.6+time*.4);c+=sheen*smoothstep(1.35,1.9,wave)*.16*(1.-k*.6);gl_FragColor=vec4(c,1.);\n#include <fog_fragment>\n#include <colorspace_fragment>\n}'});
+const water=new T.Mesh(new T.CircleGeometry(115,96),waterMat);water.rotation.x=-Math.PI/2;water.position.y=-.27;vista.add(water);
+const far=new T.MeshStandardMaterial({color:0x6f9f93,flatShading:true,roughness:1}),farDark=new T.MeshStandardMaterial({color:0x4f7f7c,flatShading:true,roughness:1});
+for(const [a,r,s,h,k] of [[.3,46,9,5.5,0],[.95,58,14,9,1],[1.9,40,6,3.2,0],[2.6,62,16,12.5,1],[3.5,48,10,4.8,0],[4.4,55,12,7,1],[5.3,44,7,3.6,0],[5.9,64,18,10,1]]){
+ const hill=new T.Mesh(new T.ConeGeometry(s,h,9,1),k?farDark:far);hill.position.set(Math.sin(a)*r,h/2-.4,Math.cos(a)*r);hill.rotation.y=a*3;vista.add(hill);
+}
+const fuji=new T.Group();fuji.position.set(-58,0,-74);vista.add(fuji);
+{const m=new T.Mesh(new T.CylinderGeometry(3.5,21,15,12,1),new T.MeshStandardMaterial({color:0x5e7f9a,flatShading:true,roughness:1}));m.position.y=7.2;fuji.add(m);
+ const cap=new T.Mesh(new T.CylinderGeometry(3.4,8.8,5,12,1),new T.MeshStandardMaterial({color:0xf6f4ee,flatShading:true,roughness:1}));cap.position.y=12.4;fuji.add(cap);}
+const cloudMat=new T.MeshStandardMaterial({color:0xffffff,flatShading:true,roughness:1,transparent:true,opacity:.92}),clouds=new T.Group();vista.add(clouds);
+{const puffs=new T.InstancedMesh(new T.IcosahedronGeometry(1,1),cloudMat,55),o=new T.Object3D();
+ for(let i=0;i<11;i++){
+  const c=new T.Object3D(),a=i*.57+(i%3)*.2,r=30+(i%4)*9;c.position.set(Math.sin(a)*r,9+(i%3)*2.6,Math.cos(a)*r);c.lookAt(0,c.position.y,0);c.updateMatrix();
+  for(let j=0;j<5;j++){o.position.set((j-2)*1.5,Math.sin(j*2.1)*.4,Math.cos(j*1.7)*.6);o.scale.set(1.6+j%2,1+(j%3)*.35,1.3);o.updateMatrix();puffs.setMatrixAt(i*5+j,o.matrix.clone().premultiply(c.matrix))}
+ }
+ puffs.frustumCulled=false;clouds.add(puffs);}
+const starGeo=new T.BufferGeometry(),starPos=[];
+for(let i=0;i<520;i++){const u=Math.random()*Math.PI*2,v=Math.acos(Math.random()*.92),r=110;starPos.push(Math.sin(v)*Math.cos(u)*r,Math.cos(v)*r,Math.sin(v)*Math.sin(u)*r)}
+starGeo.setAttribute('position',new T.Float32BufferAttribute(starPos,3));
+const stars=new T.Points(starGeo,new T.PointsMaterial({color:0xfff6d8,size:.55,sizeAttenuation:true,fog:false,transparent:true,opacity:.9}));stars.visible=false;vista.add(stars);
+const moon=new T.Mesh(new T.SphereGeometry(3.2,24,12),new T.MeshBasicMaterial({color:0xfff2c8,fog:false}));moon.position.set(40,48,-70);moon.visible=false;vista.add(moon);
 const pi=Math.PI,cream=0xffefcf,teal=0x145966,red=0xdf5130,gold=0xffb13b,glass=0x3f8294,wood=0xad663a,white=0xfff9ec;
 let seed=125;
 const rnd=()=>((seed=seed*16807%2147483647)/2147483647);
@@ -156,10 +187,12 @@ for(let side of [-1,1]){
  mesh(new T.ExtrudeGeometry(shape,{depth:.04,bevelEnabled:false}),side===1?white:gold,side*.07,.38,0,boat);
 }
 ring(1.45,6.1,1.18,.04,white,.82);
+let walls;const solids=[],probe=new T.Raycaster(),toEye=new T.Vector3(),below=new T.Vector3();let reach=5;
 for(const [g,items] of buckets){
  const group=new T.InstancedMesh(g,new T.MeshStandardMaterial({roughness:.9,flatShading:true}),items.length);
  items.forEach(([m,c],i)=>{group.setMatrixAt(i,m);group.setColorAt(i,c)});
  group.castShadow=group.receiveShadow=true;scene.add(group);
+ if(g===cube||g===cylinder)solids.push(group);
 }
 // Lanterns and reflected light sit in the same world as the buildings.
 const glowCanvas=document.createElement('canvas');glowCanvas.width=glowCanvas.height=128;
@@ -227,6 +260,13 @@ function setLight(i){
  glowTex.needsUpdate=true;
  hours.forEach((el,j)=>el.setAttribute('aria-pressed',i===j));
  for(const m of ripple)m.material.color.setHex([0xf8fffa,0xffdfae,0x6ec9e0][i]);
+ const u=dome.material.uniforms,set=(k,v)=>u[k].value.setHex(v);
+ [[0x5fa9d8,0xcdeef0,0x8fd0d4,0xfff3cf],[0x5a70b4,0xffc79a,0xf0a38a,0xffb066],[0x0b1636,0x223a6b,0x12274a,0x3a5a9a]][i].forEach((v,j)=>set(['top','mid','low','glow'][j],v));
+ u.sunDir.value.set(...[[-.4,.62,.45],[-.62,.12,.55],[.4,.5,-.7]][i]).normalize();
+ scene.fog=new T.Fog([0xcdeef0,0xffc79a,0x223a6b][i],22,112);
+ waterMat.uniforms.deep.value.setHex([0x1b7f8c,0x2f5f86,0x0d2c47][i]);waterMat.uniforms.near.value.setHex([0x67c3c3,0x8db8bf,0x1f566d][i]);waterMat.uniforms.sheen.value.setHex([0xfff2d4,0xffc98f,0xb8d4ff][i]);
+ stars.visible=moon.visible=i===2;cloudMat.color.setHex([0xffffff,0xffd9c0,0x55648f][i]);far.color.setHex([0x6f9f93,0x8a7d8f,0x263f55][i]);farDark.color.setHex([0x4f7f7c,0x6d5f78,0x1c3046][i]);
+ if(!document.documentElement.classList.contains('walking'))scene.fog=null;
  try{sessionStorage.setItem('island-light',String(i))}catch{}
 }
 let initial=1;
@@ -295,6 +335,11 @@ traveler.traverse(o=>{o.renderOrder=5});
 outline.visible=false;scene.add(outline);
 const startWalk=q('.walk-start'),hud=q('.walk-hud'),stick=q('.stick'),knob=stick.querySelector('i');
 const enter=q('.enter-door'),hint=q('.walk-near'),keys=new Set();
+stick.hidden=true;
+const roam=window.Roam(canvas,{yaw:0,pitch:.36,dist:4.4,min:1.6,max:9,low:.02,high:1.25,onInput:()=>{if(route.length)stopGuide();update()},
+ onTap:e=>{if(choice>=0)return;const b=canvas.getBoundingClientRect(),ray=new T.Raycaster();ray.setFromCamera({x:2*(e.clientX-b.left)/b.width-1,y:1-2*(e.clientY-b.top)/b.height},eye);
+  const hit=ray.intersectObjects(scene.children.filter(o=>o!==vista&&o!==lights),true)[0];if(!hit)return;
+  const {x,z}=hit.point;const i=doors.findIndex(([a,c])=>Math.hypot(x-a,z-c)<1.9);if(i>=0)guideTo(i)}});
 const doors=[[0,1.01,'Web工房'],[bx,2.68,'図書館'],[3.34,2.77,'3Dの港']];
 const labels=doors.map(([, ,title],i)=>{
  const el=document.createElement('button');el.className='walk-sign';el.textContent=title;
@@ -302,8 +347,8 @@ const labels=doors.map(([, ,title],i)=>{
  el.onclick=()=>guideTo(i);
  hud.append(el);return el;
 });
-const position={x:0,z:3.46},axis={x:0,z:0};
-let walking=false,near=-2,stride=0,stickId=null,face=.22;
+const position={x:0,z:3.46},axis={x:0,z:0},eyeAt=new T.Vector3(0,1.7,3.46),look=eyeAt.clone();
+let heavy=0,walking=false,near=-2,stride=0,stickId=null,face=Math.PI;
 let route=[],destination=-1;
 function stopGuide(){
  route=[];destination=-1;
@@ -336,17 +381,18 @@ function guideTo(i){
 }
 function release(){
  stopGuide();
- keys.clear();axis.x=axis.z=0;stickId=null;knob.style.transform='';if(walking)update();
+ keys.clear();axis.x=axis.z=0;stickId=null;knob.style.transform='';roam.stop();if(walking)update();
 }
 function toggleWalk(on){
- walking=on;release();near=-2;
- outline.visible=on;
+ walking=on;release();near=-2;roam.enable(on);vista.visible=on;
+ document.documentElement.classList.toggle('walking',on);setLight(hours.findIndex(b=>b.getAttribute('aria-pressed')==='true'));
+ outline.visible=on;traveler.visible=true;
  for(const el of document.querySelectorAll('#main > :not(.island),.studio-head,.legalwrap,body > footer'))el.inert=on;
  document.documentElement.classList.toggle('walking',on);hud.hidden=!on;
  choice=-1;places.hidden=controls.hidden=on;
  if(on){
-  position.x=0;position.z=3.46;face=.22;
-  yaw=angle=0;
+  position.x=0;position.z=3.46;face=Math.PI;
+  yaw=angle=0;const tall=canvas.clientHeight>canvas.clientWidth;roam.state.yaw=0;roam.state.pitch=tall?.46:.3;roam.state.dist=tall?5.8:4.6;
   guide.hidden=true;
   canvas.focus({preventScroll:true});
  }else{
@@ -376,15 +422,12 @@ document.addEventListener('keydown',e=>{
   toggleWalk(false);return;
  }
  if(choice>=0)return;
- if(key){
-  e.preventDefault();e.stopPropagation();
-  if(!keys.has(key)){keys.add(key);walk(42);update()}
- }
+ if(roam.key(e,true)){e.stopPropagation();if(route.length)stopGuide();update()}
  if((e.key==='Enter'||e.key===' ')&&!e.repeat&&!e.target.closest('button')){
   e.preventDefault();enterRoom();
  }
 },true);
-window.addEventListener('keyup',e=>{if(keys.delete(keyName(e)))update()});
+window.addEventListener('keyup',e=>{roam.key(e,false);if(keys.delete(keyName(e)))update()});
 window.addEventListener('blur',release);
 window.addEventListener('pagehide',release);
 document.addEventListener('visibilitychange',release);
@@ -413,16 +456,16 @@ function walkable(x,z){
  return true;
 }
 function walk(delta){
- let dx=axis.x+Number(keys.has('right'))-Number(keys.has('left'));
- let dz=axis.z+Number(keys.has('down'))-Number(keys.has('up'));
- if(route.length&&(keys.size||stickId!==null))stopGuide();
+ const go=roam.input(delta/1000);
+ let dx=go.x,dz=go.z;
+ if(route.length&&go.m)stopGuide();
  const next=route.at(-1);
  if(next){dx=next.x-position.x;dz=next.z-position.z}
  const magnitude=Math.hypot(dx,dz);
  const beforeX=position.x,beforeZ=position.z;
  if((next||magnitude>.1)&&choice<0){
-  face=Math.atan2(dx,dz);
-  const step=next?Math.min(1,delta*.0035/magnitude):delta*.00265/Math.max(1,magnitude);
+  const want=Math.atan2(dx,dz);face+=Math.atan2(Math.sin(want-face),Math.cos(want-face))*Math.min(1,delta/90);
+  const step=next?Math.min(1,delta*.0035/magnitude):delta*.0029/Math.max(1,magnitude);
   const x=position.x+step*dx,z=position.z+step*dz;
   if(next&&step===1){
    position.x=next.x;position.z=next.z;route.pop();
@@ -444,8 +487,7 @@ function walk(delta){
  limbs.forEach((joint,i)=>outline.children[i].rotation.copy(joint.rotation));
  shade.position.set(x,ground-.003,z);
  if(choice>=0)return;
- zoom=w<h?1.47:1.56;yaw=0;
- target.set(x*.75,1.05,z*.78);
+ eyeAt.set(x,ground+1.05,z);
  const door=doors.findIndex(([a,b])=>Math.hypot(x-a,z-b)<1.24);
  if(destination>=0&&door>=0&&door!==destination){near=-2;enter.hidden=true;hint.hidden=false;return}
  if(door!==near){
@@ -460,8 +502,8 @@ function walk(delta){
 function signposts(){
  if(!walking||hud.hidden)return;
  doors.forEach(([x,z],i)=>{
-  const p=new T.Vector3(x,i===0?2.96:1.85,z-.68).project(camera);
-  const el=labels[i];el.style.left=Math.max(46,Math.min(w-46,(p.x+1)*w/2))+'px';
+  const p=new T.Vector3(x,i===0?2.96:1.85,z-.68).project(eye);
+  const el=labels[i];el.hidden=p.z>1;el.style.left=Math.max(46,Math.min(w-46,(p.x+1)*w/2))+'px';
   el.style.top=Math.max(105,Math.min(h-145,(1-p.y)*h/2))+'px';
  });
 }
@@ -477,14 +519,40 @@ function render(){
   p.style.left=Math.max(p.offsetWidth/2+2,Math.min(w-p.offsetWidth/2-2,(v.x+1)*w/2))+'px';
   p.style.top=Math.max(48,(1-v.y)*h/2-11)+'px';
  }
+ if(walking){
+  eye.aspect=w/h;eye.fov=w<h?74:56;eye.updateProjectionMatrix();
+  look.lerp(eyeAt,.22);
+  // 地面や建物の屋根より下にカメラが潜らないよう、距離と高さをおさえる
+  roam.place(eye,look.x,look.y,look.z);
+  if(eye.position.y<.35)eye.position.y=.35;
+  const rr=Math.hypot(eye.position.x,eye.position.z);if(rr>14){eye.position.x*=14/rr;eye.position.z*=14/rr}
+  // 壁だけでなく、足もとをふさぐ屋根もさけて寄る（中心と、少し下の2本で確かめる）
+  walls??=solids.concat(scene.children.filter(o=>o.isMesh&&!o.isInstancedMesh&&(o===cursor||o.geometry.type==='CylinderGeometry'&&o.geometry!==cylinder&&o.material.isMeshStandardMaterial)));
+  toEye.subVectors(eye.position,look);const full=toEye.length();let room=full;
+  for(const [drop,least] of [[0,.45],[Math.min(1.5,full*.28),1.7]]){
+   probe.set(look,below.set(toEye.x,toEye.y-drop,toEye.z).normalize());probe.far=full;
+   const wall=probe.intersectObjects(walls,false)[0];
+   if(wall)room=Math.min(room,Math.max(least,wall.distance-.22));
+  }
+  reach=room<reach?reach+(room-reach)*.45:reach+(room-reach)*.12;reach=Math.min(reach,full);
+  eye.position.copy(look).addScaledVector(toEye.normalize(),reach);
+  traveler.visible=outline.visible=reach>1.2;
+  eye.lookAt(look);eye.updateMatrixWorld();
+  waterMat.uniforms.time.value=t;clouds.rotation.y=t*.004;
+  signposts();renderer.render(scene,eye);return;
+ }
  signposts();renderer.render(scene,camera);
 }
 function frame(now){
  if(document.documentElement.classList.contains("in-tour")||!inside||document.hidden||canvas.hidden)return;
  const delta=Math.min(65,now-last);
- if(delta<(Math.abs(zoom-scale)>.002||Math.abs(angle-yaw)>.002?32:50)){raf=requestAnimationFrame(frame);return}
+ if(delta<(walking?(roam.busy()||route.length?15:32):Math.abs(zoom-scale)>.002||Math.abs(angle-yaw)>.002?32:50)){raf=requestAnimationFrame(frame);return}
  last=now;
- if(walking)walk(delta);
+ if(walking){
+  walk(delta);
+  // 重い端末では、歩いている間だけ細かさを下げて滑らかさを優先する
+  if(roam.busy()&&renderer.getPixelRatio()>1){heavy=Math.max(0,heavy+(delta>38?1:-1));if(heavy>40){renderer.setPixelRatio(1);renderer.setSize(w,h,false)}}
+ }
  const k=reduce.matches||paused?1:1-Math.exp(-delta/195);
  angle+=(yaw-angle)*k;scale+=(zoom-scale)*k;focus.lerp(target,k);
  if(!paused){
@@ -493,9 +561,9 @@ function frame(now){
   cursor.position.y=4.22+.13*Math.sin(2*t);cursor.position.x=1.18+.12*Math.cos(2*t);
   ripple.forEach((m,i)=>{const a=(t*.23+i/3)%1;m.scale.setScalar((6.29+a*1.52)/(6.35+i*.4));m.material.opacity=.75*(1-a)});
  }
- render();if(!paused||walking&&(route.length||keys.size||stickId!==null))raf=requestAnimationFrame(frame);
+ render();if(!paused||walking)raf=requestAnimationFrame(frame);
 }
-function update(){if(choice<0)yaw=Math.max(-.53,Math.min(.55,yaw));cancelAnimationFrame(raf);raf=requestAnimationFrame(frame)}
+function update(){cancelAnimationFrame(raf);raf=requestAnimationFrame(frame)}
 function resize(){
  w=canvas.clientWidth;h=canvas.clientHeight;if(!w||!h)return;
  renderer.setSize(w,h,false);render();update();
@@ -516,7 +584,10 @@ document.addEventListener('island-out',()=>{
  choose(-1);
  if(!walking)return;
  if(location.hash&&location.hash!=='#top'){toggleWalk(false);return}
- release();hud.hidden=false;canvas.focus({preventScroll:true});update();
+ release();hud.hidden=false;canvas.focus({preventScroll:true});
+ // 建物を出たら、広い側から建物と主人公を見る向きで始める
+ const i=near;if(i>=0){const [cx,cz]=[[0,-1.4],[bx,bz],[3.35,1.4]][i];face=roam.state.yaw=Math.atan2(position.x-cx,position.z-cz);roam.state.pitch=.34}
+ update();
 });
 q('#west').onclick=()=>{yaw-=.37;update()};q('#east').onclick=()=>{yaw+=.37;update()};
 function playback(){
