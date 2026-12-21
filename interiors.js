@@ -63,7 +63,7 @@ function leave(){
  const target=returnTo;
  if(history.state?.fromIsland)history.back();
  else{history.replaceState(null,'',location.pathname+location.search+'#top');close();window.scrollTo(0,0)}
- if(target)setTimeout(()=>target.focus({preventScroll:true}),80);
+ if(target&&!document.documentElement.classList.contains('walking'))setTimeout(()=>target.focus({preventScroll:true}),80);
 }
 function sync(){
  const where=readRoute();
@@ -86,7 +86,7 @@ panel.addEventListener('cancel',e=>{e.preventDefault();leave()});
 get('.leave').onclick=leave;
 tabs.forEach((b,i)=>b.onclick=()=>{if(room!==i){history.replaceState(history.state,'',route(i,0));show(i,0)}});
 get('.back').onclick=()=>move(-1);get('.forward').onclick=()=>move(1);
-panel.addEventListener('keydown',e=>{if(e.key==='ArrowLeft'||e.key==='ArrowRight'){e.preventDefault();move(e.key==='ArrowLeft'?-1:1)}});
+panel.addEventListener('keydown',e=>{if(e.altKey||e.ctrlKey||e.metaKey)return;const k=e.key.toLowerCase();if(['arrowleft','arrowright','a','d'].includes(k)){e.preventDefault();if(!e.repeat)move(k==='arrowleft'||k==='a'?-1:1)}});
 let start;
 hall.addEventListener('pointerdown',e=>{if(!e.target.closest('button'))start=[e.clientX,e.clientY]});
 hall.onpointercancel=()=>start=null;
@@ -104,7 +104,7 @@ function makeHall(){
  const camera=new T.PerspectiveCamera(43,1,.1,70);
  const pi=Math.PI,oak=0xa9693c,pine=0x663d2a,ivory=0xfff3d9,ink=0x173b42,blue=0x468fa0,amber=0xf5ad37,red=0xbb4731;
  const cube=new T.BoxGeometry(),tube=new T.CylinderGeometry(1,1,1,20),leaf=new T.IcosahedronGeometry(1,0);
- let scene,job,epoch=0,direction=0;
+ let scene,job,epoch=0,direction=0,guest;
  const loader=new T.TextureLoader(),textures=[],forms=new Map(),obj=new T.Object3D();
  function part(g,c,x,y,z,w,h,d,rz=0,ry=0){
   if(!forms.has(g))forms.set(g,[]);
@@ -224,12 +224,24 @@ function makeHall(){
    part(tube,accent,x,.09,3.5,2.16,.014,1.09);
   }
   assemble();
+  guest=window.makeIslandGuest?.();
+  if(guest){
+   guest.scale.setScalar(.057);scene.add(guest);
+   guest.children.forEach(limb=>limb.rotation.set(0,0,0));
+  }
  }
  function draw(progress){
   const aspect=hall.clientWidth/Math.max(1,hall.clientHeight);
   camera.aspect=aspect;camera.fov=2*Math.atan(Math.max(3.42,3.58/aspect)/8.2)*180/pi;
   camera.position.set(-direction*8.5*progress,3.38+.11*Math.sin(progress*pi*2),9.15+(direction?.38:3)*progress);
-  camera.lookAt(camera.position.x*.93,2.95,0);camera.updateProjectionMatrix();renderer.render(scene,camera);
+  if(guest){
+   const step=direction&&progress>0?Math.sin(progress*32)*.5:0;
+   guest.position.set(camera.position.x-1.26,.07+Math.abs(step)*.12,2.65);
+   guest.rotation.y=Math.PI-direction*1.57*Math.min(1,progress*8);
+   guest.children[1].rotation.x=guest.children[4].rotation.x=step;
+   guest.children[2].rotation.x=guest.children[3].rotation.x=-step;
+  }
+  camera.lookAt(camera.position.x*.93,2.54,0);camera.updateProjectionMatrix();renderer.render(scene,camera);
  }
  function resize(){if(scene){renderer.setSize(hall.clientWidth,hall.clientHeight,false);draw(0)}}
  const observer=new ResizeObserver(resize);observer.observe(hall);

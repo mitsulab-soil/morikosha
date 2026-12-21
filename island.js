@@ -4,7 +4,7 @@ const q=s=>document.querySelector(s), canvas=q('#sea'),stage=canvas.parentNode;
 const T=window.THREE,controls=q('.island-controls'),places=q('.places'),pins=[...places.children],guide=q('.guide');
 const still=q('.atlas'),reduce=matchMedia('(prefers-reduced-motion: reduce)');
 let renderer,raf;
-function fallback(){cancelAnimationFrame(raf);still.hidden=false;canvas.hidden=controls.hidden=places.hidden=guide.hidden=true}
+function fallback(){if(document.documentElement.classList.contains("walking"))toggleWalk(false);q(".walk-start").hidden=q(".walk-hud").hidden=true;cancelAnimationFrame(raf);still.hidden=false;canvas.hidden=controls.hidden=places.hidden=guide.hidden=true}
 try{renderer=new T.WebGLRenderer({alpha:true,canvas,antialias:true,powerPreference:'low-power'})}catch{fallback();return}
 const scene=new T.Scene(),camera=new T.OrthographicCamera(-9,9,7,-7,.1,100);
 renderer.setPixelRatio(Math.min(1.5,devicePixelRatio));
@@ -54,7 +54,9 @@ for(let j=0;j<35;j++){
  if(z>3&&x>0)continue;
  ball(j%2?0xd7b37b:0xe9c58e,x,.12,z,.41+rnd()*.35,.23+rnd()*.33,.42);
 }
+const trunks=[];
 function tree(x,z,h,y=.55){
+ trunks.push([x,z]);
  const c=[0x28785a,0x57994c,0x81ad43,0x137963,0xe89136][Math.floor(rnd()*4.25)];
  cyl(wood,x,y+h*.32,z,.064*h,h*.64);
  if(rnd()<.48){
@@ -69,7 +71,7 @@ for(let i=0;i<54;i++){
  if(z>3.7||x>2.1&&z>-.8||x< -2&&z>0||x>2.8&&z< -1.4)continue;
  tree(x,z,.6+rnd()*1.36);
 }
-for(const [x,z,h] of [[-4.6,.65,1.1],[-1.75,1.56,.8],[-4.2,2.95,.77],[-2.5,3.86,.94],[2.63,-.75,1.35],[4.73,.53,.84],[.6,4.55,.76],[-2.45,-1,1.45]])tree(x,z,h);
+for(const [x,z,h] of [[-4.6,.65,1.1],[-1.75,1.56,.8],[-4.2,2.95,.77],[-2.45,4.32,.94],[2.63,-.75,1.35],[4.73,.53,.84],[.6,4.55,.76],[-2.45,-1,1.45]])tree(x,z,h);
 for(let i=0;i<85;i++){
  const x=rnd()*10-5,z=rnd()*8-4;
  if(x*x+z*z>26||Math.abs(x)<1||Math.abs(z-1.65)<.5)continue;
@@ -247,6 +249,11 @@ for(const [x,y,z,w,h,d,color,j] of pieces){
 traveler.scale.setScalar(.065);
 const shade=new T.Mesh(new T.CircleGeometry(.4,30),new T.MeshBasicMaterial({color:0x432d21,transparent:true,opacity:.22,depthWrite:false}));
 shade.rotation.x=-Math.PI/2;scene.add(shade);
+window.makeIslandGuest=()=>{
+ const guest=traveler.clone();
+ guest.traverse(o=>{if(o.isMesh){o.geometry=o.geometry.clone();o.material=o.material.clone()}});
+ return guest;
+};
 function stroll(){
  const phase=(t+3)%16;
  const moving=phase<4||phase>9&&phase<13;
@@ -262,7 +269,7 @@ function stroll(){
  shade.position.set(traveler.position.x,.642,traveler.position.z);
 }
 function weather(){
- stroll();
+ if(!walking)stroll();
  swivel.rotation.y=.38+Math.sin(t*.45)*.85;
  beacon.material.opacity=.82+.17*Math.sin(3*t);
  shine.forEach((s,i)=>{s.material.opacity=.55+.45*Math.sin(t*1.7+i*4)});
@@ -280,24 +287,158 @@ const destinations=[
 ];
 const focus=new T.Vector3(0,1.02,0),target=focus.clone();
 let yaw=.34,angle=yaw,zoom=1,scale=1,choice=-1,paused=reduce.matches,inside=true,last=0,t=0,w,h;
+// Draw only the hidden portion of the traveler as a silhouette behind scenery.
+const outline=traveler.clone();
+const through=new T.MeshBasicMaterial({color:0xffed97,depthFunc:T.GreaterDepth,depthWrite:false});
+outline.traverse(o=>{if(o.isMesh){o.material=through;o.renderOrder=4}});
+traveler.traverse(o=>{o.renderOrder=5});
+outline.visible=false;scene.add(outline);
+const startWalk=q('.walk-start'),hud=q('.walk-hud'),stick=q('.stick'),knob=stick.querySelector('i');
+const enter=q('.enter-door'),hint=q('.walk-near'),keys=new Set();
+const doors=[[0,1.01,'Web工房'],[bx,2.68,'図書館'],[3.34,2.77,'3Dの港']];
+const labels=doors.map(([, ,title])=>{
+ const el=document.createElement('span');el.className='walk-sign';el.textContent=title;el.setAttribute('aria-hidden','true');hud.append(el);return el;
+});
+const position={x:0,z:3.46},axis={x:0,z:0};
+let walking=false,near=-2,stride=0,stickId=null,face=.22;
+function release(){
+ keys.clear();axis.x=axis.z=0;stickId=null;knob.style.transform='';if(walking)update();
+}
+function toggleWalk(on){
+ walking=on;release();near=-2;
+ outline.visible=on;
+ for(const el of document.querySelectorAll('#main > :not(.island),.studio-head,.legalwrap,body > footer'))el.inert=on;
+ document.documentElement.classList.toggle('walking',on);hud.hidden=!on;
+ choice=-1;places.hidden=controls.hidden=on;
+ if(on){
+  position.x=0;position.z=3.46;face=.22;
+  yaw=angle=0;
+  guide.hidden=true;
+  canvas.focus({preventScroll:true});
+ }else{
+  yaw=.34;zoom=1;target.set(0,1.02,0);stroll();
+  startWalk.focus({preventScroll:true});
+ }
+ resize();update();
+}
+startWalk.hidden=false;startWalk.onclick=()=>toggleWalk(true);
+q('.walk-exit').onclick=()=>toggleWalk(false);
+function enterRoom(){
+ if(near<0||choice>=0)return;
+ release();choose(near);hud.hidden=true;
+}
+enter.onclick=enterRoom;
+const keymap={ArrowUp:'up',ArrowDown:'down',ArrowLeft:'left',ArrowRight:'right',w:'up',s:'down',a:'left',d:'right'};
+function keyName(e){return keymap[e.key.length===1?e.key.toLowerCase():e.key]}
+document.addEventListener('keydown',e=>{
+ if(document.documentElement.classList.contains('in-tour')||e.altKey||e.ctrlKey||e.metaKey)return;
+ const key=keyName(e);
+ if(!walking){
+  if(e.target===canvas&&key&&e.key.length===1)toggleWalk(true);else return;
+ }
+ if(e.key==='Escape'){
+  e.preventDefault();e.stopPropagation();
+  if(choice>=0){choose(-1);hud.hidden=false;return}
+  toggleWalk(false);return;
+ }
+ if(choice>=0)return;
+ if(key){
+  e.preventDefault();e.stopPropagation();
+  if(!keys.has(key)){keys.add(key);walk(42);update()}
+ }
+ if((e.key==='Enter'||e.key===' ')&&!e.repeat&&e.target!==q('.walk-exit')){
+  e.preventDefault();enterRoom();
+ }
+},true);
+window.addEventListener('keyup',e=>{if(keys.delete(keyName(e)))update()});
+window.addEventListener('blur',release);
+window.addEventListener('pagehide',release);
+document.addEventListener('visibilitychange',release);
+function steer(e){
+ const rect=stick.getBoundingClientRect(),radius=(rect.width-knob.offsetWidth)/2-4;
+ const dx=e.clientX-rect.left-rect.width/2,dz=e.clientY-rect.top-rect.height/2;
+ const dist=Math.max(radius,Math.hypot(dx,dz));
+ axis.x=dx/dist;axis.z=dz/dist;
+ knob.style.transform='translate('+axis.x*radius+'px,'+axis.z*radius+'px)';
+ update();
+}
+stick.onpointerdown=e=>{
+ if(stickId!==null)return;
+ stickId=e.pointerId;stick.setPointerCapture(stickId);steer(e);
+};
+stick.onpointermove=e=>{if(stickId===e.pointerId)steer(e)};
+stick.onpointerup=stick.onpointercancel=stick.onlostpointercapture=e=>{if(stickId===e.pointerId)release()};
+stick.oncontextmenu=e=>e.preventDefault();
+function walkable(x,z){
+ if(Math.hypot(x,z)>5.48&&!(x>2.81&&x<3.91&&z>2.45&&z<6.2))return false;
+ if(Math.abs(x)<2.32&&z<.44&&z>-2.99)return false;
+ if(Math.abs(x-bx)<1.47&&Math.abs(z-bz)<1.19)return false;
+ if(x>1.86&&x<4.95&&z>.28&&z<2.51)return false;
+ if(Math.hypot(x-lx,z-lz)<.99)return false;
+ if(trunks.some(([tx,tz])=>(x-tx)**2+(z-tz)**2<.119))return false;
+ return true;
+}
+function walk(delta){
+ let dx=axis.x+Number(keys.has('right'))-Number(keys.has('left'));
+ let dz=axis.z+Number(keys.has('down'))-Number(keys.has('up'));
+ const magnitude=Math.hypot(dx,dz);
+ const beforeX=position.x,beforeZ=position.z;
+ if(magnitude>.1&&choice<0){
+  face=Math.atan2(dx,dz);
+  const step=delta*.00265/Math.max(1,magnitude);
+  const x=position.x+step*dx,z=position.z+step*dz;
+  if(walkable(x,position.z))position.x=x;
+  if(walkable(position.x,z))position.z=z;
+ }
+ const {x,z}=position,dist=Math.hypot(x-beforeX,z-beforeZ);
+ stride+=dist*5.5;
+ const swing=dist&&!reduce.matches?Math.sin(stride)*.57:0;
+ const ground=Math.hypot(x,z+1.52)<2.8?Math.min(1.25,.65+Math.max(0,1.48-z)*.65):.645;
+ traveler.position.set(x,ground+Math.abs(swing)*.1,z);
+ traveler.rotation.y=face;
+ limbs[1].rotation.x=limbs[4].rotation.x=swing;
+ limbs[2].rotation.x=limbs[3].rotation.x=-swing;limbs[4].rotation.z=0;
+ outline.position.copy(traveler.position);outline.rotation.copy(traveler.rotation);
+ limbs.forEach((joint,i)=>outline.children[i].rotation.copy(joint.rotation));
+ shade.position.set(x,ground-.003,z);
+ if(choice>=0)return;
+ zoom=w<h?1.47:1.56;yaw=0;
+ target.set(x*.75,1.05,z*.78);
+ const door=doors.findIndex(([a,b])=>Math.hypot(x-a,z-b)<1.24);
+ if(door!==near){
+  near=door;enter.hidden=near<0;hint.hidden=near>=0;
+  if(near>=0)enter.textContent=doors[near][2]+'に入る　→';
+  labels.forEach((el,i)=>el.classList.toggle('near',i===near));
+ }
+}
+function signposts(){
+ if(!walking||hud.hidden)return;
+ doors.forEach(([x,z],i)=>{
+  const p=new T.Vector3(x,i===0?2.96:1.85,z-.68).project(camera);
+  const el=labels[i];el.style.left=Math.max(46,Math.min(w-46,(p.x+1)*w/2))+'px';
+  el.style.top=Math.max(105,Math.min(h-145,(1-p.y)*h/2))+'px';
+ });
+}
+
 function render(){
  const size=Math.max(6.52,7.62*h/w)/scale;
  camera.left=-size*w/h;camera.right=-camera.left;const shift=choice<0?Math.max(0,1.2*(h/w-.7)):0;
  camera.top=size-shift;camera.bottom=-size-shift;
- camera.position.set(Math.sin(angle)*21,13.4,Math.cos(angle)*21).add(focus);
+ camera.position.set(Math.sin(angle)*21,walking?22:13.4,Math.cos(angle)*21).add(focus);
  camera.lookAt(focus);camera.updateProjectionMatrix();camera.updateMatrixWorld();
  if(!places.hidden)for(const [i,p] of pins.entries()){
   const [x,,z,,,y]=destinations[i],v=new T.Vector3(x,y,z).project(camera);
   p.style.left=Math.max(p.offsetWidth/2+2,Math.min(w-p.offsetWidth/2-2,(v.x+1)*w/2))+'px';
   p.style.top=Math.max(48,(1-v.y)*h/2-11)+'px';
  }
- renderer.render(scene,camera);
+ signposts();renderer.render(scene,camera);
 }
 function frame(now){
  if(document.documentElement.classList.contains("in-tour")||!inside||document.hidden||canvas.hidden)return;
  const delta=Math.min(65,now-last);
  if(delta<(Math.abs(zoom-scale)>.002||Math.abs(angle-yaw)>.002?32:50)){raf=requestAnimationFrame(frame);return}
  last=now;
+ if(walking)walk(delta);
  const k=reduce.matches||paused?1:1-Math.exp(-delta/195);
  angle+=(yaw-angle)*k;scale+=(zoom-scale)*k;focus.lerp(target,k);
  if(!paused){
@@ -306,7 +447,7 @@ function frame(now){
   cursor.position.y=4.22+.13*Math.sin(2*t);cursor.position.x=1.18+.12*Math.cos(2*t);
   ripple.forEach((m,i)=>{const a=(t*.23+i/3)%1;m.scale.setScalar((6.29+a*1.52)/(6.35+i*.4));m.material.opacity=.75*(1-a)});
  }
- render();if(!paused)raf=requestAnimationFrame(frame);
+ render();if(!paused||walking&&(keys.size||stickId!==null))raf=requestAnimationFrame(frame);
 }
 function update(){if(choice<0)yaw=Math.max(-.53,Math.min(.55,yaw));cancelAnimationFrame(raf);raf=requestAnimationFrame(frame)}
 function resize(){
@@ -325,7 +466,12 @@ function choose(i){
 }
 pins.forEach((p,i)=>p.onclick=()=>{choose(i)});
 function reset(){const old=choice;choose(-1);pins[old]?.focus({preventScroll:true})}
-document.addEventListener('island-out',()=>choose(-1));
+document.addEventListener('island-out',()=>{
+ choose(-1);
+ if(!walking)return;
+ if(location.hash&&location.hash!=='#top'){toggleWalk(false);return}
+ release();hud.hidden=false;canvas.focus({preventScroll:true});update();
+});
 q('#west').onclick=()=>{yaw-=.37;update()};q('#east').onclick=()=>{yaw+=.37;update()};
 function playback(){
  q('#tide').textContent=paused?'▶':'Ⅱ';q('#tide').setAttribute('aria-label',paused?'動きを再生':'動きを止める');update();
@@ -333,18 +479,19 @@ function playback(){
 q('#tide').onclick=()=>{paused=!paused;playback()};
 reduce.addEventListener('change',()=>{paused=reduce.matches;playback()});
 stage.addEventListener('keydown',e=>{
+ if(walking)return;
  if(e.key==='Escape'&&choice!==-1)reset();
  if(['ArrowRight','ArrowLeft'].includes(e.key)){e.preventDefault();yaw+=e.key==='ArrowRight'?.26:-.26;update()}
 });
 let drag;
-canvas.onpointerdown=e=>{drag={x:e.clientX,y:e.clientY,angle:yaw};canvas.setPointerCapture(e.pointerId)};
+canvas.onpointerdown=e=>{if(walking)return;drag={x:e.clientX,y:e.clientY,angle:yaw};canvas.setPointerCapture(e.pointerId)};
 canvas.onpointermove=e=>{if(drag&&canvas.hasPointerCapture(e.pointerId)){yaw=drag.angle+(e.clientX-drag.x)*.008;update()}};
 canvas.onpointerup=e=>{
  if(drag&&choice===-1&&Math.hypot(e.clientX-drag.x,e.clientY-drag.y)<8){
   const rect=canvas.getBoundingClientRect(),ray=new T.Raycaster();
   ray.setFromCamera({x:2*(e.clientX-rect.left)/w-1,y:1-2*(e.clientY-rect.top)/h},camera);
   const hit=ray.intersectObjects(scene.children,true)[0];
-  if(hit){
+  if(hit&&!walking){
    const {x,z}=hit.point;
    if(hit.object.parent?.parent===traveler||x<-1.8&&z>0)choose(1);else if(x>2.05)choose(2);else if(Math.abs(x)<2.4&&z<1.5)choose(0);
   }
