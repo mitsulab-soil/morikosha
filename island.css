@@ -110,3 +110,13 @@
  .ports a:is(:focus-visible,:hover) img{transform:scale(1.07)}
 }
 @media(max-width:700px){.ports a:first-child .peek{aspect-ratio:1.6}}
+#top .island[data-light=sunset]{background:radial-gradient(ellipse at 69% -5%,#ffe9b9,transparent 57%),linear-gradient(157deg,#ffefd3 5%,#ffd5b0 41%,#d4bac0 63%,#7399b0 99%)}
+#top .island[data-light=night]{background:radial-gradient(ellipse at 70% 26%,#2d5579,transparent 51%),linear-gradient(160deg,#101a38,#123759 64%,#066277);color:#fff6dd}
+#top .island[data-light=night] :is(h1,p,.cost,.edition){color:#fff6dd}
+#top .island[data-light=night] .start{background:#ffda90;color:#122e45}
+#top .island[data-light=night] .places button:after{background:#ffdf98}
+#top .island .hours{display:flex;align-items:center;gap:2px;border-left:1px solid #153e4933;padding-left:7px}
+#top .hours button{font-size:14px;background:transparent;color:#123d41}
+#top .hours button[aria-pressed=true]{color:#fff8ec;background:#13434c}
+#top .island .island-controls{padding:4px;background:#fffdf0dc}
+@media(max-width:355px){#top .island .island-controls{gap:0}}
