@@ -45,3 +45,37 @@ html.in-tour{overflow:hidden}
 .places.flat button:nth-child(3){top:58%;left:77%}
 html[data-isle-light=sunset] #portfolio .peek{background:linear-gradient(150deg,#ffe9b9,#d9bec4)}
 html[data-isle-light=night] #portfolio .peek{background:linear-gradient(150deg,#0d2f48,#476790)}
+#inside .pilot{position:absolute;inset:auto 3vw 14px;display:flex;align-items:end;justify-content:space-between;gap:8px;color:white;pointer-events:none;font:500 13px system-ui}
+#inside .pilot button{pointer-events:auto;touch-action:none;box-shadow:0 4px 20px #23180640;border-radius:32px}
+#inside .pilot .pad{border-radius:50%}#inside .pad{width:112px;height:112px;border-radius:50%;background:#142f38a6;border:2px solid #fff9dfcc;position:relative;padding:0;user-select:none;-webkit-user-select:none}
+#inside .pad:before,#inside .pad:after{content:"";position:absolute;background:#fff9df99;width:84%;height:1px}
+#inside .pad:after{transform:rotate(90deg)}
+#inside .pad i{background:#fff9df;width:40%;height:40%;border-radius:50%;z-index:1}
+#inside .inspect{background:var(--accent);color:#fff9df;border:1px solid #fff9df;padding-inline:20px}
+#inside .instructions{border-radius:24px;padding:9px 16px;background:#251a10ad}
+#artwork{position:fixed;inset:0;margin:auto;width:min(92vw,960px);height:90dvh;background:#fcf7ec;border:none;padding:14px;color:#144349;box-sizing:border-box}
+#artwork[open]{display:flex;flex-direction:column;align-items:center;gap:10px}
+#artwork::backdrop{background:#091f22db}
+#artwork img{flex:1;min-height:0;width:100%;object-fit:contain}
+#artwork h2{font:500 clamp(18px,3vw,30px)/1.35 serif;margin:0}
+#artwork button,#artwork a{display:grid;place-items:center;border:none;border-radius:30px;min-height:44px;padding:0 18px;font:500 14px system-ui;background:#16454a;color:white;cursor:pointer}
+#artwork button{align-self:flex-end;background:transparent;color:#16454a}
+@media(max-width:660px){
+ #inside .instructions{display:none}
+ #inside .pad{height:90px;width:90px}
+ #inside .pilot{bottom:9px}
+ #inside .caption{padding-top:8px}
+ #inside .routes-in{margin-top:7px}
+ #inside h2{font-size:21px}
+ #inside .dots{padding-block:0}
+}
+@media(max-height:510px) and (orientation:landscape){
+ #inside .tour-head{padding:0 2vw}
+ #inside .hall{flex-basis:170px}
+ #inside .caption{display:flex;text-align:left;padding:3px 3vw;gap:4px}
+ #inside h2{font:500 16px system-ui;margin:0}
+ #inside .caption p,#inside .dots,#inside .instructions{display:none}
+ #inside .routes-in{margin:0}
+ #inside .pad{height:80px;width:80px}
+ #inside .pilot{bottom:6px}
+}
