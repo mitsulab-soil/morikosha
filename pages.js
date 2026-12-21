@@ -30,7 +30,7 @@
   dialog.showModal();
   if(loading)return;
   loading=true;
-  try{await load('three.min.js');await load('gallery.js?v=pages1')}
+  try{await load('three.min.js');await load('gallery.js?v=focus')}
   catch{
    shadow.querySelector('.viewport').textContent=t('模型を読み込めませんでした。ページを再読み込みしてください。','Unable to load the model. Please refresh the page.');
    shadow.querySelector('.spin').hidden=true;
