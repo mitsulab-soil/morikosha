@@ -328,7 +328,7 @@ function makeHall(){
   lights.forEach((l,i)=>l.position.x=(item+i-1)*8.5);
   if(guest){
    guest.position.set(x,.115+Math.abs(step)*.12,z);
-   guest.rotation.y=face;
+   guest.rotation.set(0,face,0);
    guest.children[1].rotation.x=guest.children[4].rotation.x=step;
    guest.children[2].rotation.x=guest.children[3].rotation.x=-step;
    shadow.position.set(x,.106,z);
