@@ -34,3 +34,13 @@ html.walking #top .archipelago{position:absolute;inset:0;width:100%;height:100%;
  #top .island-copy p{margin-bottom:8px}
  #top .island-copy h1{margin-block:8px}
 }
+
+/* Island wayfinding */
+#top .walk-hud .walk-sign{min-height:34px;padding:4px 13px;font-size:14px;font-weight:650;letter-spacing:.04em;box-shadow:0 3px 12px #17394a38;border:1px solid #fff9}
+#top .walk-hud .walk-sign:before{content:"";position:absolute;inset:-6px 0}
+#top .walk-hud .walk-sign:is(:focus-visible,.heading){background:#103e47;color:white}
+#top .walk-hud .walk-sign:is(:focus-visible,.heading):after{border-top-color:#103e47}
+#top .walk-hud .walk-sign.near{background:#ae391c;color:white}
+#top .walk-hud .walk-sign.near:after{border-top-color:#ae391c}
+@media(max-width:600px){#top .walk-hud .walk-sign{font-size:12px;padding:3px 9px}}
+@media(pointer:fine){#top .walk-hud .walk-sign:hover{outline:2px solid #103e47;outline-offset:3px}}

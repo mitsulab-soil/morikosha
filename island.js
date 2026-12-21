@@ -296,12 +296,46 @@ outline.visible=false;scene.add(outline);
 const startWalk=q('.walk-start'),hud=q('.walk-hud'),stick=q('.stick'),knob=stick.querySelector('i');
 const enter=q('.enter-door'),hint=q('.walk-near'),keys=new Set();
 const doors=[[0,1.01,'Web工房'],[bx,2.68,'図書館'],[3.34,2.77,'3Dの港']];
-const labels=doors.map(([, ,title])=>{
- const el=document.createElement('span');el.className='walk-sign';el.textContent=title;el.setAttribute('aria-hidden','true');hud.append(el);return el;
+const labels=doors.map(([, ,title],i)=>{
+ const el=document.createElement('button');el.className='walk-sign';el.textContent=title;
+ el.setAttribute('aria-label',title+'まで歩く');
+ el.onclick=()=>guideTo(i);
+ hud.append(el);return el;
 });
 const position={x:0,z:3.46},axis={x:0,z:0};
 let walking=false,near=-2,stride=0,stickId=null,face=.22;
+let route=[],destination=-1;
+function stopGuide(){
+ route=[];destination=-1;
+ labels.forEach(el=>el.classList.remove('heading'));
+ hint.textContent='看板を選んで入口へ';
+}
+// Search from the current position so a route can start anywhere, including the pier.
+function guideTo(i){
+ if(choice>=0||!walking)return;
+ if(i===near){enterRoom();return}
+ release();
+ const [a,b,title]=doors[i],grid=.16,queue=[{u:0,v:0,...position}],seen=new Set(['0,0']);
+ for(let j=0;j<queue.length;j++){
+  const node=queue[j];
+  if(Math.hypot(node.x-a,node.z-b)<.68){
+   for(let n=node;n.parent;n=n.parent)route.push(n);
+   destination=i;labels[i].classList.add('heading');
+   hint.textContent=title+'へ移動中';
+   canvas.focus({preventScroll:true});update();return;
+  }
+  for(let du=-1;du<=1;du++)for(let dv=-1;dv<=1;dv++){
+   const u=node.u+du,v=node.v+dv,id=u+','+v;
+   if(seen.has(id))continue;
+   const x=position.x+grid*u,z=position.z+grid*v;
+   if(!walkable(x,z)||!walkable(x,node.z)||!walkable(node.x,z))continue;
+   seen.add(id);queue.push({u,v,x,z,parent:node});
+  }
+ }
+ hint.textContent='少し動いてもう一度';
+}
 function release(){
+ stopGuide();
  keys.clear();axis.x=axis.z=0;stickId=null;knob.style.transform='';if(walking)update();
 }
 function toggleWalk(on){
@@ -346,7 +380,7 @@ document.addEventListener('keydown',e=>{
   e.preventDefault();e.stopPropagation();
   if(!keys.has(key)){keys.add(key);walk(42);update()}
  }
- if((e.key==='Enter'||e.key===' ')&&!e.repeat&&e.target!==q('.walk-exit')){
+ if((e.key==='Enter'||e.key===' ')&&!e.repeat&&!e.target.closest('button')){
   e.preventDefault();enterRoom();
  }
 },true);
@@ -381,14 +415,22 @@ function walkable(x,z){
 function walk(delta){
  let dx=axis.x+Number(keys.has('right'))-Number(keys.has('left'));
  let dz=axis.z+Number(keys.has('down'))-Number(keys.has('up'));
+ if(route.length&&(keys.size||stickId!==null))stopGuide();
+ const next=route.at(-1);
+ if(next){dx=next.x-position.x;dz=next.z-position.z}
  const magnitude=Math.hypot(dx,dz);
  const beforeX=position.x,beforeZ=position.z;
- if(magnitude>.1&&choice<0){
+ if((next||magnitude>.1)&&choice<0){
   face=Math.atan2(dx,dz);
-  const step=delta*.00265/Math.max(1,magnitude);
+  const step=next?Math.min(1,delta*.0035/magnitude):delta*.00265/Math.max(1,magnitude);
   const x=position.x+step*dx,z=position.z+step*dz;
+  if(next&&step===1){
+   position.x=next.x;position.z=next.z;route.pop();
+   if(!route.length)stopGuide();
+  }else{
   if(walkable(x,position.z))position.x=x;
   if(walkable(position.x,z))position.z=z;
+  }
  }
  const {x,z}=position,dist=Math.hypot(x-beforeX,z-beforeZ);
  stride+=dist*5.5;
@@ -405,10 +447,14 @@ function walk(delta){
  zoom=w<h?1.47:1.56;yaw=0;
  target.set(x*.75,1.05,z*.78);
  const door=doors.findIndex(([a,b])=>Math.hypot(x-a,z-b)<1.24);
+ if(destination>=0&&door>=0&&door!==destination){near=-2;enter.hidden=true;hint.hidden=false;return}
  if(door!==near){
   near=door;enter.hidden=near<0;hint.hidden=near>=0;
   if(near>=0)enter.textContent=doors[near][2]+'に入る　→';
-  labels.forEach((el,i)=>el.classList.toggle('near',i===near));
+  labels.forEach((el,i)=>{
+   el.classList.toggle('near',i===near);
+   el.setAttribute('aria-label',doors[i][2]+(i===near?'に入る':'まで歩く'));
+  });
  }
 }
 function signposts(){
@@ -447,7 +493,7 @@ function frame(now){
   cursor.position.y=4.22+.13*Math.sin(2*t);cursor.position.x=1.18+.12*Math.cos(2*t);
   ripple.forEach((m,i)=>{const a=(t*.23+i/3)%1;m.scale.setScalar((6.29+a*1.52)/(6.35+i*.4));m.material.opacity=.75*(1-a)});
  }
- render();if(!paused||walking&&(keys.size||stickId!==null))raf=requestAnimationFrame(frame);
+ render();if(!paused||walking&&(route.length||keys.size||stickId!==null))raf=requestAnimationFrame(frame);
 }
 function update(){if(choice<0)yaw=Math.max(-.53,Math.min(.55,yaw));cancelAnimationFrame(raf);raf=requestAnimationFrame(frame)}
 function resize(){
