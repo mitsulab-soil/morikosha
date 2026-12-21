@@ -1,15 +1,4 @@
 (()=>{
- const link=document.querySelector('#feature'), image=link.querySelector('img'), title=link.querySelector('span');
- const options=document.querySelectorAll('.choices button');
- options.forEach(button=>button.addEventListener('click',()=>{
-  const section=document.getElementById(button.dataset.case);
-  const source=section.querySelector('img');
-  link.hash=section.id;
-  image.src=source.src;
-  image.alt=source.alt;
-  title.textContent=section.querySelector('h2').textContent+'　↘';
-  options.forEach(o=>o.setAttribute('aria-pressed',String(o===button)));
- }));
  const brief=document.querySelector('#brief'),send=document.querySelector('#sendBrief');
  function update(){
   const names=[...brief.querySelectorAll('input:checked')].map(i=>i.parentElement.textContent.trim());
@@ -100,5 +89,5 @@ if('IntersectionObserver' in window && Element.prototype.animate){
     {duration:760,easing:'cubic-bezier(.15,.68,.2,1)'});
   }
  },{threshold:.1});
- document.querySelectorAll('.work-grid a>div,.bookstage,.invitation h2').forEach(el=>enter.observe(el));
+ document.querySelectorAll('.bookstage,.invitation h2').forEach(el=>enter.observe(el));
 })();
