@@ -4,27 +4,48 @@ const scope=exhibit||document, en=document.documentElement.lang==='en';
 const cover=document.querySelector(exhibit?'.booktop .preview img':'.editions .jacket img');
 const $=s=>scope.querySelector(s), canvas=$('.viewport canvas'), still=$('.viewport img'), visit=$('.visit');
 const buttons=[...scope.querySelectorAll('.directory button')];
-const labels=['朝麦パン店の事例','茶筒「かさね」の事例','HP制作 1ページ98,000円','アプリ体験・各3,000円','試し読み・各500円','素材を見る・各1,500円'];
-const samples=['asamugi.jpg','kasane.jpg','web.jpg','hikari.png','cover-jobs.jpg','town.png','logo.svg','logo.svg'];
+const labels=['朝麦パン店の事例','和菓子「花ごよみ」の事例','HP制作 1ページ98,000円','アプリ体験・各3,000円','試し読み・各500円','素材を見る・各1,500円'];
+const samples=['asamugi.jpg','hanagoyomi.webp','web.jpg','hikari.png','cover-jobs.jpg','town.png','logo.svg','logo.svg'];
 let current=0, renderer, scene, camera, model, angle, pitch, frame;
 const T=window.THREE;
 function fallback(){
  canvas.hidden=true;$('.spin').hidden=true;still.hidden=false;
- still.src=(current===4&&cover?.src)||samples[current];still.alt=en?'Design preview':(cover?.alt||['朝麦パン店の看板','日本茶かさねの茶筒','ホームページ制作例','撮影プランの見積もり画面','おしごと図鑑の表紙','日本の町の収録例','杜工舎のロゴ','杜工舎のロゴ'][current]);
+ still.src=(current===4&&cover?.src)||samples[current];still.alt=en?'Design preview':(cover?.alt||['朝麦パン店の看板','花ごよみの贈答箱','ホームページ制作例','撮影プランの見積もり画面','おしごと図鑑の表紙','日本の町の収録例','杜工舎のロゴ','杜工舎のロゴ'][current]);
+}
+let motion,finishMotion;
+const reduced=matchMedia('(prefers-reduced-motion: reduce)');
+function stopMotion(){cancelAnimationFrame(motion);finishMotion?.();finishMotion=null}
+function reveal(){
+ stopMotion();
+ if(reduced.matches)return;
+ const start=performance.now(),end=angle;
+ const lid=model.children.filter(o=>o.userData.lid).map(o=>[o,o.position.clone()]);
+ finishMotion=()=>{model.position.x=0;for(const [part,p] of lid)part.position.copy(p)};
+ function step(now){
+  const t=Math.min(1,Math.max(0,(now-start)/(lid.length?1450:950)));
+  const k=reduced.matches?0:(1-t)**3;
+  angle=end-.48*k;
+  if(lid.length)model.position.x=-2.25*k*Math.cos(angle);
+  for(const [part,p] of lid)part.position.set(p.x+4.6*k,p.y+.39*k+.86*Math.sin(Math.PI*k),p.z+.17*k);
+  draw();
+  if(k>0)motion=requestAnimationFrame(step);
+ }
+ step(start);
 }
 function select(i){
+ stopMotion();
  current=i;buttons.forEach((b,k)=>{b.setAttribute('aria-pressed',i===k);b.tabIndex=i===k?0:-1});
  if(visit){visit.href=buttons[i].dataset.url;visit.textContent=labels[i]+'　↗';}
  if(!renderer||canvas.hidden)return fallback();
  if(model){scene.remove(model);model.traverse(o=>{if(o.isMesh){o.geometry.dispose();o.material.map?.dispose();o.material.dispose()}})}
  model=new T.Group();scene.add(model);
- [bakery,tea,()=>device(false),()=>device(true),book,post,letter,plaque][i]();
+ [bakery,gift,()=>device(false),()=>device(true),book,post,letter,plaque][i]();
  const bounds=new T.Box3().setFromObject(model),center=bounds.getCenter(new T.Vector3());
  model.children.forEach(o=>o.position.sub(center));
- angle=[-.55,-.24,-.33,-.4,-.42,-.52,-.28,-.4][i];pitch=[.42,.32,.22,.21,.28,.4,.18,.24][i];
+ angle=[-.55,-.32,-.33,-.4,-.42,-.52,-.28,-.4][i];pitch=[.42,.83,.22,.21,.28,.4,.18,.24][i];
  canvas.setAttribute('role','img');
- canvas.setAttribute('aria-label',en?'3D model. Drag or use arrow keys to rotate.':(cover?.alt&&i===4?cover.alt:['パン屋の店舗と看板','金色の波をまとった三色の茶筒','山並みを描いたWebサイト','見積もりアプリ','図鑑','赤いポストと植木','封蝋を押した手紙','杜工舎の印'][i])+'の3D模型。左右ドラッグ・矢印キーで回転');
- draw();
+ canvas.setAttribute('aria-label',en?'3D model. Drag or use arrow keys to rotate.':(cover?.alt&&i===4?cover.alt:['パン屋の店舗と看板','花の和菓子を六つ収めた贈答箱','山並みを描いたWebサイト','見積もりアプリ','図鑑','赤いポストと植木','封蝋を押した手紙','杜工舎の印'][i])+'の3D模型。左右ドラッグ・矢印キーで回転');
+ draw();reveal();
 }
 function draw(){
  cancelAnimationFrame(frame);
@@ -93,22 +114,43 @@ function bakery(){
  for(let i of [-1,1])box(.57*i,2.96,1.35,.48,.035,.04,gold);
  tree(2.74,1.62);box(-1.4,.07,1.85,1.7,.14,.74,honey)
 }
-function tea(){
- for(let i=-1;i<=1;i++){
- const x=i*2.05,z=i===0?.57:0,h=i===0?3.64:3.18,c=[green,red,ink][i+1];
- cyl(x,h/2,z,.94,h,c,80);cyl(x,h-.32,z,.97,.64,c,80);
- for(let y of [.09,.19,h-.64,h-.03])cyl(x,y,z,.975,.034,gold,80);
- cyl(x,h-.012,z,.76,.04,oak);
- cyl(x,h*.62,z+.94,.26,.032,gold).rotation.x=Math.PI/2;
- for(let band=0;band<4;band++){
-  const points=[];
-  for(let j=0;j<128;j++){
-   const a=j*Math.PI/64;
-   points.push(new T.Vector3(x+Math.sin(a)*.948,.55+band*.103+.2*Math.cos(3*a+i)+.095*Math.cos(6*a-band*.28),z+Math.cos(a)*.948));
+function gift(){
+ const x=1.35;
+ box(x,0,0,4.4,.38,3,green);
+ box(x,.2,0,4.32,.08,2.92,cream);
+ for(const z of [-1.47,1.47])box(x,.36,z,4.4,.55,.07,green);
+ for(const side of [-1,1])box(x+side*2.16,.36,0,.08,.55,3,green);
+ for(const d of [-.72,.72])box(x+d,.38,0,.035,.32,2.91,honey);
+ box(x,.38,0,4.3,.32,.04,honey);
+ const counts=[5,8,6,10,5,7];
+ counts.forEach((n,i)=>{
+  const a=x+1.43*(i%3-1),b=i<3?-.71:.71;
+  cyl(a,.265,b,.66,.05,0xfff7e5,32);
+  const tint=[0xf69497,0xffc147,0xb0ce77,0xffebc5,0xe87752,0x9667a5][i];
+  for(let j=0;j<n;j++){
+   const t=j*2*Math.PI/n;
+   const petal=mesh(new T.SphereGeometry(1,24,16),tint,a+.29*Math.sin(t),.49,b+.29*Math.cos(t));
+   petal.scale.set(.17+(10-n)*.019,.255,.31);petal.rotation.y=t;petal.material.flatShading=false;
   }
-  mesh(new T.TubeGeometry(new T.CatmullRomCurve3(points,true),160,.016,5,true),gold,0,0,0)
- }
- }
+  orb(a,.71,b,.138,i===1?red:gold);
+ });
+ const first=model.children.length;
+ box(0,0,0,4.45,.46,3.05,0x123e36);
+ box(0,-.17,0,4.46,.028,3.06,gold);
+ const c=document.createElement('canvas');c.width=1200;c.height=820;
+ const g=c.getContext('2d');g.fillStyle='#123e36';g.fillRect(0,0,1200,820);
+ g.strokeStyle=g.fillStyle='#e4bc73';g.lineWidth=3;g.strokeRect(28,28,1144,764);
+ counts.forEach((n,i)=>{
+  g.save();g.translate([130,332,835,1050,225,950][i],[190,336,210,360,620,630][i]);
+  for(let k=0;k<n;k++){g.rotate(Math.PI*2/n);g.beginPath();g.ellipse(0,52,110/n,43,0,0,7);g.stroke()}
+  g.beginPath();g.arc(0,0,8,0,7);g.fill();g.restore();
+ });
+ g.textAlign='center';g.font='92px serif';g.fillStyle='#fff2cb';
+ [...'花ごよみ'].forEach((ch,i)=>g.fillText(ch,600,238+i*122));
+ g.font='24px serif';g.fillText('H A N A G O Y O M I',600,711);
+ const face=mesh(new T.PlaneGeometry(4.45,3.05),0xffffff,0,.232,0);
+ face.rotation.x=-Math.PI/2;face.material.map=new T.CanvasTexture(c);face.material.map.colorSpace=T.SRGBColorSpace;
+ model.children.slice(first).forEach(o=>{o.position.add(new T.Vector3(-3.25,.71,-.17));o.userData.lid=true});
 }
 function device(phone){
  const w=phone?2.36:5.6,h=phone?4.65:3.48;
@@ -150,7 +192,7 @@ function plaque(){
 }
 function post(){
  slab(4.5,3.15);tree(1.3,-.5);
- box(-.6,.16,0,1.42,.32,1.42,ink);box(-.6,.8,0,.56,1.25,.56,red);
+ box(-.6,.16,0,1.42,.83,1.42,ink);box(-.6,.8,0,.56,1.25,.56,red);
  box(-.6,2.19,0,1.73,2,1.34,red);box(-.6,3.22,0,1.88,.24,1.49,0xd64222);
  box(-.6,2.76,.69,1.15,.18,.09,ink);box(-.6,2.93,.78,1.3,.1,.29,red);
  for(let y of [2.36,2.1])box(-.6,y,.69,.74,.11,.05,cream);
@@ -172,10 +214,10 @@ try{
  scene=new T.Scene();camera=new T.OrthographicCamera(-5,5,5,-5,.1,60);camera.position.z=16;
  scene.add(new T.HemisphereLight(0xfff7ed,0xd4bb9d,2));
  const sun=new T.DirectionalLight(0xfff2dd,2.3);sun.position.set(-4,8,6);sun.castShadow=true;sun.shadow.mapSize.set(1024,1024);sun.shadow.normalBias=.022;scene.add(sun);
- select(exhibit?Number(document.querySelector(".mk-view button").dataset.model):0);new ResizeObserver(draw).observe(canvas);
-}catch(e){console.warn('3D display unavailable',e.message);renderer=null;select(exhibit?Number(document.querySelector('.mk-view button').dataset.model):0);return}
+ select(exhibit?Number(document.querySelector(".mk-view button").dataset.model):1);new ResizeObserver(draw).observe(canvas);
+}catch(e){console.warn('3D display unavailable',e.message);renderer=null;select(exhibit?Number(document.querySelector('.mk-view button').dataset.model):1);return}
 canvas.addEventListener('webglcontextlost',fallback);
-function turn(delta){angle+=delta;draw()}
+function turn(delta){stopMotion();angle+=delta;draw()}
 scope.querySelectorAll('.spin button').forEach((b,i)=>b.onclick=()=>turn(i ? .45 : -.45));
 canvas.onkeydown=e=>{if(['ArrowLeft','ArrowRight'].includes(e.key)){e.preventDefault();turn(e.key==='ArrowLeft'?-.25:.25)}};
 let last;
