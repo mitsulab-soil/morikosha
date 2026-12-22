@@ -18,7 +18,7 @@ if(get('choices')){
   const [name,x,y,title,copy]=items[i]
   buttons.forEach(b=>b.setAttribute('aria-pressed',b===button))
   get('pin').style.cssText='left:'+x+'%;top:'+y+'%'
-  get('object').src='town_'+name+'.png'
+  get('object').src='town_'+name+'.webp'
   get('target').textContent=title
   get('story').textContent=copy
  })
