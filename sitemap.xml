@@ -1,4 +1,27 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"><url><loc>https://morikosha.com/</loc></url><url><loc>https://morikosha.com/erabot.html</loc></url><url><loc>https://morikosha.com/omoi.html</loc></url><url><loc>https://morikosha.com/en-omoi.html</loc></url>  <url><loc>https://morikosha.com/hearing.html</loc></url>
-  <url><loc>https://morikosha.com/hearing-rei.html</loc></url>
-<url><loc>https://morikosha.com/jobs.html</loc></url><url><loc>https://morikosha.com/profile.html</loc></url><url><loc>https://morikosha.com/seed.html</loc></url><url><loc>https://morikosha.com/town.html</loc></url><url><loc>https://morikosha.com/contact.html</loc></url><url><loc>https://morikosha.com/goodbye.html</loc></url><url><loc>https://morikosha.com/chichibu.html</loc></url><url><loc>https://morikosha.com/bando.html</loc></url><url><loc>https://morikosha.com/year.html</loc></url><url><loc>https://morikosha.com/forgotten.html</loc></url><url><loc>https://morikosha.com/today.html</loc></url><url><loc>https://morikosha.com/website.html</loc></url><url><loc>https://morikosha.com/first.html</loc></url><url><loc>https://morikosha.com/saikoku.html</loc></url></urlset>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+<url><loc>https://morikosha.com/</loc></url>
+<url><loc>https://morikosha.com/bando.html</loc></url>
+<url><loc>https://morikosha.com/chichibu.html</loc></url>
+<url><loc>https://morikosha.com/contact.html</loc></url>
+<url><loc>https://morikosha.com/en-contact.html</loc></url>
+<url><loc>https://morikosha.com/en-omoi.html</loc></url>
+<url><loc>https://morikosha.com/en-profile.html</loc></url>
+<url><loc>https://morikosha.com/en-website.html</loc></url>
+<url><loc>https://morikosha.com/en.html</loc></url>
+<url><loc>https://morikosha.com/first.html</loc></url>
+<url><loc>https://morikosha.com/forgotten.html</loc></url>
+<url><loc>https://morikosha.com/goodbye.html</loc></url>
+<url><loc>https://morikosha.com/hearing-rei.html</loc></url>
+<url><loc>https://morikosha.com/hearing.html</loc></url>
+<url><loc>https://morikosha.com/jobs.html</loc></url>
+<url><loc>https://morikosha.com/omoi.html</loc></url>
+<url><loc>https://morikosha.com/profile.html</loc></url>
+<url><loc>https://morikosha.com/saikoku.html</loc></url>
+<url><loc>https://morikosha.com/seed.html</loc></url>
+<url><loc>https://morikosha.com/today.html</loc></url>
+<url><loc>https://morikosha.com/town.html</loc></url>
+<url><loc>https://morikosha.com/website.html</loc></url>
+<url><loc>https://morikosha.com/year.html</loc></url>
+<url><loc>https://morikosha.com/zukan.html</loc></url>
+</urlset>
