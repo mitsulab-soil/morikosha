@@ -23,3 +23,8 @@
 .mk-contact-form .mk-topics input{width:17px;height:17px;min-height:0;margin:0;accent-color:#805f31}
 .mk-contact-form .mk-topics label:has(:checked){background:#183f3a;color:#fff}
 .mk-contact-form .mk-topics label:focus-within{outline:3px solid #986420;outline-offset:2px}
+
+/* 料金の欄に添える、代表の経歴（2026-12-22） */
+.mk-keireki{margin-top:34px;padding-top:24px;border-top:1px solid #c9cfc6;max-width:34em}
+.mk-keireki h3{margin:0 0 8px}
+.mk-keireki p{margin:0 0 6px}

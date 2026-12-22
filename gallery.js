@@ -7,7 +7,7 @@ const buttons=[...scope.querySelectorAll('.directory button')];
 const play=scope.querySelector('#play');
 let running=false,clock=0,tick,visible=true;
 const labels=['朝麦パン店のロゴ','和菓子「花ごよみ」の事例','HP制作を体験','アプリ体験・各3,000円','試し読み・各500円','素材を見る・各1,500円'];
-const samples=['asamugi.jpg','hanagoyomi.webp','web.jpg','hikari.png','cover-jobs.jpg','town.png','logo.svg','logo.svg'];
+const samples=['asamugi.jpg','hanagoyomi.webp','web.jpg','hikari.png','cover-jobs.jpg','town.webp','logo.svg','logo.svg'];
 let current=0, renderer, scene, camera, model, angle, pitch, frame;
 const T=window.THREE;
 function fallback(){
