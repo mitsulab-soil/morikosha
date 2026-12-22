@@ -3,7 +3,7 @@
 const one=s=>document.querySelector(s), rooms=['web','books','port'],names=['Web工房','図書館','3Dの港'];
 const exhibits=[
  [['kenchiku-1','建築','淡　余白と静けさ'],['shokudo-3','飲食店','雅　品格と華やぎ'],['zoen-2','造園','玄　奥行きと深み'],['biyo-4','美容室','粋　潔さと精度'],['shika-5','歯科','理　一貫性と秩序']].map(([id,title,note])=>[title+'のホームページ',note,'assets/card-'+id+'.jpg','preview/'+id+'.html','見本を歩く']),
- [...document.querySelectorAll('#books .jacket')].map(a=>[a.querySelector('b').textContent,a.querySelector('.subject').textContent+'　／　PDF 500円',a.querySelector('img').getAttribute('src'),a.getAttribute('href')+'#read','試し読み']),
+ window.MORI_BOOKS.map(([slug,name,subject])=>[name,subject+'　／　PDF 500円','cover-'+slug+'.jpg',slug+'.html#read','試し読み']),
  [['日本の町','30点の立体素材　／　1,500円','town.png','town.html','収録内容を見る'],['路線バス','日本の町　／　乗りもの','town_bus.png','town.html?exhibit=2#pack','セットを見る'],['銭湯','日本の町　／　建物','town_sento.png','town.html?exhibit=3#pack','セットを見る'],['桜','日本の町　／　植物','town_sakura.png','town.html?exhibit=4#pack','セットを見る'],['四季と生きもの','40点の立体素材　／　1,500円','seasons.png','#seasons','作品と購入先を見る']]
 ];
 const panel=document.createElement('dialog');
@@ -57,7 +57,7 @@ function show(r,n,walking=false){
  img.src=work[2];img.alt=work[0];
  get('.explore').textContent=work[4]+'　↗';get('.explore').href=work[3];
  get('.more-in').textContent=['24業種から選ぶ','全9冊を一覧で見る','素材の販売一覧'][r];
- get('.more-in').href=['#make','#books','#shop'][r];
+ get('.more-in').href=['#make','zukan.html','#shop'][r];
  if(changed){
   get('.dots').replaceChildren(...list.map(([title],i)=>{
    const b=document.createElement('button');b.setAttribute('aria-label',title);b.onclick=()=>move(i-item);return b;

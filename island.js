@@ -322,7 +322,7 @@ function weather(){
 }
 const destinations=[
  [0,3,-1,'#make','HP制作を体験する',5.7],
- [bx,1.8,bz,'#works','図鑑を試し読み',2.65],
+ [bx,1.8,bz,'#zukan','図鑑を試し読み',2.65],
  [3.33,1.3,1.85,'#shop','3D素材を見る',2.27]
 ];
 const focus=new T.Vector3(0,1.02,0),target=focus.clone();

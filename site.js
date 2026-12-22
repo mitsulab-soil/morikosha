@@ -17,9 +17,9 @@ const $=s=>document.querySelector(s)
 const prices=['描く範囲・点数・用途からお見積もり','約2週間　／　制作の月額料金なし','機能・画面数・更新方法からお見積もり']
 const paths=['jobs','chichibu','year','first','today','goodbye','forgotten','seed','bando','saikoku']
 const thumbnails=['おしごと図鑑4.jpg','web.jpg','town.png']
-$('#list').innerHTML=services.map(([n,e,d],i)=>`<button onclick="show('s${i}')">
+$('#list').innerHTML=services.map(([n,e,d],i)=>i===1?'':`<button onclick="show('s${i}')">
 <span class="frame"><img src="${thumbnails[i]}" alt=""></span>
-<span class="description"><small>0${i+1}　${e}</small><strong>${n}</strong><span>${d}</span>
+<span class="description"><small>${e}</small><strong>${n}</strong><span>${d}</span>
 <span class="price">${prices[i]}</span></span><b>↗</b></button>`).join('')
 const detail=$('#detail')
 function turn(step){
@@ -66,9 +66,8 @@ function show(id,from=''){
 const links=[...document.querySelectorAll('#nav a[href^="#"]')]
 function mark(){
  const current=links.filter(a=>$(a.hash).getBoundingClientRect().top<=innerHeight*.36).sort((a,b)=>$(a.hash).offsetTop-$(b.hash).offsetTop).pop()
- const atEnd=scrollY+innerHeight>=document.documentElement.scrollHeight-2
- for(const a of links){
-  if(a===(atEnd?links.at(-1):current))a.setAttribute('aria-current','location')
+  for(const a of links){
+  if(a===current)a.setAttribute('aria-current','location')
   else a.removeAttribute('aria-current')
  }
 }

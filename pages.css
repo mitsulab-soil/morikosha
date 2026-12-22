@@ -15,3 +15,11 @@
 .mk-edition #read .preview:focus-visible{outline:3px solid #945d2e}
 @media(max-width:650px){.mk-path{display:grid;grid-template-columns:repeat(2,1fr);padding:22px 6%;gap:0 14px}.mk-path a:first-child{grid-column:1/-1}.mk-view{gap:6px 12px;font-size:13px}.mk-edition .booktop h1{font-size:clamp(25px,6.6vw,36px);line-break:strict}.studio-head+main:has(small#shop) h1{font-size:clamp(23px,6vw,30px)}}
 @media print{.mk-appbar,.mk-view,.mk-path,mk-exhibit{display:none!important}}
+
+/* 相談ページ：つくりたいものを複数選ぶ（2026-12-22） */
+.mk-topics{border:0;margin:22px 0 0;padding:0;min-width:0}
+.mk-topics legend{padding:0;margin-bottom:8px;font-size:14px}
+.mk-contact-form .mk-topics label{display:inline-flex;align-items:center;gap:8px;min-height:46px;margin:0 6px 8px 0;padding:4px 14px 4px 11px;border:1px solid #889e92;font-size:14px;cursor:pointer}
+.mk-contact-form .mk-topics input{width:17px;height:17px;min-height:0;margin:0;accent-color:#805f31}
+.mk-contact-form .mk-topics label:has(:checked){background:#183f3a;color:#fff}
+.mk-contact-form .mk-topics label:focus-within{outline:3px solid #986420;outline-offset:2px}
