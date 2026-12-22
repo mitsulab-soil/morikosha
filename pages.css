@@ -28,3 +28,30 @@
 .mk-keireki{margin-top:34px;padding-top:24px;border-top:1px solid #c9cfc6;max-width:34em}
 .mk-keireki h3{margin:0 0 8px}
 .mk-keireki p{margin:0 0 6px}
+
+/* 2026-12-23 磨き */
+@media(max-width:900px){.mk-shell .mk-heading{align-items:flex-start}}
+.mk-shell .legacy-content p{word-break:normal!important;text-wrap:pretty!important}
+.mk-shell .mk-list li>strong+br{display:none}
+.mk-shell .mk-footer-links{grid-template-columns:repeat(2,auto);gap:0 34px}
+.townHead .mk-view{justify-content:center}
+@media(max-width:800px){.mk-two:has(#contact-builder)>div:first-child{order:2}}
+.mk-shell[class] .mk-design strong small{font-size:14px;margin-left:8px;font-weight:400}
+.en-isle a{display:block}
+.mk-shell .mk-subhero .en-isle img{box-shadow:none!important;max-height:none!important}
+.en-works{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:48px 32px}
+.en-works a{display:block;color:inherit;text-decoration:none}
+.en-works img{display:block;width:100%;height:auto;aspect-ratio:16/10;object-fit:cover;object-position:top;background:#eee8d9;box-sizing:border-box}
+.en-works img.book{object-fit:contain;padding:18px}
+.en-works small{display:block;margin-top:16px;color:#76603a;font-size:13px}
+.en-works h3{margin:2px 0 6px}
+.en-works p{margin:0 0 8px}
+.en-works a>span{text-decoration:underline;text-underline-offset:6px;text-decoration-thickness:1px}
+.en-works a:hover>span{text-decoration-thickness:2px}
+.en-works a:focus-visible{outline:3px solid #986420;outline-offset:6px}
+@media(max-width:640px){.en-works{grid-template-columns:1fr;gap:38px}}
+.studio-head nav .lang{display:inline-flex!important;align-items:center;margin:0;border:0}
+.studio-head nav .talk[aria-current]{color:#fff!important}
+.mk-shell .mk-list .mk-kyujin{display:inline;padding:0}
+html[lang=en] .info dl div{grid-template-columns:8em minmax(0,1fr)!important}
+@media(min-width:801px) and (max-width:1199px){.mk-shell .mk-designs{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;overflow:visible}.mk-shell .mk-designs>*{grid-column:auto!important}}
