@@ -37,3 +37,11 @@
   }
  };
 })();
+// #price などで来た人の着地。絵や見本があとから入って位置がずれるので、読み終わりに合わせ直す（自分で動かした人は動かさない）
+(()=>{
+ if(location.hash.length<2)return;
+ let moved=false;
+ for(const type of ['wheel','touchstart','keydown','pointerdown'])addEventListener(type,()=>{moved=true},{once:true,passive:true});
+ const land=()=>{let el;try{el=document.getElementById(decodeURIComponent(location.hash.slice(1)))}catch{}if(el&&!moved)el.scrollIntoView({behavior:'instant'})};
+ addEventListener('load',()=>{land();setTimeout(land,500);setTimeout(land,1400)});
+})();
