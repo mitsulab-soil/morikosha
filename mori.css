@@ -21,9 +21,9 @@
 .mori .studio-head nav a[aria-current]{color:inherit}.mori .studio-head nav a:not(.talk)::after{background:var(--akari)}
 .mori .studio-head nav .talk{background:var(--akari);color:#1d150c;border-radius:3px;font-weight:700}
 /* 木組み */
-.kigumi{position:relative;height:460vh}
+.kigumi{position:relative;height:310vh}
 .stage{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;background:#59625c;color:#fffaf0;touch-action:pan-y;user-select:none;-webkit-user-select:none}
-.stage .first,.stage canvas{position:absolute;inset:0;width:100%!important;height:100%!important;max-width:none!important;object-fit:cover;object-position:62% 50%}
+.stage .first,.stage canvas{position:absolute;inset:0;width:100%!important;height:100%!important;max-width:none!important;object-fit:cover;object-position:62% 90%}
 .stage canvas{cursor:grab}.stage canvas:active{cursor:grabbing}
 .shade{position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,#0b1410d9 0,#0b14108c 30%,#0b141000 58%)}
 .say{position:absolute;left:7vw;top:50%;width:min(40vw,620px);transform:translateY(-46%);opacity:0;visibility:hidden;pointer-events:none;text-shadow:0 1px 24px #0b1410a6}
@@ -65,7 +65,7 @@
  .mori .studio-head nav.open,.mori .studio-head #nav.open{background:#121b17;box-shadow:none}.mori .studio-head:has(.open){background:#121b17}.mori .studio-head nav.open a{border-color:#fffaf02e}
 }
 @media(max-aspect-ratio:1/1){
- .kigumi{height:400vh}.stage .first,.stage canvas{object-position:50% 50%}
+ .kigumi{height:290vh}.stage .first,.stage canvas{object-position:50% 50%}
  .shade{background:linear-gradient(#0b141000 38%,#0b1410c7 62%,#0b1410f0)}
  .say{left:6vw;right:6vw;width:auto;top:auto;bottom:max(34px,env(safe-area-inset-bottom));transform:none}
  .mori .say h1{font-size:clamp(44px,14vw,96px);line-height:1.26}.mori .say h2{font-size:clamp(30px,8.6vw,60px)}
@@ -178,10 +178,10 @@ html body:not(.mori) .mk-text-link{min-height:44px;display:inline-flex;align-ite
 .nk{position:absolute;left:0;bottom:calc(var(--g) - var(--t)*.165);width:var(--t);height:var(--t);pointer-events:none;will-change:transform}
 .nk>i{display:block;width:100%;height:100%;background-size:1200% 300%;transform-origin:39.3% 83.5%}
 .nk::before{content:"";position:absolute;left:18%;top:20%;width:44%;height:64%;pointer-events:auto;cursor:pointer}.nk-kemono::before,.nk-tori::before{top:46%;height:38%}
-.mori .mono{position:absolute;z-index:2;pointer-events:none;transform:translateX(-50%);max-width:none;width:calc(var(--t)*1.25);bottom:calc(var(--g) - var(--t)*.131)}
+.mori .mono{position:absolute;z-index:50;transform-origin:50% 92%;pointer-events:none;transform:translateX(-50%);max-width:none;width:calc(var(--t)*1.25);bottom:calc(var(--g) - var(--t)*.131)}
 .mori .mono-zairyo,.mori .mono-andon{bottom:calc(var(--g) - var(--t)*.165)}.mori .mono-andon{width:var(--t)}.mori .mono-mado{width:calc(var(--t)*1.5);bottom:calc(var(--g) - var(--t)*.233)}
 .fuki{position:absolute;left:39.3%;bottom:84%;transform:translateX(calc(-50% + var(--zu,0px)));background:#fffaf0;color:#17201b;font:500 14px/1.6 var(--kaku);padding:7px 14px 8px;border-radius:3px;white-space:nowrap;box-shadow:0 5px 18px #0b141040;z-index:9;pointer-events:auto;animation:puku .22s both;text-shadow:none}.nk-kemono .fuki,.nk-tori .fuki{bottom:56%}.nk-kodomo .fuki{bottom:74%}
-.nk:has(.fuki){z-index:8!important}
+.nk:has(.fuki){z-index:120!important}
 .fuki b{display:block;font:500 12px/1.5 var(--min);color:#7a4a1a}.fuki a{display:flex;align-items:center;min-height:40px;font-size:13px;color:#7a4a1a}@keyframes puku{from{opacity:0;transform:translateX(calc(-50% + var(--zu,0px))) translateY(8px) scale(.94)}}
 .nozoki{position:absolute;inset:auto 0 0;height:var(--t);overflow:hidden}.nozoki i{display:block;position:absolute;bottom:calc(var(--t)*-.165);width:var(--t);height:var(--t);background-size:1200% 300%}.nozoki[data-from=left] i{left:calc(var(--t)*-.30)}.nozoki[data-from=right] i{right:calc(var(--t)*-.30)}.nozoki[data-from=bottom] i{left:calc(50% - var(--t)*.393);bottom:calc(var(--t)*-.50)}
 .utsu{position:absolute;height:0;opacity:0;visibility:hidden;transition:opacity .5s,visibility 0s .5s;filter:brightness(.82) saturate(.92)}.utsu.iru{opacity:1;visibility:visible;transition:opacity .5s}.utsu .niwa{--t:inherit;--g:0px;position:absolute;inset:auto 0 0}.utsu .nozoki{bottom:0}.utsu .nozoki[data-from=bottom]{-webkit-mask:linear-gradient(#000 74%,#0000 97%);mask:linear-gradient(#000 74%,#0000 97%)}
@@ -221,3 +221,15 @@ body.mk-shell .mk-brand small{font-size:12px!important}
 @media(max-width:960px),(max-aspect-ratio:1/1){.moshi .atama{grid-template-columns:1fr}.mori .moshi ul{padding:0;display:block;min-height:0}.moshi li,.moshi li:last-child{border:0}.moshi li+li{margin-top:40px}.mori main .moshi li a{display:block;padding:0}.mori .moshi li img,.moshi ul:has(li) li:first-child img{position:static;width:100%;height:auto;aspect-ratio:16/10;opacity:1!important}.moshi .mo{display:block;margin-top:14px;font-size:21px}.moshi .ka{display:block}}
 .mori .say.s2 h2{white-space:nowrap}.mori .moshi li img.ue{object-position:0 0}@media(max-width:960px),(max-aspect-ratio:1/1){.hiro{display:none}}
 .hon>.kotoba{padding-top:clamp(88px,9.5vw,160px)!important}
+
+/* ═════ 働く町（2026-12-23）。動画の地とページの地を同じ色にして、縁を消す ═════ */
+.machi-e,.ashimoto{background:#e1ded5;color:var(--sumi);overflow:clip}
+.machi-e{padding:clamp(80px,8vw,140px) 0 clamp(72px,7vw,120px)}.machi-e .atama{padding:0 7vw;display:grid;gap:14px;position:relative;z-index:1}
+.mado{-webkit-mask-image:linear-gradient(#000 93%,transparent);mask-image:linear-gradient(#000 93%,transparent);position:relative;aspect-ratio:16/9;max-width:1720px;margin:-1vw auto 0}.mori .mado img,.mori .mado video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.mado video{opacity:0;transition:opacity .4s}.mado video.ugoku{opacity:1}
+.mori .asobu{justify-content:center;margin:0;padding:0 6vw}.asobu span{font-size:15px}.tomeru{min-height:46px;border:0;background:none;color:inherit;font:400 14px var(--kaku);text-decoration:underline;text-underline-offset:.4em;cursor:pointer;padding:0}
+.mori .yottsu{list-style:none;display:grid;grid-template-columns:repeat(4,1fr);gap:0 3vw;margin:clamp(48px,5vw,80px) 7vw 0}.mori main .yottsu a{display:flex;flex-direction:column;justify-content:space-between;gap:12px;height:100%;padding:20px 0 8px;border-top:1px solid var(--sen);text-decoration:none}.yottsu .mo{font:500 clamp(17px,1.35vw,21px)/1.75 var(--min);word-break:auto-phrase;color:inherit}.yottsu .ka{font-size:14px;color:#6d4014;min-height:32px}.yottsu a:hover .ka{text-decoration:underline;text-underline-offset:.4em}
+/* 足もとの仕事 */
+.ashimoto{padding-top:clamp(88px,9vw,150px)}.ashimoto .atama{padding:0 7vw;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:24px 6vw;position:relative;z-index:1}.hon-bun p+p{margin-top:16px}.ashimoto .go{margin-top:12px}.mori .ashimoto picture img{width:100%;margin-top:-3vw}
+.mori .narabi img.ue2{object-position:50% 62%}.ato{margin-top:26px!important;font-size:15px}.ato a{display:inline-flex;min-height:44px;align-items:center}
+@media(max-width:960px),(max-aspect-ratio:1/1){.machi-e .atama,.ashimoto .atama{grid-template-columns:1fr;padding:0 6vw}.mado{margin-top:10px}.mori .yottsu{grid-template-columns:1fr;margin-inline:6vw}.mori main .yottsu a{padding:16px 0 10px;gap:2px}.mori .ashimoto picture img{margin-top:10px}}
+@media(max-aspect-ratio:1/1){.mado{aspect-ratio:4/5}.mori .asobu{flex-direction:column;gap:6px;text-align:center;margin-top:6px}}
