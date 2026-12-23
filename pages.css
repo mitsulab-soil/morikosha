@@ -55,3 +55,15 @@
 .mk-shell .mk-list .mk-kyujin{display:inline;padding:0}
 html[lang=en] .info dl div{grid-template-columns:8em minmax(0,1fr)!important}
 @media(min-width:801px) and (max-width:1199px){.mk-shell .mk-designs{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;overflow:visible}.mk-shell .mk-designs>*{grid-column:auto!important}}
+
+/* 2026-12-23 業種別の案内・お話からの入口・404 */
+.mk-shell .mk-other{margin-top:26px;font-size:15px;line-height:2.4}
+.mk-hanashi{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:20px 48px;align-items:center;margin-top:52px;padding:30px 34px;background:linear-gradient(110deg,#e6f0ec,#f6eedd)}
+.mk-hanashi h3{margin:0 0 8px}
+.mk-hanashi p{margin:0}
+.mk-hanashi>div:last-child{display:flex;flex-direction:column;align-items:flex-start;gap:12px}
+.mk-hanashi.tate{grid-template-columns:1fr;margin-top:30px;padding:24px 26px}
+@media(max-width:700px){.mk-hanashi{grid-template-columns:1fr;margin-top:36px;padding:24px 20px}}
+.mk-faq details p a{text-decoration:underline;text-underline-offset:4px}
+.mk-shell .mk-lost h1{font-family:"Zen Old Mincho","Yu Mincho",serif!important;font-weight:500!important;letter-spacing:.06em;font-size:clamp(28px,4.4vw,52px);line-height:1.6;margin:14px 0 22px}
+.mk-shell .mk-lost .mk-actions{flex-wrap:wrap}
