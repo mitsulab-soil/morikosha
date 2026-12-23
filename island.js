@@ -321,9 +321,9 @@ function weather(){
  });
 }
 const destinations=[
- [0,3,-1,'#make','HP制作を体験する',5.7],
- [bx,1.8,bz,'#zukan','図鑑を試し読み',2.65],
- [3.33,1.3,1.85,'#shop','3D素材を見る',2.27]
+ [0,3,-1,'website.html','ホームページ制作を見る',5.7],
+ [bx,1.8,bz,'zukan.html','図鑑を試し読み',2.65],
+ [3.33,1.3,1.85,'index.html#shop','3D素材を見る',2.27]
 ];
 const focus=new T.Vector3(0,1.02,0),target=focus.clone();
 let yaw=.34,angle=yaw,zoom=1,scale=1,choice=-1,paused=reduce.matches,inside=true,last=0,t=0,w,h;
