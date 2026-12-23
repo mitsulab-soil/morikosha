@@ -67,3 +67,5 @@ html[lang=en] .info dl div{grid-template-columns:8em minmax(0,1fr)!important}
 .mk-faq details p a{text-decoration:underline;text-underline-offset:4px}
 .mk-shell .mk-lost h1{font-family:"Zen Old Mincho","Yu Mincho",serif!important;font-weight:500!important;letter-spacing:.06em;font-size:clamp(28px,4.4vw,52px);line-height:1.6;margin:14px 0 22px}
 .mk-shell .mk-lost .mk-actions{flex-wrap:wrap}
+/* 2026-12-24 プロフィール「いま、つくっているもの」 */
+.labs div:nth-child(odd){box-shadow:none}.labs div:nth-child(n+3){border-top:1px solid #1b19162b}
