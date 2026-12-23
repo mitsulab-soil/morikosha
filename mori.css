@@ -194,7 +194,7 @@ html body:not(.mori) .mk-text-link{min-height:44px;display:inline-flex;align-ite
 @media(max-aspect-ratio:1/1){
  .kami{--yoko:6vw}#news ul{margin-left:var(--yoko)}#news li time{flex-basis:100%}.niwa{--t:clamp(118px,31vw,190px)}
  .hon .kotoba{padding:44px 6vw 56px}
- .annai{grid-template-columns:minmax(0,56vw) minmax(0,1fr);margin-inline:6vw}.kakari.niwa{--t:44vw;margin:0 -7vw 0 -5vw;z-index:3}.setsu{grid-column:1/-1;padding:26px 0 0}.setsu .serifu{margin:10px 0 30px!important}.setsu .serifu::before{left:auto;right:40px;bottom:auto;top:-9px;width:18px;height:10px}
+ .annai{grid-template-columns:minmax(0,56vw) minmax(0,1fr);margin-inline:6vw}.kakari.niwa{--t:44vw;margin:0 -6vw 0 -5vw;z-index:3}.setsu{grid-column:1/-1;padding:26px 0 0}.setsu .serifu{margin:10px 0 30px!important}.setsu .serifu::before{left:auto;right:40px;bottom:auto;top:-9px;width:18px;height:10px}
  .mori .satsu{padding:44px 6vw 72px}.narabi>a{grid-template-columns:1fr}.narabi span{grid-column:auto}
  .nakama{min-height:0}.nakama .kotoba{margin:96px 6vw 0}.nakama::before{background:linear-gradient(#0b1410c7,#0b141059 60%,#0b1410b0)}
  .akari .niwa{--g:96px}.mori .akari .kotoba{padding-bottom:calc(31vw + 130px)}
@@ -233,3 +233,8 @@ body.mk-shell .mk-brand small{font-size:12px!important}
 .mori .narabi img.ue2{object-position:50% 62%}.ato{margin-top:26px!important;font-size:15px}.ato a{display:inline-flex;min-height:44px;align-items:center}
 @media(max-width:960px),(max-aspect-ratio:1/1){.machi-e .atama,.ashimoto .atama{grid-template-columns:1fr;padding:0 6vw}.mado{margin-top:10px}.mori .yottsu{grid-template-columns:1fr;margin-inline:6vw}.mori main .yottsu a{padding:16px 0 10px;gap:2px}.mori .ashimoto picture img{margin-top:10px}}
 @media(max-aspect-ratio:1/1){.mado{aspect-ratio:4/5}.mori .asobu{flex-direction:column;gap:6px;text-align:center;margin-top:6px}}
+/* 2026-12-24 各ページの小人：頭の森（mk-ue）と、ページ末の帯の上（mk-shita） */
+.niwa.mk-ue{position:absolute;left:44%;right:0;bottom:0;--g:14px;z-index:2;pointer-events:none;filter:brightness(.86) sepia(.1)}
+.mk-shita{position:relative;z-index:2;max-width:none!important;padding:0!important;margin:clamp(8px,1.4vw,24px) 0 0!important;pointer-events:none}.mk-shita::before{content:"";display:block;height:44px}.mk-shita .niwa{--g:5px}.mk-shita .yasumi{position:absolute;right:5.5%;top:0;z-index:3;pointer-events:auto;min-height:44px;padding:0;border:0;background:none;font:500 13px/1.6 var(--kaku);color:#4b5a51;text-decoration:underline;text-underline-offset:6px;cursor:pointer}
+.mk-shita:has(+.mk-path){max-width:1200px!important;margin-inline:auto!important}.mk-shita+.mk-cta{margin-top:0!important}.mk-shita+.mk-footer{margin-top:0!important}
+@media(max-width:800px){.niwa.mk-ue{left:0;--g:10px}html body.mk-shell .mk-subhero.mk-subhero:has(.mk-ue){padding-bottom:150px!important}}

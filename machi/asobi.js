@@ -4,24 +4,27 @@ let mode='te',oku=null,tbt;const say=(t,ms=0)=>{tb.textContent=t;clearTimeout(tb
 /* ふきだし */
 const F=[];M.when('iu',(o,t,ms)=>{const old=F.findIndex(f=>f.o===o);if(old>=0){F[old].b.remove();F.splice(old,1)}if(F.length>(innerWidth<760?2:4))F.shift().b.remove();const b=document.createElement('b');b.textContent=t;fk.append(b);F.push({o,b,t:ms/1000,w:b.offsetWidth})});
 M.when('koma',dt=>{for(let i=F.length;i--;){const f=F[i];f.t-=dt;if(f.t<=0){f.b.remove();F.splice(i,1);continue}const p=M.toScreen(f.o.x,f.o.y+f.o.tall+3,f.o.z);f.b.style.transform=`translate(${Math.min(innerWidth-f.w-8,Math.max(8,p.x-f.w/2))}px,${Math.max(64,p.y-44)}px)`;f.b.style.visibility=p.ok&&p.x>-20&&p.x<innerWidth+20&&p.y>0&&p.y<innerHeight?'':'hidden'}});
+/* 話しかけると、その子が案内する図鑑を紹介する */
+const HON={tsugi:['first','はじめまして図鑑'],gen:['jobs','おしごと図鑑'],shizuku:['goodbye','さよなら図鑑'],toki:['forgotten','わすれもの図鑑'],konomi:['bando','ばんどう札所図鑑'],uro:['saikoku','さいこく札所図鑑'],nae:['today','きょうは図鑑'],fushi:['chichibu','ちちぶ札所図鑑'],tane:['year','ことしは図鑑']},sk=$('#shoukai');let skt;
+const kakusu=()=>{if(sk.matches(':hover,:focus')){skt=setTimeout(kakusu,3000);return}sk.hidden=true};const shoukai=k=>{clearTimeout(skt);const h=HON[k];if(!h){sk.hidden=true;return}sk.href=h[0]+'.html#read';sk.textContent='';const i=new Image(44,62),t=document.createElement('span'),s=document.createElement('small'),y=document.createElement('b');i.src='machi/hon/'+h[0]+'.webp';i.alt='';s.textContent=M.names[k][0]+'が案内する本';y.textContent='ためし読み　→';t.append(s,h[1]);sk.append(i,t,y);sk.hidden=false;skt=setTimeout(kakusu,9000)};
 /* スタンプ */
 const ST=[['osu','なかまに話しかける'],['zenin','十二の、みんなと話す'],['hanasu','持ち上げて、おろす'],['oyatsu','おやつをあげる'],['tama','ボールで遊ぶ'],['yobu','みんなを集める'],['oku','もしもを、ひとつ置く'],['oku5','五つ置いて、町を育てる'],['noru','バスに乗る'],['yoru','夜の町を見る'],['michi','道がつながる'],['ie','家が建つ']];
 let sv={s:{},h:{},m:[]};try{sv=Object.assign(sv,JSON.parse(localStorage.getItem('mori-machi')||'{}'))}catch(e){}const save=()=>{try{localStorage.setItem('mori-machi',JSON.stringify(sv))}catch(e){}};
 const cho=()=>{$('#cho b').textContent=ST.filter(s=>sv.s[s[0]]).length;$('#hon ol').innerHTML=ST.map(([k,t])=>`<li class="${sv.s[k]?'ok':''}">${t}${sv.s[k]?'<span style="position:absolute;clip-path:inset(50%)">（できた）</span>':''}</li>`).join('')};
 const osu=k=>{if(sv.s[k])return;sv.s[k]=1;save();cho();const t=ST.find(s=>s[0]===k);say('スタンプ：'+t[1],2600);[660,880,1100].forEach((f,i)=>setTimeout(()=>M.nara(f,.16),i*110))};
-M.when('osu',o=>{sv.h[o.k]=1;save();osu('osu');if(M.ORD.every(k=>sv.h[k]))osu('zenin')});for(const k of['hanasu','oyatsu','tama','yobu','michi','ie'])M.when(k,()=>osu(k));
+M.when('osu',o=>{shoukai(o.k);sv.h[o.k]=1;save();osu('osu');if(M.ORD.every(k=>sv.h[k]))osu('zenin')});for(const k of['hanasu','oyatsu','tama','yobu','michi','ie'])M.when(k,()=>osu(k));
 let yomi=false;M.when('oku',l=>{if(yomi)return;sv.m=l.map(m=>[m.id,+m.x.toFixed(1),+m.z.toFixed(1),+m.ry.toFixed(2)]);save();if(l.length)osu('oku');if(l.length>=5)osu('oku5')});M.when('dame',()=>say('ここには置けません。草の上を選んでください',2200));
 const hon=$('#hon');$('#cho').onclick=()=>hon.showModal();hon.onclick=e=>{if(e.target===hon||e.target.closest('.tojiru'))hon.close()};
 /* 道具えらび */
 const IC={},TE={te:'なかまを押すと返事、つまむと持ち上がります',nakama:'会いたいなかまを選んでください',oyatsu:'好きな場所を押すと、おやつが落ちます',tama:'好きな場所を押すと、ボールが弾みます',yobu:'集まる場所を押してください',oku:'置くものを選んで、草の上を押してください'};
 M.when('icon',()=>{for(const[k,p]of[['nakama','n_tane_head'],['oyatsu','d_cake'],['tama','tama'],['yobu','lantern'],['oku','house']])IC[k]=M.icon(p);for(const k of M.ORD)IC['n_'+k]=M.icon('n_'+k+'_head');for(const k in M.OKU)IC['o_'+k]=M.icon(M.OKU[k][0])});
 const navi=[...document.querySelectorAll('.shita nav button')];
-function erabu(m){mode=m;oku=null;navi.forEach(b=>b.setAttribute('aria-pressed',b.dataset.a===m));cv.classList.toggle('oku',m!=='te'&&m!=='nakama');nb.hidden=!(m==='nakama'||m==='oku');nb.textContent='';if(m!=='nakama')hanareru();say(TE[m],m==='te'?4200:0);
+function erabu(m){sk.hidden=true;mode=m;oku=null;navi.forEach(b=>b.setAttribute('aria-pressed',b.dataset.a===m));cv.classList.toggle('oku',m!=='te'&&m!=='nakama');nb.hidden=!(m==='nakama'||m==='oku');nb.textContent='';if(m!=='nakama')hanareru();say(TE[m],m==='te'?4200:0);
  if(m==='nakama')for(const k of M.ORD){const b=document.createElement('button');b.type='button';b.append(IC['n_'+k],M.names[k][0]);b.onclick=()=>tsuku(k,b);nb.append(b)}
  if(m==='oku'){for(const k in M.OKU){const b=document.createElement('button');b.type='button';b.append(IC['o_'+k],M.OKU[k][2]);b.setAttribute('aria-pressed','false');b.onclick=()=>{oku=k;nb.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));say(M.OKU[k][2]+'を置く場所を押してください')};nb.append(b)}const u=document.createElement('button');u.type='button';u.className='moji';u.textContent='ひとつ戻す';u.onclick=()=>M.modosu();nb.append(u);nb.children[0].click()}}
 navi.forEach(b=>b.onclick=()=>erabu(mode===b.dataset.a?'te':b.dataset.a));
 function hanareru(){if(!M.tsuku)return;M.tsuku=null;M.noru=false;M.G.d=Math.max(M.G.d,300);M.G.p=.8;nb.querySelectorAll('[aria-pressed]').forEach(x=>x.setAttribute('aria-pressed','false'))}
-function tsuku(k,b){const o=M.ko(k);nb.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));M.tsuku=o;M.noru=!!o.noru;M.G.d=(o.noru?150:105)*Math.min(1.5,M.kyori());M.G.p=o.noru?.42:.5;if(o.noru)osu('noru');say(o.name+(o.noru?'の運転で、町をひとまわり':'についていきます'),2800)}
+function tsuku(k,b){const o=M.ko(k);nb.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));M.tsuku=o;M.noru=!!o.noru;M.G.d=(o.noru?150:105)*Math.min(1.5,M.kyori());M.G.p=o.noru?.42:.5;shoukai(k);if(o.noru)osu('noru');say(o.name+(o.noru?'の運転で、町をひとまわり':'についていきます'),2800)}
 /* 指とマウス */
 const P=new Map;let g=null,two=null;const xy=e=>{const r=cv.getBoundingClientRect();return[e.clientX-r.left,e.clientY-r.top]};
 cv.addEventListener('contextmenu',e=>e.preventDefault());
