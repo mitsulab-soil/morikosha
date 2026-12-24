@@ -245,3 +245,64 @@ body.mk-shell .mk-brand small{font-size:12px!important}
 @media(max-width:480px){.moods{display:grid;grid-template-columns:repeat(6,1fr)}.moods button{width:auto!important;min-width:0}}
 .shita-e{position:relative;aspect-ratio:1440/620;margin-top:-3vw}.mori .shita-e picture img,.mori .shita-e video{position:absolute;inset:0;width:100%;height:100%;margin:0!important;object-fit:cover}.shita-e video{opacity:0;transition:opacity .4s}.shita-e video.ugoku{opacity:1}.mori .tome{margin:0;padding:0 7vw;justify-content:flex-end}#services .tome{padding:0;margin-inline:var(--yoko)!important}
 @media(max-width:960px),(max-aspect-ratio:1/1){.shita-e{margin-top:10px}.mori .tome{padding:0 6vw}}@media(max-aspect-ratio:1/1){.shita-e{aspect-ratio:800/920}}
+
+/* ═════ スマホ版の組み（2026-12-24）。PCの見え方は変えない。ここの規則は、縦長の画面だけに効く ═════ */
+html{overflow-x:clip}/* body だけに書くと、はみ出しが画面の枠へ渡って、枠ごと広がる */
+.sumaho,.ashi,.yottsu .e,.sp-dake{display:none}
+img[src$="logo.svg"]{content:url(logo.webp);object-fit:contain}/* 中に写真を持つ SVG は、iPhone でぼやける */
+@media(max-aspect-ratio:1/1){
+ body{overflow-x:clip}
+ :where(h1,h2,h3){text-wrap:balance}:where(p,li,dd){text-wrap:pretty}
+ .kami{padding-top:76px}
+ .niwa{--t:clamp(132px,38vw,200px)}
+ /* 見本：スマホの画面を、横に送る */
+ .desk{overflow:clip;background:#1b231e url(mori/mori.webp) 50% 0/auto 760px no-repeat;isolation:isolate}
+ .desk::before{content:"";position:absolute;inset:0 0 auto;height:762px;z-index:-1;background:linear-gradient(#1b231e 0,#1b231ed9 34%,#1b231e8c 56%,#1b231e 100%)}
+ .desk .scene{display:none}
+ .desk .tune{padding:72px 6vw 60px;align-items:stretch}
+ .mori .sumaho{--w:min(62vw,290px);list-style:none;display:flex;gap:4vw;margin:26px -6vw 0;padding:14px calc(50vw - var(--w)/2) 0;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior-x:contain}
+ .sumaho::-webkit-scrollbar{display:none}
+ .sumaho li{flex:0 0 var(--w);scroll-snap-align:center;scroll-snap-stop:always}
+ .sumaho a{display:block;border-radius:calc(var(--w)*.125);-webkit-tap-highlight-color:transparent}
+ .gamen{display:block;position:relative;aspect-ratio:540/920;border:calc(var(--w)*.024) solid #0a0f0c;border-radius:calc(var(--w)*.125);overflow:hidden;background:#0a0f0c;box-shadow:0 0 0 1px #fffaf03d,0 26px 40px -18px #000c;transform:scale(.88);transform-origin:50% 100%;opacity:.62;transition:transform .45s cubic-bezier(.2,.7,.2,1),opacity .45s}
+ .ima .gamen{transform:none;opacity:1}
+ .mori .gamen img,.mori .gamen video{position:absolute;inset:0;width:100%;height:100%;max-width:none;object-fit:cover;object-position:top;border-radius:calc(var(--w)*.1)}
+ .gamen video{opacity:0;transition:opacity .3s}.gamen video.ugoku{opacity:1}
+ .niwa.ashi{display:block;--t:clamp(104px,30vw,150px);--g:20px;height:calc(var(--t)*.5);margin:calc(var(--t)*-.36) -6vw 0;z-index:2;pointer-events:none}
+ .niwa.ashi::before{content:"";position:absolute;inset:auto 0 0;height:calc(var(--t)*.36);background:url(mori/nk/m-hari.webp) 50% 100%/calc(var(--t)*8.6) 100% repeat-x}
+ .desk #mood{order:1;margin:24px 0 0!important;min-height:5.1em;text-align:center;font-size:14px;line-height:1.9;color:#e9dfcc}.desk #mood b{display:block;font:500 20px/1.6 var(--min);letter-spacing:.04em;color:#fffaf0;word-break:keep-all;overflow-wrap:anywhere;text-wrap:balance}
+ .desk .moods{order:2;margin-top:12px;gap:7px}.desk .moods button{height:50px}
+ .desk .go{order:3;margin-top:24px;justify-content:center;gap:4px 26px}.desk .go .solid{flex:1 0 100%}
+ /* 「もしも」4つ：絵のある札を2つずつ */
+ .mori .yottsu{grid-template-columns:1fr 1fr;gap:30px 4vw;margin-top:56px}
+ .mori main .yottsu a{display:grid;grid-template-rows:auto 1fr auto;padding:0;gap:0;border:0}
+ .mori .yottsu .e{display:block;width:100%;height:auto;aspect-ratio:1/1.12;object-fit:cover;object-position:50% 0;border-radius:16px;box-shadow:0 14px 26px -16px #17201b80}.mori .yottsu li:nth-child(3) .e{object-position:58% 50%}
+ .yottsu .mo,.yottsu .ka{word-break:keep-all;overflow-wrap:anywhere}.yottsu .mo{font-size:16px;line-height:1.7;margin-top:14px;letter-spacing:.01em}.yottsu .ka{font-size:13px;line-height:1.7;margin-top:6px;min-height:0}
+ .asobu span{text-wrap:balance}
+ /* 頼み方 */
+ .fukumu li{word-break:keep-all;padding:12px 0 13px;font-size:14.5px}
+ .mori .dandori{margin-top:52px;gap:12px}
+ .mori .dandori li{position:relative;padding:20px 20px 18px;border-radius:22px;background:var(--iro);color:#26231d}.dandori li:nth-child(1){--iro:#f3c3b6}.dandori li:nth-child(2){--iro:#f2cf86}.dandori li:nth-child(3){--iro:#b9cde8}
+ .mori .dandori li::before{position:static;display:block;font-size:34px;color:#26231d;opacity:.6}.mori .dandori li::after{display:none}
+ .dandori .tachi{display:block;position:absolute;right:8px;top:4px;width:118px;height:124px}
+ .mori .dandori h3{font-size:21px;margin:18px 106px 8px 0;word-break:keep-all;overflow-wrap:anywhere}.dandori p{font-size:15px;line-height:1.9}
+ #order>.go{margin-top:38px;gap:4px 28px}#order>.go .solid{margin-bottom:8px}
+ /* なかま */
+ .nakama .kotoba{margin-top:76px}
+ /* 絵とアプリ：札を横に送る */
+ #services{padding-bottom:64px}
+ .mori .narabi{display:flex;gap:14px;margin:22px 0 0!important;padding:4px var(--yoko) 26px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-inline:var(--yoko);scrollbar-width:none;overscroll-behavior-x:contain}.narabi::-webkit-scrollbar{display:none}
+ .mori main .narabi>a{flex:0 0 min(78vw,360px);display:flex;flex-direction:column;align-items:stretch;gap:0;padding:0 0 18px;border:0;border-radius:18px;background:#fffdf6;overflow:hidden;scroll-snap-align:start;box-shadow:0 14px 26px -18px #17201b80}
+ .mori .narabi img,.mori .narabi video{aspect-ratio:16/9;border-radius:0}
+ .narabi>a>div{padding:18px 20px 0}.mori .narabi h3{font-size:21px}.narabi p{font-size:14.5px;line-height:1.9;margin-top:6px}.narabi>a>span{margin-top:auto;padding:14px 20px 0}
+ #services .tome{margin-top:10px}
+ .ato{margin-top:0!important}
+ /* 足もとの仕事：絵の上の空きを詰める */
+ .ashimoto{padding-top:76px}.shita-e{margin-top:-15vw}
+ /* お知らせ：新しい4つ */
+ #news{padding-block:64px;gap:18px}#news li:nth-child(n+5){display:none}#news li{padding:10px 0 4px;min-height:0;gap:0}#news li:nth-child(4){border-bottom:1px solid var(--sen)}#news time{font-size:13px;line-height:1.6}#news a{font-size:15px;min-height:40px}
+ /* 結び */
+ .akari .niwa{--g:26px}.mori .akari .kotoba{padding-bottom:calc(var(--t,38vw) + 40px)}
+ .mk-edition .solid+.outline{margin-top:10px}
+ .legalwrap{padding-top:16px}body.mori:has(>.sue,>*>.sue):has(.talk-bar){padding-bottom:0}.sue{padding-bottom:calc(82px + env(safe-area-inset-bottom));gap:0 26px}
+}
