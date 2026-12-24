@@ -1,5 +1,6 @@
 /* 2026-12-23 木組みの杜。トップと全ページの装い */
-:root{--sumi:#17201b;--mori:#16211c;--kami:#e9ede7;--usu:#dde3dc;--sen:#17201b33;--hinoki:#b8722f;--akari:#ffb56b;--min:"Zen Old Mincho","Hiragino Mincho ProN","Yu Mincho",serif;--kaku:"Zen Kaku Gothic New","Hiragino Kaku Gothic ProN",sans-serif}
+/* 声の書体は丸ゴシック --maru */
+:root{--maru:"Zen Maru Gothic","Hiragino Maru Gothic ProN",sans-serif;--sumi:#17201b;--mori:#16211c;--kami:#e9ede7;--usu:#dde3dc;--sen:#17201b33;--hinoki:#b8722f;--akari:#ffb56b;--min:"Zen Old Mincho","Hiragino Mincho ProN","Yu Mincho",serif;--kaku:"Zen Kaku Gothic New","Hiragino Kaku Gothic ProN",sans-serif}
 .mori{margin:0;background:var(--mori);color:var(--sumi);font:400 16px/2 var(--kaku);-webkit-font-smoothing:antialiased;overflow-x:clip}
 .mori *,.mori *::before,.mori *::after{box-sizing:border-box}
 .mori img,.mori video{max-width:100%;height:auto;display:block}
@@ -40,41 +41,9 @@
  .sue{padding-bottom:110px}.sue span{margin-left:0}
 }
 @media(prefers-reduced-motion:reduce){.mori *{animation:none!important;transition:none!important}}
-/* ───── ほかのページ ───── */
-body:not(.mori){--paper:var(--kami);--ground:var(--kami);--paper-shade:var(--kami);background:var(--kami)!important}
-body:not(.mori) .studio-head{background:#16211cf5;color:#fdf8ee;border:0;backdrop-filter:none}
-body:not(.mori) .studio-head .sig{font-family:var(--min)}body:not(.mori) .studio-head .sig img{filter:brightness(0) invert(1)}body:not(.mori) .studio-head .sig small{color:#e9dfcc}
-body:not(.mori) .studio-head nav a{color:#fdf8ee}body:not(.mori) .studio-head nav a[aria-current]{color:var(--akari)}body:not(.mori) .studio-head nav a:not(.talk)::after{background:var(--akari)}
-body:not(.mori) .studio-head nav .talk,body:not(.mori) .studio-head nav .talk[aria-current]{background:var(--akari);color:#1d150c!important;border-radius:3px;font-weight:700}
-@media(max-width:960px){body:not(.mori) .studio-head nav.open{background:#16211c}body:not(.mori) .studio-head nav.open a{border-color:#fffaf02e}}
-/* 扉：霧の森の写真を敷く */
-body.mk-shell .mk-subhero{position:relative;isolation:isolate;border:0!important;background:#16211c!important;color:#fffaf0;min-height:560px}
-body.mk-shell .mk-subhero::before{content:"";position:absolute;inset:0;left:50%;width:100vw;transform:translateX(-50%);z-index:-1;background:linear-gradient(90deg,#0c1511e0,#0c151173),url("mori/mori.webp") center 40%/cover}
-body.mk-shell .mk-subhero::after{display:none}
-html body.mk-shell.mk-shell .mk-subhero.mk-subhero :is(h1,p,small,figcaption,.mk-eyebrow,.mk-price,.mk-note){color:#fffaf0!important;-webkit-text-fill-color:currentColor;background:none!important}
-html body.mk-shell.mk-shell .mk-subhero.mk-subhero .mk-eyebrow{color:#ffcf9d!important}
-body.mk-shell .mk-subhero h1{font-family:var(--min)!important;font-weight:500!important}
-body.mk-shell .mk-subhero a:not(.mk-button){color:#fffaf0!important}
-body.mk-shell .mk-subhero .mk-button{background:var(--akari)!important;border-color:var(--akari)!important;color:#1d150c!important;font-weight:700}
-body.mk-shell .mk-subhero figure img{outline:0;box-shadow:0 30px 60px #0006!important}
-body.mk-shell .mk-subhero:has(figure img[src*="assets/site/art-"]){grid-template-columns:minmax(0,46rem)!important}
-body.mk-shell .mk-subhero figure:has(img[src*="assets/site/art-"]){display:none}
+/* スマホの下の帯 */
 .mori p{text-wrap:pretty}
 .talk-bar{background:#fffaf0f2!important;border:0!important;box-shadow:0 -1px 0 #23261f1a}.talk-bar a{background:#1f5c47!important;color:#fffaf0!important;font-weight:700!important;border-radius:3px!important}
-html:has(body:not(.mori)){background:var(--kami)}
-body.mk-shell::before,body.mk-shell::after{display:none!important}
-html body:not(.mori) :is(.mk-wrap,.mk-section,.mk-footer,#main,main){background-color:transparent}
-html body.mk-shell.mk-shell .mk-footer{background:#d9e0d8!important}
-html body:not(.mori) .mk-hanashi,html body.mk-shell.mk-shell .mk-cta{background:#dbe2da!important}
-html body.mk-edition :is(.booktop,#read,#contact){background:none!important}html body.mk-edition #contact{background:#dbe2da!important}
-html body:not(.mori) .mk-path{background:#d9e0d8}
-body>.top{background:#16211c;max-width:none!important;padding-inline:max(16px,calc(50vw - 344px))!important}body>.top a{color:#fdf8ee!important}body>.top img{filter:brightness(0) invert(1)}
-html body:not(.mori) :is(.solid,.mk-button):not(.mk-subhero *){background:#2a3b31;border-color:#2a3b31;color:#fffaf0}
-html:root body.mk-shell.mk-shell{background:var(--kami)!important}
-html body:not(.mori) .townHead{background:#dbe2da}
-html body:not(.mori) .mk-text-link{min-height:44px;display:inline-flex;align-items:center}
-/* 横向きのスマホ */
-/* 机の画面：幅がせまいときは縦に積む */
 @media(max-width:380px){.moods button{width:auto;flex:1;min-width:46px}.moods{align-self:stretch}}
 /* ═════ 本文の組み（2026-12-23）。霧の色の地に、檜の梁を一本ずつ渡す ═════ */
 .mori p{letter-spacing:.02em}
@@ -105,7 +74,7 @@ html body:not(.mori) .mk-text-link{min-height:44px;display:inline-flex;align-ite
 .niwa .nk::before{content:"";position:absolute;left:18%;top:20%;width:44%;height:64%;pointer-events:auto;cursor:pointer}.niwa .nk-kemono::before,.niwa .nk-tori::before{top:46%;height:38%}
 .mori .mono{position:absolute;z-index:50;transform-origin:50% 92%;pointer-events:none;transform:translateX(-50%);max-width:none;width:calc(var(--t)*1.25);bottom:calc(var(--g) - var(--t)*.131)}
 .mori .mono-zairyo,.mori .mono-andon{bottom:calc(var(--g) - var(--t)*.165)}.mori .mono-andon{width:var(--t)}.mori .mono-mado{width:calc(var(--t)*1.5);bottom:calc(var(--g) - var(--t)*.233)}
-.fuki{position:absolute;left:39.3%;bottom:84%;transform:translateX(calc(-50% + var(--zu,0px)));background:#fffaf0;color:#17201b;font:500 14px/1.6 var(--kaku);padding:7px 14px 8px;border-radius:3px;white-space:nowrap;box-shadow:0 5px 18px #0b141040;z-index:9;pointer-events:auto;animation:puku .22s both;text-shadow:none}.nk-kemono .fuki,.nk-tori .fuki{bottom:56%}.nk-kodomo .fuki{bottom:74%}
+.fuki{position:absolute;left:39.3%;bottom:84%;transform:translateX(calc(-50% + var(--zu,0px)));background:#fffdf7;color:#23261f;font:500 14px/1.6 var(--maru);padding:6px 15px 8px;border-radius:15px;white-space:nowrap;box-shadow:0 6px 18px #5a3c0a2e;z-index:9;pointer-events:auto;animation:puku .22s both;text-shadow:none}.nk-kemono .fuki,.nk-tori .fuki{bottom:56%}.nk-kodomo .fuki{bottom:74%}
 .niwa .nk:has(.fuki){z-index:120!important}
 .fuki b{display:block;font:500 12px/1.5 var(--min);color:#7a4a1a}.fuki a{display:flex;align-items:center;min-height:40px;font-size:13px;color:#7a4a1a}@keyframes puku{from{opacity:0;transform:translateX(calc(-50% + var(--zu,0px))) translateY(8px) scale(.94)}}
 .nozoki{position:absolute;inset:auto 0 0;height:var(--t);overflow:hidden}.nozoki i{display:block;position:absolute;bottom:calc(var(--t)*-.165);width:var(--t);height:var(--t);background-size:1200% 300%}.nozoki[data-from=left] i{left:calc(var(--t)*-.30)}.nozoki[data-from=right] i{right:calc(var(--t)*-.30)}.nozoki[data-from=bottom] i{left:calc(50% - var(--t)*.393);bottom:calc(var(--t)*-.50)}
@@ -118,9 +87,6 @@ html body:not(.mori) .mk-text-link{min-height:44px;display:inline-flex;align-ite
 @media(min-width:961px) and (max-width:1180px){.mori .studio-head nav a,.studio-head nav a{font-size:13px}.studio-head nav{gap:16px!important}}
 /* いちばん小さい画面 */
 @media(max-width:374px){.mori .yen{font-size:62px}.yen small{font-size:15px;margin-left:.35em}}
-/* 図鑑の札と断り書き */
-.mori-in #books .hint,.booktop .hint,#books .hint{margin-inline:0;padding-inline:0;max-width:none;text-align:left;text-wrap:pretty}
-body.mk-shell .mk-brand small{font-size:12px!important}
 /* 「もしも」を、かたちに（2026-12-23）。選んだ一行の絵が、右の窓に映る */
 .moshi{padding-bottom:clamp(88px,9.5vw,168px)}
 .mori .moshi ul{list-style:none;position:relative;margin-top:clamp(44px,5vw,84px);padding-right:calc(38vw + 4vw);min-height:30vw;display:grid;align-content:stretch}
@@ -135,11 +101,6 @@ body.mk-shell .mk-brand small{font-size:12px!important}
 /* ═════ 働く町（2026-12-23）。動画の地とページの地を同じ色にして、縁を消す ═════ */
 .tomeru{min-height:46px;border:0;background:none;color:inherit;font:400 14px var(--kaku);text-decoration:underline;text-underline-offset:.4em;cursor:pointer;padding:0}
 /* 足もとの仕事 */
-/* 2026-12-24 各ページの小人：頭の森（mk-ue）と、ページ末の帯の上（mk-shita） */
-.niwa.mk-ue{position:absolute;left:44%;right:0;bottom:0;--g:14px;z-index:2;pointer-events:none;filter:brightness(.86) sepia(.1)}
-.mk-shita{position:relative;z-index:2;max-width:none!important;padding:0!important;margin:clamp(8px,1.4vw,24px) 0 0!important;pointer-events:none}.mk-shita::before{content:"";display:block;height:44px}.mk-shita .niwa{--g:5px}.mk-shita .yasumi{position:absolute;right:5.5%;top:0;z-index:3;pointer-events:auto;min-height:44px;padding:0;border:0;background:none;font:500 13px/1.6 var(--kaku);color:#4b5a51;text-decoration:underline;text-underline-offset:6px;cursor:pointer}
-.mk-shita:has(+.mk-path){max-width:1200px!important;margin-inline:auto!important}.mk-shita+.mk-cta{margin-top:0!important}.mk-shita+.mk-footer{margin-top:0!important}
-@media(max-width:800px){.niwa.mk-ue{left:0;--g:10px}html body.mk-shell .mk-subhero.mk-subhero:has(.mk-ue){padding-bottom:150px!important}}
 /* 小人の立ち姿（立体。nakama.js の Tachi。2026-12-24） */
 .tachi{position:relative;cursor:pointer}.tachi .ts{position:absolute;inset:0;width:100%;height:100%;display:block;object-fit:cover}
 @media(max-width:480px){.moods{display:grid;grid-template-columns:repeat(6,1fr)}.moods button{width:auto!important;min-width:0}}
@@ -176,6 +137,5 @@ img[src$="logo.svg"]{content:url(logo.webp);object-fit:contain}/* 中に写真�
  /* 足もとの仕事：絵の上の空きを詰める */
  /* お知らせ：新しい4つ */
  /* 結び */
- .mk-edition .solid+.outline{margin-top:10px}
  .legalwrap{padding-top:16px}body.mori:has(>.sue,>*>.sue):has(.talk-bar){padding-bottom:0}.sue{padding-bottom:calc(82px + env(safe-area-inset-bottom));gap:0 26px}
 }

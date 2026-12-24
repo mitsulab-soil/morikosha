@@ -1,44 +1,25 @@
-/* 杜のなかまたち（2026-12-23） */
-.nk-page .tobira{position:relative;min-height:100vh;min-height:100svh;display:flex;align-items:center;background:#1a211c;color:#fffaf0;overflow:hidden}
-.nk-page .tobira .ma{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.tobira::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#0b1410d9 0,#0b14108f 30%,#0b141000 58%)}
-.tobira .kotoba{position:relative;z-index:1;margin:90px 7vw 40px;text-shadow:0 1px 24px #0b1410a6}.tobira .solid{text-shadow:none}
-.nk-page .tobira h1{font-size:clamp(48px,7.2vw,122px);line-height:1.32;letter-spacing:.06em}
-.midashi2{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:20px 6vw;align-items:end}
-.nk-page .narande,.nk-page .sanbiki{list-style:none;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(56px,6vw,96px) 3.6vw;margin-top:clamp(56px,6vw,90px)}
-.narande .hitori:nth-child(3n+2){transform:translateY(90px)}.narande .hitori:nth-child(3n){transform:translateY(180px)}#kunin .niwa{margin-top:calc(180px + 5vw)}
-.hitori{scroll-margin-top:100px}.hitori figure{margin:0;overflow:hidden;border-radius:3px;background:#cfd6ce}.nk-page .hitori img{width:100%;aspect-ratio:4/5;object-fit:cover;transition:transform .8s cubic-bezier(.2,.7,.2,1)}.hitori:hover img{transform:scale(1.045)}
-.nk-page .hitori h3{font-size:clamp(34px,3.2vw,50px);line-height:1.3;letter-spacing:.14em;margin-top:22px}
-.hitori .yaku{font-size:14px;color:#6d4014;margin-top:2px}.hitori .yurai{margin-top:16px;padding-top:14px;border-top:1px solid var(--sen);font-size:15px;line-height:1.9}.hitori .yurai b{display:block;font:500 17px/1.8 var(--min);letter-spacing:.06em}
-.hitori .kuse{margin-top:12px;font-size:15px;line-height:2}.hitori a{display:inline-flex;align-items:center;min-height:46px;margin-top:6px;font-size:15px}
-.yoru{background:#16211c;color:#fffaf0;padding:clamp(88px,9.5vw,168px) 7vw}.yoru .yaku{color:#ffcf9d}.yoru .hitori .yurai{border-color:#fffaf040}
-.nk-page .sanbiki{grid-template-columns:1.18fr 1fr .92fr;align-items:end}.sanbiki .hitori:nth-child(1) img{aspect-ratio:1}
-.hiroba{padding-top:clamp(88px,9.5vw,150px)}.hiroba .yasumi{margin-top:14px!important}.hiroba .niwa{--t:clamp(150px,14vw,230px)}
-.eiga{background:#0f1613;color:#fffaf0;padding:clamp(80px,8vw,140px) 7vw}.eiga .midashi2{margin-bottom:44px}.nk-page .eiga video{width:100%;aspect-ratio:16/9;background:#000;border-radius:3px}
-.asobi{position:relative;background:#1b231e;color:#fffaf0;min-height:80vh;display:flex;align-items:center;overflow:hidden}.nk-page .asobi .ma{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.asobi::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#0b1410d9 0,#0b14107a 34%,#0b141000 62%)}.asobi .kotoba{position:relative;z-index:1;margin:90px 7vw}
-@media(max-width:960px){.nk-page .narande,.nk-page .sanbiki{grid-template-columns:1fr;gap:44px}.narande .hitori:nth-child(n){transform:none}#kunin .niwa{margin-top:70px}
- .hitori{display:grid;grid-template-columns:minmax(0,40vw) minmax(0,1fr);gap:20px;align-items:start}.nk-page .hitori h3{margin-top:0;font-size:32px}.hitori .yurai{margin-top:10px;padding-top:10px}.sanbiki .hitori:nth-child(1) img{aspect-ratio:4/5}.midashi2{grid-template-columns:1fr}}
-@media(max-aspect-ratio:1/1){.nk-page .tobira{align-items:flex-end}.tobira::after{background:linear-gradient(#0b141000 34%,#0b1410c2 62%,#0b1410f0)}.tobira .kotoba{margin:0 6vw 110px}.yoru,.eiga{padding-inline:6vw}.asobi::after{background:linear-gradient(#0b141000 20%,#0b1410c2 60%,#0b1410f0)}.asobi{align-items:flex-end}.asobi .kotoba{margin:60vw 6vw 80px}}
-@media(max-width:420px){.hitori{grid-template-columns:128px minmax(0,1fr);gap:18px}}
-
-/* 扉：横は題を上に、みんなは下に。縦は絵の下に題 */
-@media(min-aspect-ratio:1001/1000){.nk-page .tobira .ma{object-position:100% 50%}.nk-page .tobira{align-items:flex-start}.tobira .kotoba{margin-top:clamp(116px,17vh,210px)}.tobira::after{-webkit-mask:linear-gradient(#000 52%,transparent 82%);mask:linear-gradient(#000 52%,transparent 82%)}}
-@media(max-aspect-ratio:1/1){.nk-page .tobira{display:block;min-height:0;background:#101814}.nk-page .tobira .ma{position:relative;height:54vh;height:54svh;min-height:340px;object-position:50% 14%}.tobira::after{inset:0 0 auto;height:54vh;height:54svh;min-height:340px;background:linear-gradient(0deg,#101814 0,#10181400 26%)}.tobira .kotoba{margin:-8px 24px 64px}.nk-page .tobira h1{font-size:clamp(40px,12vw,84px);line-height:1.25}}
-/* 十二の色の壁 */
-.iroiro{background:#16211c;color:#fffaf0;padding-top:clamp(88px,9.5vw,160px)}.iroiro .midashi2{margin:0 7vw clamp(40px,4.6vw,72px)}.iroiro .kabe{height:min(94vh,66vw);min-height:560px}.iroiro .kami{padding-top:clamp(40px,5vw,80px);padding-bottom:0}
-@media(max-aspect-ratio:1/1){.iroiro .midashi2{margin-inline:24px}.iroiro .kabe{height:auto;grid-auto-rows:auto;min-height:0}.iroiro .iro{aspect-ratio:4/5.4}}
-/* 想像を、かたちに。（2026-12-23） */
-.moshimo{background:#16211c;color:#fffaf0;display:grid;grid-template-columns:1.15fr 1fr;gap:40px 6vw;align-items:end;padding:clamp(96px,11vw,176px) 7vw clamp(24px,3vw,48px)}
-.moshimo p{margin:0;color:inherit;word-break:auto-phrase}.moshimo .mo{align-self:start}.moshimo .mo p{font-family:var(--min);font-weight:500;font-size:clamp(23px,2.3vw,36px);line-height:1.6}.moshimo .mo p+p{margin-top:.9em}
-.moshimo .ka p{font-size:17px;line-height:2.1}.moshimo .ka p+p{margin-top:1.3em}
-.mori .moshimo h2{font-family:var(--min);font-weight:500;color:inherit;font-size:clamp(34px,3.6vw,58px);line-height:1.4;letter-spacing:.02em;margin:1em 0 0;white-space:nowrap}
-@media(max-aspect-ratio:1/1){.moshimo{grid-template-columns:1fr;padding:84px 24px 24px;gap:52px}.moshimo .ka p{font-size:16px}}
-/* 扉の足もとを、十二人が歩く */
-.nk-page .tobira .niwa{position:absolute;left:0;right:0;bottom:0;z-index:2;--g:3.4vh;filter:brightness(.8) sepia(.18)}
-@media(max-aspect-ratio:1/1){.nk-page .tobira .niwa{top:54vh;top:54svh;bottom:auto;transform:translateY(-100%);--g:14px}}
-/* スマホ：「もしも」の一つずつに、こびとが顔を出す（2026-12-24） */
-@media(max-aspect-ratio:1/1){.moshimo .mo p{position:relative;padding:22px 132px 22px 0;min-height:88px}.moshimo .mo p+p{margin-top:0}.moshimo .mo p:nth-child(2){padding:22px 0 22px 140px}
- .moshimo .mo .tachi{display:block;position:absolute;right:-10px;top:50%;width:140px;height:140px;margin-top:-70px}.moshimo .mo p:nth-child(2) .tachi{right:auto;left:-10px}
- .moshimo .mo .tsuki{background:radial-gradient(circle at 60% 36%,#ffeeb4 0 17%,#ffeeb455 18%,#ffeeb400 44%)}
- .moshimo .mo .sora{animation:sora 5.4s ease-in-out infinite}@keyframes sora{50%{transform:translateY(-14px) rotate(-3deg)}}}
-@media(prefers-reduced-motion:reduce){.moshimo .mo .sora{animation:none}}
+/* 杜のなかまたち（2026-12-24 棚の装いに組み直し）。基本は tana.css、十二の色は heya.css。ここは、このページだけの部品 */
+/* 扉：森の絵を額に入れて棚に立て、前を十二人が歩く */
+.nk-page .mk-subhero{--kabe:var(--wakaba)}.nk-page .mk-subhero>div:first-child{padding-bottom:clamp(150px,12.6vw,214px)}
+.nk-page .mk-subhero h1{font-size:clamp(44px,5.2vw,82px);line-height:1.3}.nk-page .mk-subhero figure img{aspect-ratio:16/11;object-position:50% 46%}
+.tana.nk-page .mk-subhero>.niwa{--t:clamp(126px,10vw,186px)}
+/* もしも：三つの場面 */
+.moshimo{padding-block:var(--ma)}
+.moshimo .mk-steps article{padding:0}.moshimo .mk-steps .tachi,.dengon{display:block;height:clamp(220px,19vw,300px)}
+.moshimo .mk-steps p{margin:0;padding:22px 26px 25px;font:500 clamp(20px,1.62vw,25px)/1.65 var(--min);letter-spacing:.04em;font-feature-settings:"palt";word-break:auto-phrase}
+.moshimo .sora{background:radial-gradient(ellipse 74px 26px at 22% 74%,#fff 96%,#fff0),radial-gradient(ellipse 48px 30px at 30% 68%,#fff 96%,#fff0),radial-gradient(ellipse 92px 26px at 82% 34%,#fff 96%,#fff0),radial-gradient(ellipse 50px 30px at 76% 29%,#fff 96%,#fff0),radial-gradient(ellipse 60px 18px at 60% 92%,#fffc 96%,#fff0),#a9d6ea!important}.moshimo .sora .ts{animation:sora 5.4s ease-in-out infinite}@keyframes sora{50%{transform:translateY(-16px) rotate(-3deg)}}
+.moshimo .tsuki{background:radial-gradient(circle at 76% 68%,#ffeeb4 0 32px,#ffeeb466 34px,#ffeeb400 118px),radial-gradient(circle at 18% 24%,#fff 0 1.6px,#fff0 2.4px),radial-gradient(circle at 38% 14%,#fff 0 1.2px,#fff0 2px),radial-gradient(circle at 62% 22%,#fff 0 1.8px,#fff0 2.6px),radial-gradient(circle at 86% 16%,#fff 0 1.3px,#fff0 2.1px),radial-gradient(circle at 10% 52%,#fff 0 1.3px,#fff0 2.1px),linear-gradient(#2f4470,#5a6d9c 72%,#7b86a4 72%)!important}
+.dengon{display:grid;grid-template-columns:repeat(3,1fr);background:var(--kina)}.moshimo .dengon .tachi{height:100%;background:none;margin-inline:-14%}
+.moshimo .ka{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:20px 5vw;align-items:end;margin-top:clamp(56px,6vw,92px)}.moshimo .ka p+p{margin-top:1.2em}.moshimo h2{font-size:clamp(38px,4.3vw,66px);line-height:1.4;white-space:nowrap}
+/* 十二の色 */
+.iroiro .mk-heading{margin-inline:var(--yoko)}.iroiro .kabe{height:min(88vh,60vw);min-height:540px}.nk-page .iro{--min:"Zen Maru Gothic","Hiragino Maru Gothic ProN",sans-serif}
+/* 杜のひろば：いちばん広い棚に、全員と、木と小屋と */
+#hiroba .mk-cta{margin-top:0}#hiroba .mk-shita{height:calc(var(--ban)*.72 + clamp(280px,25vw,420px))}.tana #hiroba .niwa{--t:clamp(150px,13.4vw,236px)}
+@media(max-width:700px){
+ .nk-page .mk-subhero>div:first-child{padding-bottom:0}.nk-page .mk-subhero figure img{aspect-ratio:16/11.5;object-position:78% 40%}.nk-page .mk-subhero h1{font-size:min(12vw,54px)}.tana.nk-page .mk-subhero>.niwa{--t:clamp(118px,33vw,180px)}
+ .moshimo .mk-steps article{grid-template-columns:minmax(0,1fr)}.moshimo .mk-steps article>:is(.tachi,.dengon){height:52vw;grid-area:auto;margin:0}.moshimo .mk-steps article>p{grid-column:1;margin:0;padding:16px 20px 19px;font-size:20px;line-height:1.65}.moshimo .dengon .tachi{min-height:0}
+ .moshimo .ka{grid-template-columns:minmax(0,1fr);gap:34px;margin-top:48px}.moshimo h2{font-size:min(9.4vw,44px)}
+ .iroiro .kabe{height:auto;grid-auto-rows:auto;min-height:0}.iroiro .iro{aspect-ratio:4/5.4}
+ #hiroba .mk-shita{height:calc(var(--ban)*.72 + clamp(240px,66vw,340px))}.tana #hiroba .niwa{--t:clamp(140px,39vw,210px)}
+}
+@media(prefers-reduced-motion:reduce){.moshimo .sora .ts{animation:none}}
