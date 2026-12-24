@@ -81,7 +81,7 @@ const KOUBOU={
   const irokae=c=>{gen.ko.mochi=fude(c);nae.ko.mochi=fude(c);if(b.Y.yuzu)b.Y.yuzu.ko.mochi=kuwae(c)};
   b.nichi=dt=>{if(nu.owari)return;const p=nu.p;nu.p=min(1,p+dt/(nu.ni?34:30));nu.kaku();if(nu.p>=1){nu.owari=1;b.owari=(function*(){
     for(const a of b.A)if(!a.nemuri&&a!==b.Y.yuzu&&a!==b.Y.tane)a.waru(function*(a){yield*matsu(R()*.25);yield*suru(a,a.ita?'mochiage':a.suwari?'tefuri':a===gen?'aizu':'banzai',2.6,a.ita?a.muki:0)});b.fubuki(sp?46:80,nu.b.WU*(sp?.12:.18),sp?150:260,sp?120:138);gen.iu(J.dekita,2400,1);
-    yield*matsu(6.5);gen.muki=nae.muki=0;gen.act='tatsu';nae.act='tatsu';gen.iu(nu.iro?J.shiro:J.midori,2300);yield*matsu(1.8);nae.iu(J.ee,1500);nae.qv+=5;yield*matsu(1.6);nu.iro=1-nu.iro;nu.ni=1;irokae(nu.iro?MIDORI:SHIRO);nu.p=0;nu.owari=0})();b.owari.next()}};
+    yield*matsu(6.5);gen.muki=nae.muki=0;gen.act='tatsu';nae.act='tatsu';gen.iu(nu.iro?J.shiro:J.midori,2300,1);yield*matsu(1.8);nae.iu(J.ee,1500,1);nae.qv+=5;yield*matsu(1.6);nu.iro=1-nu.iro;nu.ni=1;irokae(nu.iro?MIDORI:SHIRO);nu.p=0;nu.owari=0})();b.owari.next()}};
   const n0=b.nichi;b.nichi=dt=>{n0(dt);if(b.owari&&b.owari.next(dt).done)b.owari=null};
   /* 旗ふり */
   new Yaku(b,'toki',sp?64:-2,sp?-88:-8.5,sp?0:F1,function*(a){for(;;){a.iu(pick(J.ori),2000);yield*suru(a,'aizu',2.7,sp?-.7:.75);yield*suru(a,'tatsu',1.2+R()*2,.2);if(R()<.4){a.iu(J.pi,1100);yield*suru(a,'aizu',1.5,-.5)}yield*suru(a,'tatsu',1+R()*2)}},{muki:.7,mochi:hata,g:sp?0:F1,ude:[-160,-14]});
@@ -136,7 +136,7 @@ const MOCHI={
    const g=mt+.004*sin(t*1.1)+.003*sin(t*2.7);vt+=((oru?0:g-th)*70-(oru?th*90:0)-vt*9)*dt;th+=vt*dt;
    tori.g=0;tori.z=(za+F+(H+F)*cos(th))+tori.x*sin(th)+tori.hh;
    gk.style.transform=`translate(-50%,${(-((za+F*cos(th))*CT-b.V0)*b.u).toFixed(2)}px) rotate(${(-th).toFixed(5)}rad)`};
-  b.E.push(()=>{const M=gyo(b.WU/2,za,0,0,0,th),p=(x,y,w,h)=>['hako',kake(M,hk(x,y,-1.6,w,h,3.2)),KI],l=[p(-W/2-F,0,W+F*2,F),p(-W/2-F,F+H,W+F*2,F),p(-W/2-F,F,F,H),p(W/2,F,F,H)];l.g=0;return l})}};
+  const waku=n=>()=>{const M=gyo(b.WU/2,za,0,0,0,th),p=(x,y,w,h)=>['hako',kake(M,hk(x,y,-1.6,w,h,3.2)),KI],l=n?[p(-W/2-F,F+H,W+F*2,F),p(-W/2-F,F,F,H),p(W/2,F,F,H)]:[p(-W/2-F,0,W+F*2,F)];l.g=0;if(n)l.nashi=1;return l};b.E.push(waku(0),waku(1))}};
 document.querySelectorAll('.tobira .ba').forEach(e=>new Butai(e,KOUBOU));document.querySelectorAll('.mochi').forEach(e=>new Butai(e,MOCHI));
 tate.addEventListener('change',()=>yards.forEach(y=>{if(y instanceof Butai&&y.on){y.size();y.kaku()}}));
 window.KOUBOU={Butai,Yaku,matsu,suru,iku,tobu,hk,iro,oki,gyo,kake,yards};

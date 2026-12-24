@@ -60,7 +60,7 @@ body.mk-shell .mk-subhero figure img{outline:0;box-shadow:0 30px 60px #0006!impo
 body.mk-shell .mk-subhero:has(figure img[src*="assets/site/art-"]){grid-template-columns:minmax(0,46rem)!important}
 body.mk-shell .mk-subhero figure:has(img[src*="assets/site/art-"]){display:none}
 .mori p{text-wrap:pretty}
-.talk-bar{background:#121b17f2!important;border:0!important}.talk-bar a{background:var(--akari)!important;color:#1d150c!important;font-weight:700!important;border-radius:3px!important}
+.talk-bar{background:#fffaf0f2!important;border:0!important;box-shadow:0 -1px 0 #23261f1a}.talk-bar a{background:#1f5c47!important;color:#fffaf0!important;font-weight:700!important;border-radius:3px!important}
 html:has(body:not(.mori)){background:var(--kami)}
 body.mk-shell::before,body.mk-shell::after{display:none!important}
 html body:not(.mori) :is(.mk-wrap,.mk-section,.mk-footer,#main,main){background-color:transparent}
