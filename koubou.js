@@ -38,7 +38,9 @@ class Butai{
  /* 指した所に、だれがいるか */
  dare(e){const r=this.cv.getBoundingClientRect(),x=(e.clientX-r.left)/this.u-this.WU/2,h=(r.bottom-e.clientY)/this.u+this.V0;let b=null,m=e.pointerType==='touch'?15:11;for(const a of this.A){if(a.m===1)continue;const d=hypot(x-a.x,(h-(a.z+ATAMA[a.k]*.5*a.s)*CT-a.y*ST)*.8);if(d<m){m=d;b=a}}return b}
  kumu(){const k=tate.matches;if(this.A&&this.k===k)return;this.k=k;this.haba=null;this.A=[];this.Y={};this.E=[];this.kami=[];this.t=0;this.F.forEach(f=>f.e.remove());this.F=[];this.o.kumu(this,k)}
- size(){this.kumu();this.w=this.cv.clientWidth;this.h=this.cv.clientHeight;if(this.haba)this.WU=this.haba(this.w);this.u=this.w/this.WU}
+ size(){this.kumu();this.w=this.cv.clientWidth;this.h=this.cv.clientHeight;if(this.haba)this.WU=this.haba(this.w);this.u=this.w/this.WU;this.ji=null}
+ /* 舞台のとなりの文と釦の場所（舞台の左下から）。ふきだしがその上を通るあいだは消す */
+ moji(){const E=this.el.getBoundingClientRect(),L=[],g=document.createRange(),w=document.createTreeWalker(this.el.closest('section,header,main'),NodeFilter.SHOW_TEXT);for(let n;n=w.nextNode();){const e=n.parentElement;if(!n.data.trim()||e.closest('.kotonoha,script,style')||e.getBoundingClientRect().width<5)continue;g.selectNodeContents(n);for(const q of g.getClientRects())if(q.right>E.left&&q.left<E.right&&q.bottom>E.top-40&&q.top<E.bottom)L.push([q.left-E.left,E.bottom-q.bottom,q.right-E.left,E.bottom-q.top])}return L}
  start(){if(!this.on){this.on=true;this.size();for(let i=0;i<20;i++)this.step(.05)}}
  step(dt){this.t+=dt;for(const a of this.A)a.step(dt);if(this.nichi)this.nichi(dt);
   for(const p of this.kami){p.t+=dt;p.vz=max(-26,p.vz-60*dt);p.x+=(p.vx+9*sin(p.t*3+p.r))*dt;p.z+=p.vz*dt;p.r+=dt*p.w}if(this.kami.length&&this.kami[0].t>5)this.kami=[];
@@ -48,8 +50,8 @@ class Butai{
   if(this.kami.length){const g=this.kami.map(p=>['hako',kake(gyo(p.x+this.WU/2,p.z,-p.y,p.r,p.r*.7,0),hk(-.9,-.6,-.08,1.8,1.2,.16)),p.c]);g.nashi=1;l.push(g)}
   RT.kaku(this.cx,this.w,this.h,l,-this.V0,this.u,this.kt||null)}
  /* ふきだし */
- iu(a,t,ms,na){const o=this.F.find(f=>f.a===a);if(o){if(!na)return;o.ms=0;o.e.remove();this.F=this.F.filter(f=>f!==o)}if(this.F.length>(this.k?1:2)){if(!na)return;const f=this.F.shift();f.e.remove()}const e=document.createElement('span'),s=document.createElement('span');e.className='iu';if(na){const b=document.createElement('b');b.textContent=a.na;s.append(b)}s.append(t);e.append(s);this.kf.append(e);const f={a,e,ms,w:s.offsetWidth};this.F.push(f);this.oku(f)}
- oku(f){const a=f.a,u=this.u,x=(a.x+this.WU/2)*u,y=((a.z+ATAMA[a.k]*a.s*(a.act==='suwaru'||a.act==='yomu'||a.act==='neru'?.82:1)+2)*CT+a.y*ST-this.V0)*u,h=f.w/2+8,X=clamp(x,h,max(h,this.w-h));f.e.style.transform=`translate(${X.toFixed(1)}px,${(-y).toFixed(1)}px)`;f.e.style.setProperty('--o',(x-X).toFixed(1)+'px')}
+ iu(a,t,ms,na){const o=this.F.find(f=>f.a===a);if(o){if(!na)return;o.ms=0;o.e.remove();this.F=this.F.filter(f=>f!==o)}if(this.F.length>(this.k?1:2)){if(!na)return;const f=this.F.shift();f.e.remove()}const e=document.createElement('span'),s=document.createElement('span');e.className='iu';if(na){const b=document.createElement('b');b.textContent=a.na;s.append(b)}s.append(t);e.append(s);this.kf.append(e);const f={a,e,ms,na,w:s.offsetWidth,h:s.offsetHeight};if(!this.F.length)this.ji=null;this.F.push(f);this.oku(f);if(f.k){e.remove();this.F.pop()}}
+ oku(f){const a=f.a,u=this.u,x=(a.x+this.WU/2)*u,y=((a.z+ATAMA[a.k]*a.s*(a.act==='suwaru'||a.act==='yomu'||a.act==='neru'?.82:1)+2)*CT+a.y*ST-this.V0)*u,h=f.w/2+8,X=clamp(x,h,max(h,this.w-h));f.e.style.transform=`translate(${X.toFixed(1)}px,${(-y).toFixed(1)}px)`;f.e.style.setProperty('--o',(x-X).toFixed(1)+'px');if(f.na)return;const l=X-f.w/2-20,r=X+f.w/2+20,k=(this.ji=this.ji||this.moji()).some(q=>q[2]>l&&q[0]<r&&q[3]>y&&q[1]<y+f.h+4);if(k!==!!f.k){f.k=k;f.e.style.opacity=k?0:''}}
  fubuki(n,x,w,z){for(let i=0;i<n;i++)this.kami.push({x:x+(R()-.5)*w,y:-14-R()*12,z:z+R()*22,vx:(R()-.5)*22,vz:10+R()*30,r:R()*6,w:4+R()*6,t:0,c:pick(KAMI)})}
 }
 /* ── 「に」を塗る：色ちがいの2枚を、塗り終えた所まで重ねる */

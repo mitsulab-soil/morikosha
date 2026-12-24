@@ -109,7 +109,13 @@ class Hito{
  to(x,next,lane){const w=this.y.w;this.goal=clamp(x,this.y.pad,w-this.y.pad);this.hold=lane!==undefined;if(this.hold)this.dg=lane?.85:.1;const m=this.goal>this.x?1:-1;if(m!==this.dir){this.dir=m;this.ma=.1}this.go('aruku',next)}
  osu(){if(this.act==='korobu')return;this.go(this.kind==='hito'&&R()<.5?'tefuri':'tobu');this.iu(pick(this.kotoba),5200,true)}
  iu(t,ms,link){this.y.el.querySelectorAll('.fuki').forEach(f=>f.remove());const f=this.fk=document.createElement('div');f.className='fuki';const b=document.createElement('b');b.textContent=this.name;f.append(b,t);if(link&&this.hon&&!this.y.el.closest('.nolink')){const a=document.createElement('a');a.href=this.hon+'.html#read';a.textContent=this.dai+'を開く';f.append(a)}
-  this.el.append(f);const r=f.getBoundingClientRect(),W=document.documentElement.clientWidth;if(r.left<8)f.style.setProperty('--zu',8-r.left+'px');if(r.right>W-8)f.style.setProperty('--zu',W-8-r.right+'px');clearTimeout(this.ft);this.ft=setTimeout(()=>{f.remove();this.fk=null},ms)}
+  this.el.append(f);clearTimeout(this.ft);if(!this.yokeru(f,link)){f.remove();this.fk=null;return}this.ft=setTimeout(()=>{f.remove();this.fk=null},ms)}
+ /* ふきだしの場所：頭の上。文章にかぶるときは頭の横へ、横にも空きが無ければ黙る（押されたときは、かならず答える） */
+ yokeru(f,link){const e=this.el.getBoundingClientRect(),k=e.height/this.el.offsetHeight||1,w=f.offsetWidth*k,h=f.offsetHeight*k,W=document.documentElement.clientWidth,x=e.left+e.width*.393,y=e.bottom-parseFloat(getComputedStyle(f).bottom)*k,t=e.height,
+   naka=d=>clamp(x-w/2+d,8,Math.max(8,W-8-w))-(x-w/2),L=moji(y-h-4,y+h),kaburu=(d,s,m)=>L.some(q=>q.right>x-w/2+d-m&&q.left<x+w/2+d+m&&q.bottom>y-h+s+1&&q.top<y+s-1),oku=(d,s)=>{f.style.setProperty('--zu',d/k+'px');if(s)f.style.marginBottom=-s/k+'px';return true};
+  if(!kaburu(naka(0),0,30))return oku(naka(0),0);
+  const s=h/2+t*.15,m=x<W/2?1:-1;for(const v of[m,-m]){const d=v*(w/2+t*.2);if(Math.abs(naka(d)-d)<1&&!kaburu(d,s,0))return oku(d,s)}
+  return link?oku(naka(0),0):false}
  /* つぎに何をするか */
  omou(){const y=this.y,r=R();if(y.kakari&&!this.next){this.go(r<.45?'tatsu':r<.65?'tefuri':r<.8?'tobu':r<.9?'suwaru':'nozoku');return}const o=y.hito.filter(h=>h!==this);
   if(this.next){const f=this.next;this.next=null;f();return}
@@ -164,6 +170,9 @@ class Niwa{
   const s=R()<.5?1:-1,e=s>0?w-p:p,L=H.sort((u,v)=>(v.x-u.x)*s);L[0].koe('しゅっぱーつ！','Follow me!');L.forEach((h,i)=>h.to(e-s*i*Math.min(this.t*.5,g/L.length),()=>h.go('tatsu',()=>{h.dir=-s;h.go('banzai')}),i%2))}
  step(dt){this.hito.forEach(h=>h.step(dt));if(!this.kakari&&(this.asobi=(this.asobi===undefined?4+R()*7:this.asobi)-dt)<0){this.asobi=11+R()*10;this.minna()}if(R()<dt*.06){const h=pick(this.hito);if(h&&!h.fk&&h.act!=='korobu'&&h.act!=='kakureru')h.iu(pick(h.kotoba),2600)}}
 }
+/* 画面の縦 a〜b にかかっている、文字の行 */
+function moji(a,b){const L=[],g=document.createRange(),mi=e=>{for(const c of e.childNodes){if(c.nodeType===3){if(!c.data.trim())continue;g.selectNodeContents(c);for(const q of g.getClientRects())if(q.width>3&&q.bottom>a&&q.top<b)L.push(q)}
+  else if(c.nodeType===1&&!c.matches('.niwa,script,style,canvas,video,img,svg')){const r=c.getBoundingClientRect();if(r.width>4&&r.bottom>a&&r.top<b||getComputedStyle(c).display==='contents')mi(c)}}};for(const c of document.body.children)if(!/fixed|sticky/.test(getComputedStyle(c).position))mi(c);document.querySelectorAll('.mo-annai').forEach(mi);return L}
 /* 物かげからのぞく */
 class Nozoki{constructor(el){this.el=el;const k=el.dataset.k;el.setAttribute('aria-hidden','true');el.innerHTML='<i></i>';this.i=el.firstChild;if(RT.ok){this.ko=new Ko(k);this.cv=document.createElement('canvas');this.cv.style.cssText='display:block;width:100%;height:100%';this.i.append(this.cv);this.cx=this.cv.getContext('2d')}else this.i.style.backgroundImage=`url(${NE}${k}.webp)`;this.d=el.dataset.from||'left';this.p=0;this.g=0;this.w=.8+R()*3;this.tm=0;this.size();el.addEventListener('pointerenter',()=>{if(this.p>.5){this.g=0;this.w=2+R()*3;this.haya=true}})}
  size(){this.t=this.i.clientWidth}start(){}step(dt){this.w-=dt;this.tm+=dt;if(this.w<=0){if(this.g){this.g=0;this.w=1.8+R()*5}else{this.g=1;this.w=2.2+R()*2.4;this.haya=false}}this.p+=clamp(this.g-this.p,-dt*(this.haya?7:2.2),dt*1.7);this.kaku(dt)}

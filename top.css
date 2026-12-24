@@ -24,7 +24,7 @@
 .yakusha{position:absolute;inset:0;width:100%;height:100%}
 .nuri{position:absolute;pointer-events:none}
 .kotonoha{position:absolute;inset:0;pointer-events:none}
-.iu{position:absolute;left:0;bottom:0;width:0;height:0;will-change:transform}
+.iu{position:absolute;left:0;bottom:0;width:0;height:0;will-change:transform;transition:opacity .1s}
 .iu>span{position:absolute;left:0;bottom:0;transform:translateX(-50%);display:block;padding:6px 15px 8px;border-radius:15px;background:#fffdf7;color:#23261f;font:500 14px/1.6 var(--maru);white-space:nowrap;box-shadow:0 6px 18px #5a3c0a2e;animation:pon .26s cubic-bezier(.3,1.7,.5,1) both;transform-origin:50% 130%}
 .iu>span::after{content:"";position:absolute;left:calc(50% + clamp(-40px,var(--o,0px),40px));top:calc(100% - 1px);margin-left:-6px;border:6px solid #0000;border-top:8px solid #fffdf7;border-bottom:0}
 .iu b{display:block;font-weight:500;font-size:12px;line-height:1.5;color:#8a4f16}
