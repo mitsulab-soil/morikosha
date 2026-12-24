@@ -53,7 +53,7 @@ html:has(.s2){background:#0b1030}.s2{background:none!important}
 .s2 .foot,.s2 footer{background:#070b28!important;position:relative;z-index:1}
 
 /* ───── 木組：木の札が飛んできて、組み上がる ───── */
-.s1,.s2,.s5{overflow-x:clip}.s5{background:#f8eeda!important}
+html{overflow-x:clip}.s1,.s2,.s5{overflow-x:clip}.s5{background:#f8eeda!important}
 .s5 .hero{min-height:max(600px,calc(100svh - 76px))!important;background:#f6e4c3}.s5 .hero-img,.s5 .sec .pic{perspective:1100px}.s5 .hero-img{background:repeating-linear-gradient(90deg,#d9a866 0 118px,#c48f4d 118px 121px)!important;border:16px solid #b97f42;border-image:none;overflow:visible!important;cursor:pointer;z-index:3}
 .fuda5{position:absolute;inset:0;display:grid;grid-template:repeat(var(--h),1fr)/repeat(var(--w),1fr);transform-style:preserve-3d;pointer-events:none}.fuda5 i{position:relative;overflow:hidden;margin:-.4px;transform-style:preserve-3d}.fuda5 img{position:absolute!important;max-width:none!important;width:calc(var(--w)*100%)!important;height:calc(var(--h)*100%)!important;left:calc(var(--x)*-100%);top:calc(var(--y)*-100%);object-fit:cover;aspect-ratio:auto!important;transform:none!important}
 .kumi i{animation:tobu .95s calc(var(--n)*var(--ma,42ms)) cubic-bezier(.25,1.25,.4,1) both}.bara i{animation:chiru .5s calc(var(--n)*12ms) ease-in both}@keyframes tobu{0%{opacity:0;transform:translate3d(var(--dx),var(--dy),420px) rotateX(var(--rx)) rotateY(var(--ry));outline:7px solid #c08a4c}30%{opacity:1}82%{outline:4px solid #c08a4c}100%{opacity:1;transform:none;outline:0 solid #c08a4c00}}@keyframes chiru{to{opacity:0;transform:translate3d(var(--dx),var(--dy),300px) rotateX(var(--rx)) rotateY(var(--ry));outline:7px solid #c08a4c}}
@@ -65,10 +65,29 @@ html:has(.s2){background:#0b1030}.s2{background:none!important}
 .s5 .sec:not(#t2) :is(p,td,dd,li){color:#43311f}.s5 .sec h2{color:#5a2f12}.s5 #t2 h2{color:#ffdca6}
 
 @media(max-width:760px){
-.niwa{--t:104px;--g:18px}.an{width:120px;height:112px;top:-96px;right:10px}.an-koe{font-size:13px;bottom:46px}.sec p{font-size:15.5px}.yasumi{bottom:74px;left:10px;width:44px;padding:0;font-size:0}.yasumi::before{content:"";display:block;width:12px;height:14px;margin:auto;border:solid #fff;border-width:0 4px}.yasumi[aria-pressed=true]::before{border-width:7px 0 7px 13px;border-color:#0000 #0000 #0000 #fff;width:0;height:0}
-.s1 .hero{min-height:0;display:block}.s1 .hero-img{width:64vw;right:-3vw;top:52px;box-shadow:0 0 0 9px #fff6,0 0 0 24px #fff3,0 0 70px 24px #ffe39a}.hikari{right:29vw;top:calc(52px + 32vw)}.s1 .hero .hero-in{padding:calc(64vw + 76px) 22px 170px!important}.s1 .hero h1{font-size:min(var(--ji,44px),44px)!important}.s1 .hero p{font-size:16px}.s1 .sec,.s5 .sec{padding:84px 0 124px!important}.s1 .sec::before{top:-32px;height:34px}.s1 .sec .pic::before{inset:-12px -8px 12px 12px}.s1 .feat{padding:26px 22px!important}
-.s2 .hero{min-height:92svh!important;padding-bottom:200px!important}.s2 .hero h1{font-size:min(var(--ji,44px),44px)!important}.s2 .hero p{font-weight:500;font-size:16px}.tsuki{opacity:.9;right:14px;transform:translateY(calc(44vh - var(--ty,0)*30vh)) scale(calc(1 - min(var(--ty,0)*12,1)*.55));transform-origin:100% 0;opacity:calc(1 - min(var(--ty,0)*12,1)*.7)}.s2 .sec{padding:92px 0 90px!important}
-.s5 .hero{min-height:0!important}.s5 .hero-img{aspect-ratio:1/1!important;border-width:10px}.s5 .hero .niwa{width:100%;bottom:auto;top:calc(100vw - var(--t)*.8 - 8px)}.s5 .hero{position:relative}.s5 .hero h1{font-size:clamp(29px,8.4vw,36px)!important}.tou{display:none}
+.niwa{--t:112px;--g:18px}.an{width:120px;height:112px;top:-96px;right:10px}.an-koe{font-size:13px;bottom:46px}.sec p{font-size:15.5px}
+/* 止める釦と見本の札は、頭の帯の右に納める。文章には重ねない */
+.yasumi{top:11px;right:6px;bottom:auto;left:auto;width:44px;height:44px;padding:0;font-size:0;background:none;color:#1d3a35}.yasumi::before{content:"";display:block;width:12px;height:14px;margin:auto;border:solid currentColor;border-width:0 4px}.yasumi[aria-pressed=true]::before{border-width:7px 0 7px 13px;border-color:#0000 #0000 #0000 currentColor;width:0;height:0}
+html body:is(.s1,.s2,.s5) .smp-badge.smp-badge{top:17px!important;right:52px!important;left:auto!important;bottom:auto!important;border-radius:99px;padding:5px 12px!important;min-width:0!important;background:#1d2a24;opacity:1!important;transform:none!important;pointer-events:auto}html body:is(.s1,.s2,.s5) .smp-badge:not(.is-open) .l2{font-size:0!important;line-height:0}html body:is(.s1,.s2,.s5) .smp-badge:not(.is-open) .l2::after{content:"見本・料金 ▾";font-size:12px;line-height:22px;letter-spacing:.04em;opacity:1}html body:is(.s1,.s2,.s5) .smp-badge.smp-badge.is-open{border-radius:14px;padding:12px 14px!important;right:8px!important;top:58px!important}
+/* 朝霧：題字 → 丘からのぼる朝日とこびと → 文 */
+.s1{--ba:clamp(262px,calc(100svh - 334px),440px)}
+.s1 .hero{display:grid;grid-template:auto auto var(--ba) auto/minmax(0,1fr);min-height:0;background:linear-gradient(#a8dcf0 0,#d9f0ea 230px,#ffe9c9 430px,#ffd3ae 560px)!important}.s1 .hero .hero-in{display:contents}
+.s1 .hero :is(.kicker,h1){position:relative;z-index:4;margin:0 22px!important}.s1 .hero .kicker{grid-row:1;padding-top:24px}.s1 .hero h1{grid-row:2;padding-top:8px;font-size:min(var(--ji,44px),44px)!important}
+.s1 .hero>:is(.hero-img,.hikari,.oka,.kiri,.niwa){grid-area:3/1/4/2}.s1 .hero-img{--w:min(62vw,calc(var(--ba) - 62px));width:var(--w);left:calc(50% - var(--w)/2);right:auto;top:14px;box-shadow:0 0 0 9px #fff6,0 0 0 24px #fff3,0 0 70px 24px #ffe39a}.hikari{left:50%;right:auto;top:calc(14px + min(31vw,var(--ba)/2 - 31px))}.s1 .niwa{--g:36px}.kiri{height:90px}
+.s1 .hero p{grid-row:4;position:relative;z-index:7;margin:0;padding:26px 22px 0;background:#fdf0dd;max-width:none;font-size:16px;line-height:2.05!important}.s1 .hero p::before{content:"";position:absolute;left:0;right:0;top:-25px;height:26px;background:inherit;-webkit-mask:var(--oka) 0 0/100% 100%;mask:var(--oka) 0 0/100% 100%}
+.s1 .sec-head{padding-left:0!important}.s1 .sec,.s5 .sec{padding:84px 0 124px!important}.s1 .sec::before{top:-32px;height:34px}.s1 .sec .pic::before{inset:-12px -8px 12px 12px}.s1 .feat{padding:26px 22px!important}
+/* 月夜：題字と文 → 屋根のむこうから月がのぼる町とこびと */
+.s2 .yasumi{top:7px;color:#ffe9b0}html body.s2 .smp-badge.smp-badge:not(.is-open){top:13px!important;background:#ffe9b0;color:#1a2250}
+.s2 .hero{min-height:max(452px,calc(100svh - 146px))!important;padding:26px 0 214px!important}.s2 .hero .mono{margin-bottom:12px!important}.s2 .hero h1{font-size:min(var(--ji,44px),44px)!important;margin-bottom:14px!important}.s2 .hero p{font-weight:500;font-size:15.5px;line-height:2!important}
+.s2 .tsuki{position:absolute;right:11vw;top:auto;bottom:calc(84px + var(--hy,0)*210px);width:86px;transform:none;transition:bottom .25s linear;box-shadow:0 0 44px 12px #ffe9a366,0 0 120px 50px #ffe9a326}.s2 .sec{padding:92px 0 90px!important}
+/* 木組：左に組み上がる写真、右に縦の題字。PCと同じ組み */
+body.s5{--kire:0px;margin:0;--hh:clamp(296px,calc(100svh - 284px),440px)}.s5 .yasumi,.s5 .smp-badge{position:absolute!important}.s5 .yasumi{color:#5a2f12}
+.s5 .jiku{min-height:0;height:58px;align-items:center;padding:0 22px;border-bottom:0}.s5 .jiku-na{writing-mode:horizontal-tb;font-size:18px;font-weight:600;letter-spacing:.08em}
+.s5 .hero{display:grid;grid-template:var(--hh) auto auto/minmax(0,1fr) auto;gap:0;min-height:0!important;padding:0 0 44px;position:relative}.s5 .hero-in{display:contents}.s5 .hero-img{grid-area:1/1;aspect-ratio:auto!important;height:100%;border-width:10px 10px 10px 0}
+.s5 .hero h1{grid-area:1/2;box-sizing:border-box;height:var(--hh);max-height:none!important;margin:0!important;padding:14px 20px 0 16px;font-size:min(var(--ji,34px),36px)!important;line-height:1.5}.s5 .hero .hero-meta{grid-area:2/1/3/3;margin:24px 22px 8px!important}.s5 .hero-sub{grid-area:3/1/4/3;margin:0 22px!important;font-size:15.5px!important;line-height:2.05!important}
+.s5 .hero .niwa{grid-area:1/1/2/2;width:100%;right:0;top:auto;bottom:1px;--t:104px}.tou{display:none}
+/* 下の帯：受付時間が長い店でも、釦の字を折らない */
+.telbar{grid-template-columns:minmax(50%,max-content) minmax(0,1fr)!important}.telbar .cap{letter-spacing:.05em!important}.telbar .go{white-space:nowrap}
 }
 .yasunde .hikari canvas,.yasunde .kiri{animation-play-state:paused}
 @media(prefers-reduced-motion:reduce){.hero h1 .ji,.s1 .hero-img,.hikari canvas,.kiri,.kumi i,.tomoru img{animation:none!important}.tou i,.tou .tachi,.an-koe{transition:none}}

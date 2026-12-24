@@ -36,3 +36,9 @@
 /* 扉の足もとを、十二人が歩く */
 .nk-page .tobira .niwa{position:absolute;left:0;right:0;bottom:0;z-index:2;--g:3.4vh;filter:brightness(.8) sepia(.18)}
 @media(max-aspect-ratio:1/1){.nk-page .tobira .niwa{top:54vh;top:54svh;bottom:auto;transform:translateY(-100%);--g:14px}}
+/* スマホ：「もしも」の一つずつに、こびとが顔を出す（2026-12-24） */
+@media(max-aspect-ratio:1/1){.moshimo .mo p{position:relative;padding:22px 132px 22px 0;min-height:88px}.moshimo .mo p+p{margin-top:0}.moshimo .mo p:nth-child(2){padding:22px 0 22px 140px}
+ .moshimo .mo .tachi{display:block;position:absolute;right:-10px;top:50%;width:140px;height:140px;margin-top:-70px}.moshimo .mo p:nth-child(2) .tachi{right:auto;left:-10px}
+ .moshimo .mo .tsuki{background:radial-gradient(circle at 60% 36%,#ffeeb4 0 17%,#ffeeb455 18%,#ffeeb400 44%)}
+ .moshimo .mo .sora{animation:sora 5.4s ease-in-out infinite}@keyframes sora{50%{transform:translateY(-14px) rotate(-3deg)}}}
+@media(prefers-reduced-motion:reduce){.moshimo .mo .sora{animation:none}}

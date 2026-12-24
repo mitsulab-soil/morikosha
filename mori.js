@@ -52,11 +52,12 @@ function screen(){const q=QUAD[innerWidth<=innerHeight?'sp':'pc'];if(!q)return;c
 new ResizeObserver(screen).observe(desk);
 let kaeru;const bt=$$('.moods button'),mood=$('#mood'),proof=$('.proof');let st=2;
 const MO=[['ayumu','shokudo-6','もしも、お店まで一緒に歩けたら。'],['tsumu','jinja-7','もしも、読むほどに、お社が建っていったら。'],['machi','fudosan-8','もしも、町ごと案内できたら。'],['doboku','doboku-3d','もしも、進むほど、道がのびていったら。'],['kenchiku','kenchiku-3d','もしも、五十年先の暮らしまで見えたら。'],['kosho','kosho-3d','もしも、本をひらくと、町がとびだしたら。']];
+const sm=$('.sumaho');/* スマホでは、横に送る6つの画面が「机の画面」のかわり */
 function pick(){const[k,p,m]=MO[st],l=bt[st].getAttribute('aria-label'),im=$('img',sc),src=`assets/moshi-${k}.webp`,n=st;
- bt.forEach((b,i)=>b.setAttribute('aria-pressed',i===st));mood.innerHTML=`${m}<br>${l.replace('　','　／　')}`;proof.href=sc.href=`preview/${p}.html`;
+ bt.forEach((b,i)=>b.setAttribute('aria-pressed',i===st));mood.innerHTML=tate?`<b>${m.replace(/、/g,'、<wbr>')}</b>${l.replace('　','　／　')}`:`${m}<br>${l.replace('　','　／　')}`;proof.href=sc.href=`preview/${p}.html`;if(tate)return;
  const pre=new Image;pre.onload=()=>{if(n!==st)return;const ov=$('video:not(.mae)',sc),nv=ov.cloneNode(),old=ov.classList.contains('ugoku')?ov:im.cloneNode();nv.className='';nv.removeAttribute('src');nv.dataset.pc=nv.dataset.sp=`assets/moshi-${k}.mp4`;if(old!==ov){ov.pause();ov.remove()}
   im.src=src;im.alt=l;im.after(nv);if(still)old.remove();else{old.className='mae';old.alt='';old.onanimationend=()=>old.remove();sc.append(old)}kaeru(ov,nv)};pre.src=src}
-bt.forEach((b,i)=>b.onclick=()=>{st=i;pick()});
+bt.forEach((b,i)=>b.onclick=()=>{if(tate)return sm.iku(i);st=i;pick()});sm.addEventListener('ima',e=>{if(tate){st=e.detail;pick()}});
 
 // 図鑑：表紙を選ぶと、その本の案内係が出てくる
 const HON=/*HON*/{"jobs":["おしごと図鑑","gen","ゲン","三十の仕事の、朝と音とにおい","道具と働く人の姿から、仕事の手順をたどります。","大工の朝は、何から始まると思う？",70,9459182],"today":["きょうは図鑑","nae","ナエ","今日の島には、今日しか行けない。","日付からページを開く、一日ごとの図鑑。","今日の日付と、誕生日。ふたつのページを見くらべてみて。",404,9459199],"year":["ことしは図鑑","tane","タネ","その歳の自分に会えるのは、一生に一年だけ。","年齢を手がかりに、人生のさまざまな出来事を集めた一冊。","ねえねえ。じぶんの歳のページ、どこかな。",228,9459192],"first":["はじめまして図鑑","tsugi","ツギ","ふとした瞬間の、ささいなやりとり","暮らしの中の小さな「初めて」を、箱庭の場面に。","はじめまして。最初の一冊に、どうぞ。",42,9459201],"goodbye":["さよなら図鑑","shizuku","シズク","次に会うまでの、40の時間","別れの日の記憶を、風景やしぐさからたどります。","残されたものや場所にも、目を向けてみてね。",50,9459205],"forgotten":["わすれもの図鑑","toki","トキ","保管庫の棚から、ひとこと","日々の暮らしに置き忘れたものを探します。","傘が一本、お迎えを待っています。",42,9459206],"chichibu":["ちちぶ札所図鑑","fushi","フシ","三十四の寺と、言い伝え","境内を上から眺めながら、秩父の札所を巡ります。","参道から本堂まで、目で歩いてごらん。",42,9459211],"bando":["ばんどう札所図鑑","konomi","コノミ","三十三の寺と、言い伝え","坂東の札所を巡る、境内の絵の図鑑。","アジサイの咲くお堂、見つけられるかしら。",42,9459213],"saikoku":["さいこく札所図鑑","uro","ウロ","三十三の寺と、言い伝え","西国の札所を、一寺ずつ箱庭に描きました。","階段の長さと、屋根の重なりを見くらべるのだよ。",42,9459218]}/*NOH*/,an=$('.annai');
@@ -70,7 +71,7 @@ const v=$('#shop video'),pb=$('#shop .play');pb.onclick=()=>{v.paused?v.play():v
 if(['#legal','#pp'].includes(location.hash)){$('#legal-details').open=true;$(location.hash).scrollIntoView()}
 /* 働く町：見えているあいだだけ動かす */
 {const V=new Map,B=$$('.tomeru');let tm=still;const f=()=>{for(const[v,on]of V){if(on&&!tm&&!document.hidden){if(v.dataset.pc&&!v.src)v.src=tate?v.dataset.sp:v.dataset.pc;v.play().then(()=>v.classList.add('ugoku')).catch(()=>{})}else v.pause()}
-B.forEach(b=>{b.textContent=tm?'動画を動かす':'動画を止める';b.setAttribute('aria-pressed',tm)})};const io=new IntersectionObserver(es=>{es.forEach(e=>V.set(e.target,e.isIntersecting));f()},{rootMargin:'120px'});
+document.dispatchEvent(new CustomEvent('tome',{detail:tm}));B.forEach(b=>{b.textContent=tm?'動画を動かす':'動画を止める';b.setAttribute('aria-pressed',tm)})};const io=new IntersectionObserver(es=>{es.forEach(e=>V.set(e.target,e.isIntersecting));f()},{rootMargin:'120px'});
 $$('.mado video,.screen video,.shita-e video,.narabi video').forEach(v=>{V.set(v,false);io.observe(v)});kaeru=(a,b)=>{V.delete(a);io.unobserve(a);V.set(b,false);io.observe(b)};B.forEach(b=>b.onclick=()=>{tm=!tm;f()});document.addEventListener('visibilitychange',f);f()}
 load();size();read();
 })();

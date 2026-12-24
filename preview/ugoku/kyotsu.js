@@ -5,14 +5,14 @@ const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];U.$
 U.clamp=(v,a=0,b=1)=>Math.min(b,Math.max(a,v));U.mix=(a,b,t)=>a+(b-a)*t;U.ease=t=>t*t*(3-2*t);
 U.secs=$$('main>section');
 /* いま画面のまんなかにある節と、その中の進み（0〜1） */
-U.ima=()=>{const m=innerHeight*.55;let k=0;U.secs.forEach((s,i)=>{if(s.getBoundingClientRect().top<m)k=i});const r=U.secs[k].getBoundingClientRect();return{k,el:U.secs[k],id:U.secs[k].id,t:U.clamp((m-r.top)/r.height)}};
+U.ima=()=>{const m=innerHeight*(U.sp&&U.ue?.8:.55);let k=0;U.secs.forEach((s,i)=>{if(s.getBoundingClientRect().top<m)k=i});const r=U.secs[k].getBoundingClientRect();return{k,el:U.secs[k],id:U.secs[k].id,t:U.clamp((m-r.top)/r.height)}};
 U.zen=()=>U.clamp(scrollY/Math.max(1,document.documentElement.scrollHeight-innerHeight));
 U.rittai=async()=>{const j=await(await fetch('ugoku/k/'+U.g+'.json')).json(),b=atob(j.v),v=new Uint8Array(b.length);for(let i=0;i<b.length;i++)v[i]=b.charCodeAt(i);return{s:j.s,p:j.p,v,n:v.length/4}};
 /* 毎コマ。止めている間は、動いた分だけ描く */
 let last=0,yS=-1,dirty=8;U.kaku=()=>{dirty=8};const loop=now=>{requestAnimationFrame(loop);if(document.hidden){last=now;return}const dt=Math.min(.05,(now-last)/1000||.016);last=now;const y=scrollY,d=yS<0?0:y-yS;yS=y;const go=!U.still&&!U.tome;if(d)dirty=8;if(!go&&dirty--<=0)return;for(const f of U.F)f(go?dt:0,d,now/1000,go)};
 U.hajime=f=>{U.F.push(f);if(U.F.length===1)requestAnimationFrame(loop)};
 addEventListener('resize',()=>{U.sp=innerWidth<=760;dirty=8});
-const t=$('.tomeru');try{U.tome=localStorage.getItem('ugoku')==='tome'}catch(e){}
+const t=$('.tomeru');if(U.sp)$('.hd').append(t);try{U.tome=localStorage.getItem('ugoku')==='tome'}catch(e){}
 const f=()=>{t.textContent=U.tome?'動かす':'動きを止める';t.setAttribute('aria-pressed',U.tome);document.body.classList.toggle('tomari',U.tome);dirty=8;dispatchEvent(new CustomEvent('tome',{detail:U.tome}))};
 t.onclick=()=>{U.tome=!U.tome;try{U.tome?localStorage.setItem('ugoku','tome'):localStorage.removeItem('ugoku')}catch(e){}f()};f();
 /* 節の現れ方。見えない所にいるものだけ、あとから出す */

@@ -28,3 +28,16 @@
   addEventListener('scroll',mark,{passive:true});mark();
  }
 })();
+/* スマホの見出しを、文節で折る（2026-12-24）。iPhone の Safari には word-break:auto-phrase が無いので、折ってよい印を入れる */
+(()=>{
+ if(document.documentElement.lang==='en'||!matchMedia('(max-width:700px)').matches||CSS.supports('word-break','auto-phrase')||!window.Intl||!Intl.Segmenter)return;
+ const S=new Intl.Segmenter('ja',{granularity:'word'}),kana=/^[ぁ-んー]+$/,joshi=/[をにがはともでのへや]$/;
+ const tsunagu=(m,w)=>/^[、。，．・！？…ー」』）】　\s]+$/.test(w)||/[「『（【]$/.test(m)||/^(お|ご|約|第|各|全|\d+|[「『]?(お|ご|約|\d+))$/.test(m)||/\d$/.test(m)&&w.length<3||/[年月日回点円]$/.test(m)&&/^(以上|以内|以下|前|間|後)$/.test(w)||/^(方|前|切り|合い|合わせ|付け|出し)$/.test(w)&&/[ぁ-ん一-龠]$/.test(m)&&!joshi.test(m)
+  ||kana.test(w)&&(/[」』）]$/.test(m)?w.length<3:!/[、。！？…]$/.test(m)&&!(w.length>2&&m.length>2&&joshi.test(m)));
+ const bun=t=>{const l=[];for(const{segment:w}of S.segment(t)){const m=l[l.length-1];if(m===undefined||!tsunagu(m,w))l.push(w);else l[l.length-1]+=w}return l};
+ const oru=()=>document.querySelectorAll('h1,h2,h3,.asobu span,.mk-faq summary,.moshimo .mo p,.moshi .mo,.yottsu .mo,.setsu .fuku').forEach(h=>{if(h.closest('[data-orazu]')||h.dataset.ori)return;h.dataset.ori=1;
+  const w=document.createTreeWalker(h,NodeFilter.SHOW_TEXT),T=[];while(w.nextNode())T.push(w.currentNode);
+  for(const n of T){if(!/[ぁ-んァ-ヶ一-龠]/.test(n.data))continue;const b=bun(n.data),t=n.nextSibling;if(/[、。！？]$/.test(n.data)&&t&&t.nodeName!=='BR')b.push('');if(b.length<2)continue;const f=document.createDocumentFragment();b.forEach((x,i)=>{if(i)f.append(document.createElement('wbr'));f.append(x)});n.replaceWith(f)}
+  h.style.wordBreak='keep-all';h.style.overflowWrap='anywhere'});
+ document.readyState==='loading'?addEventListener('DOMContentLoaded',oru):oru();
+})();

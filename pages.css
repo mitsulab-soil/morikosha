@@ -80,3 +80,60 @@ html[lang=en] .info dl div{grid-template-columns:8em minmax(0,1fr)!important}
 @media(max-width:700px){.mo-narabi{grid-template-columns:1fr;gap:26px}.mo-annai .tachi{flex-basis:104px;height:124px;margin-left:-10px}.mo-fuki{padding:14px 18px 15px;margin-bottom:22px}}
 .mo-fuda video{width:100%;height:auto;aspect-ratio:16/10;object-fit:cover;border-radius:16px;display:block;background:#dfe5de}.mo-tome{display:flex;justify-content:flex-end;margin-top:20px}.mo-tomeru{min-height:44px;border:0;background:none;color:inherit;font:400 14px/1 var(--sans,inherit);text-decoration:underline;text-underline-offset:.4em;cursor:pointer;padding:0}
 @media(hover:hover){.mo-fuda video{transition:transform .5s cubic-bezier(.2,.7,.2,1)}.mo-fuda>a:hover video{transform:translateY(-6px)}}
+
+.sp-dake{display:none!important}
+/* ═════ スマホ版の組み（2026-12-24）。見本はスマホの画面で見せて、横に送る。PCの見え方は変えない ═════ */
+@media(max-width:700px){
+ .mo-narabi{--w:min(62vw,280px);display:flex;gap:4vw;margin-inline:calc(50% - 50vw);padding:6px calc(50vw - var(--w)/2) 10px;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior-x:contain}.mo-narabi::-webkit-scrollbar{display:none}
+ .mo-fuda{flex:0 0 var(--w);scroll-snap-align:center;scroll-snap-stop:always;text-align:center}
+ .mo-fuda>a{-webkit-tap-highlight-color:transparent}
+ .mo-fuda>a :is(img,video){box-sizing:border-box;aspect-ratio:540/920;border:calc(var(--w)*.024) solid #0a0f0c;border-radius:calc(var(--w)*.125);background:#0a0f0c;box-shadow:0 22px 34px -20px #17201bb3;transform:scale(.88);transform-origin:50% 100%;opacity:.6;transition:transform .45s cubic-bezier(.2,.7,.2,1),opacity .45s}
+ .mo-fuda.ima>a :is(img,video),.mo-narabi:not(:has(.ima)) .mo-fuda>a :is(img,video){transform:none;opacity:1}
+ .mo-fuda>a :is(b,span),.mo-fuda p{transition:opacity .45s}.mo-narabi:has(.ima) .mo-fuda:not(.ima) :is(b,span,p){opacity:0}
+ .mo-fuda b{margin-top:18px}.mo-fuda a>span{margin-inline:-14vw;word-break:keep-all;overflow-wrap:anywhere}.mo-fuda p{justify-content:center;margin-inline:-14vw!important}
+ .mo-fuki h3,.mo-fuki p{word-break:keep-all;overflow-wrap:anywhere}.mo-fuki p{font-size:14px}
+ .mo-heya{margin-top:52px}.mo-tome{justify-content:center;margin-top:8px}
+ /* 扉：足もとは地面にかくれて、前をこびとが歩く */
+ html body.mk-shell.mk-shell .mk-subhero.mk-subhero:has(.sp-e){padding-bottom:0!important;overflow:clip}
+ html body.mk-shell.mk-shell .mk-subhero.mk-subhero:has(.sp-e) h1{font-size:min(7.3vw,34px)!important;letter-spacing:.05em!important;font-feature-settings:"palt"}
+ .mk-subhero figure:has(.sp-e){--w:min(60vw,280px);width:var(--w);margin:26px auto calc(var(--w)*-.42)!important;display:flex;flex-direction:column}
+ .mk-subhero figure:has(.sp-e) figcaption{order:-1;margin:0 -17vw 14px!important;text-align:center;text-wrap:balance}
+ html body.mk-shell.mk-shell .mk-subhero.mk-subhero .sp-e img{box-sizing:border-box;width:100%;height:auto!important;aspect-ratio:540/920!important;object-fit:cover!important;border:calc(var(--w)*.024) solid #0a0f0c;border-radius:calc(var(--w)*.125);box-shadow:0 0 0 1px #fffaf03d,0 26px 40px -18px #000c!important}
+ .mk-subhero:has(.sp-e) .niwa.mk-ue{--t:clamp(118px,34vw,170px)}
+ .mo-annai.sp-dake{display:flex!important}.kurabe.sp-dake{display:grid!important}.mk-steps .tachi.sp-dake{display:block!important}
+ /* 直す前と後：なぞって見くらべる */
+ .kurabe{--w:min(56vw,260px);grid-template-columns:1fr var(--w) 1fr;gap:0 10px;align-items:center;font:500 13px/1.6 var(--sans,sans-serif);text-align:center;color:#4b5a51}
+ .kurabe .men{position:relative;box-sizing:border-box;aspect-ratio:540/920;border:calc(var(--w)*.024) solid #0a0f0c;border-radius:calc(var(--w)*.125);overflow:hidden;background:#fff;box-shadow:0 22px 34px -20px #17201bb3}
+ .kurabe img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:top}.kurabe .mae{clip-path:inset(0 calc(100% - var(--k)) 0 0)}
+ .kurabe i{position:absolute;top:0;bottom:0;left:var(--k);width:3px;margin-left:-1.5px;background:#ffb56b;pointer-events:none}.kurabe i::before{content:"";position:absolute;left:50%;top:56%;width:46px;height:46px;margin:-23px;border-radius:50%;background:#ffb56b url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='26' height='14' fill='none' stroke='%231d150c' stroke-width='2'%3E%3Cpath d='M7 1L1 7l6 6M19 1l6 6-6 6'/%3E%3C/svg%3E") 50%/26px 14px no-repeat;box-shadow:0 6px 16px #0006}
+ .kurabe input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:ew-resize;touch-action:pan-y}.kurabe .men:has(:focus-visible){outline:3px solid #c45225;outline-offset:3px}
+ body.mk-shell .mk-comparison{gap:12px!important;margin-top:34px!important}.mk-comparison .mk-comparison-label{border:0;padding:0 0 4px}.mk-comparison figure>a{display:none}
+ body.mk-shell .mk-comparison figure,body.mk-shell .mk-section .mk-list,body.mk-shell .mk-faq details{background:#fffdf6;border:0;border-radius:20px}
+ body.mk-shell .mk-comparison figure{padding:20px 20px 8px}body.mk-shell .mk-comparison h3{font-size:20px!important;margin:0 0 6px!important}
+ .mk-renewal-details{gap:26px!important;margin-top:34px!important}.mk-renewal-details h3{word-break:keep-all;overflow-wrap:anywhere}
+ /* 料金と、含まれるもの */
+ html body.mk-shell.mk-shell #price .mk-price{font-size:60px!important;line-height:1.2!important}#price .mk-price small{font-size:14px!important}
+ body.mk-shell .mk-section .mk-list{padding:6px 20px!important}.mk-section .mk-list>li:first-child{border-top:0!important}.mk-section .mk-list>li:last-child{border-bottom:0!important}
+ /* 進め方：色の札と、こびと */
+ body.mk-shell .mk-steps:has(>article>.tachi){grid-template-columns:1fr!important;gap:12px!important}
+ body.mk-shell .mk-steps:has(>article>.tachi) article{position:relative;border:0!important;border-radius:22px;padding:18px 20px 14px!important;background:var(--iro);color:#26231d}
+ .mk-steps:has(>article>.tachi) article:nth-child(1){--iro:#f3c3b6}.mk-steps:has(>article>.tachi) article:nth-child(2){--iro:#cfc3e6}.mk-steps:has(>article>.tachi) article:nth-child(3){--iro:#f2cf86}.mk-steps:has(>article>.tachi) article:nth-child(4){--iro:#b9cde8}.mk-steps:has(>article>.tachi) article:nth-child(5){--iro:#bfdcc4}.mk-steps:has(>article>.tachi) article:nth-child(6){--iro:#f0d0a6}
+ .mk-steps:has(>article>.tachi) .tachi{position:absolute!important;right:8px;top:4px;width:112px;height:118px}
+ body.mk-shell .mk-steps:has(>article>.tachi) article>span{background:none!important;-webkit-text-fill-color:#26231d;color:#26231d;opacity:.55}
+ body.mk-shell .mk-steps:has(>article>.tachi) h3{font-size:20px!important;letter-spacing:.05em!important;margin:22px 98px 8px 0!important;word-break:keep-all;overflow-wrap:anywhere}body.mk-shell .mk-steps:has(>article>.tachi) p{font-size:14.5px!important;color:#26231d!important;line-height:1.85!important;margin:0!important}
+ .mk-steps:has(>article>.tachi) .mk-text-link{color:#26231d!important}
+ .mk-hanashi{border-radius:20px}
+ /* よくある質問 */
+ body.mk-shell .mk-faq details{border:0!important;padding:0 18px!important;margin:0 0 8px!important}.mk-faq summary{text-wrap:balance}
+ /* 頭の帯を、下までついてくるように（代表プロフィール・創業の思い） */
+ body.mk-shell{overflow-x:clip!important;overflow-y:visible!important}
+ /* 図鑑：本棚の前をこびとが歩く。九冊目のとなりに、案内役 */
+ #books .ashi{margin:52px calc(50% - 50vw) -8px}
+ #books .editions{margin-top:0}
+ .editions>div>a:not(.jacket):not(.solid){font-size:13.5px;line-height:1.55;flex-wrap:wrap;justify-content:center;align-content:center;padding:6px 0 8px}.editions>div>a>span{white-space:nowrap}
+ .editions>.aite.sp-dake{display:flex!important;flex-direction:column;justify-content:flex-end;gap:10px;padding:0;background:none}
+ .aite .serifu{position:relative;margin:0;padding:12px 14px;border-radius:16px;background:#fffdf6;font-size:14px;line-height:1.7;text-align:center;word-break:keep-all;overflow-wrap:anywhere}.aite .serifu::after{content:"";position:absolute;left:50%;top:100%;margin-left:-8px;border:8px solid transparent;border-top-color:#fffdf6;border-bottom:0}
+ .aite .tachi{display:block;width:100%;height:170px}
+ /* 英語のトップ：動く地図の絵を切らない */
+ .en-works img[src*="omiya"]{aspect-ratio:1200/630;object-position:50% 50%}
+}
