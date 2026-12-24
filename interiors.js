@@ -4,7 +4,7 @@ const one=s=>document.querySelector(s), rooms=['web','books','port'],names=['Web
 const exhibits=[
  [['kenchiku-1','建築','淡　余白と静けさ'],['shokudo-3','飲食店','雅　品格と華やぎ'],['zoen-2','造園','玄　奥行きと深み'],['biyo-4','美容室','粋　潔さと精度'],['shika-5','歯科','理　一貫性と秩序']].map(([id,title,note])=>[title+'のホームページ',note,'assets/card-'+id+'.jpg','preview/'+id+'.html','見本を歩く']),
  window.MORI_BOOKS.map(([slug,name,subject])=>[name,subject+'　／　PDF 500円','cover-'+slug+'.jpg',slug+'.html#read','試し読み']),
- [['日本の町','30点の立体素材　／　1,500円','town.webp','town.html','収録内容を見る'],['路線バス','日本の町　／　乗りもの','town_bus.webp','town.html?exhibit=2#pack','セットを見る'],['銭湯','日本の町　／　建物','town_sento.webp','town.html?exhibit=3#pack','セットを見る'],['桜','日本の町　／　植物','town_sakura.webp','town.html?exhibit=4#pack','セットを見る'],['四季と生きもの','40点の立体素材　／　1,500円','seasons.webp','index.html#seasons','作品と購入先を見る']]
+ [['日本の町','30点の立体素材　／　980円','town.webp','town.html','収録内容を見る'],['路線バス','日本の町　／　乗りもの','town_bus.webp','town.html?exhibit=2#pack','セットを見る'],['銭湯','日本の町　／　建物','town_sento.webp','town.html?exhibit=3#pack','セットを見る'],['桜','日本の町　／　植物','town_sakura.webp','town.html?exhibit=4#pack','セットを見る'],['四季と生きもの','40点の立体素材　／　980円','seasons.webp','index.html#seasons','作品と購入先を見る']]
 ];
 const panel=document.createElement('dialog');
 panel.id='inside';panel.setAttribute('aria-label','杜工舎の島・室内展示');
