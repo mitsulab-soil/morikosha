@@ -69,3 +69,12 @@ html[lang=en] .info dl div{grid-template-columns:8em minmax(0,1fr)!important}
 .mk-shell .mk-lost .mk-actions{flex-wrap:wrap}
 /* 2026-12-24 プロフィール「いま、つくっているもの」 */
 .labs div:nth-child(odd){box-shadow:none}.labs div:nth-child(n+3){border-top:1px solid #1b19162b}
+/* 2026-12-24 「もしも」の例：こびとが案内する3つの部屋 */
+.mo-heya{margin-top:clamp(56px,7vw,104px)}.mo-heya:first-of-type{margin-top:30px}.mo-annai{display:flex;align-items:flex-end;gap:4px;margin-bottom:22px}.mo-annai .tachi{flex:0 0 170px;height:180px}
+.mo-fuki{position:relative;background:#fffdf6;border-radius:22px;padding:18px 28px 20px;margin-bottom:34px;color:#26352c}.mo-fuki::before{content:"";position:absolute;left:-13px;bottom:26px;border:solid transparent;border-width:9px 16px 9px 0;border-right-color:#fffdf6}
+.mk-shell .mo-fuki h3{font-size:clamp(21px,2vw,29px)!important;line-height:1.5!important;margin:0!important}.mo-fuki p{margin:4px 0 0!important;font-size:15px}
+.mo-narabi{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:30px 26px}.mo-fuda>a{display:block;color:inherit;text-decoration:none}.mo-fuda img{width:100%;height:auto;aspect-ratio:16/10;object-fit:cover;object-position:top;border-radius:16px;display:block;transition:transform .5s cubic-bezier(.2,.7,.2,1)}
+.mo-fuda b{display:block;font:500 clamp(20px,1.7vw,26px)/1.5 var(--serif);margin-top:14px}.mo-fuda a>span{display:block;font-size:15px;line-height:1.8}.mo-fuda p{display:flex;justify-content:space-between;align-items:center;gap:14px;margin:4px 0 0!important}.mo-fuda p a{display:inline-flex;align-items:center;min-height:44px;font-size:14px;color:inherit;text-underline-offset:4px}.mo-fuda small{font-size:13px}
+@media(hover:hover){.mo-fuda>a:hover img{transform:translateY(-6px)}}
+@media(min-width:1000px){.mk-steps.yon{grid-template-columns:repeat(4,minmax(0,1fr))!important}}
+@media(max-width:700px){.mo-narabi{grid-template-columns:1fr;gap:26px}.mo-annai .tachi{flex-basis:104px;height:124px;margin-left:-10px}.mo-fuki{padding:14px 18px 15px;margin-bottom:22px}}
