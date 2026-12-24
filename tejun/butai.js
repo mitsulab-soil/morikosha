@@ -1,4 +1,4 @@
-/* うごく手順書：舞台（2026-12-24）。three.js r160。時刻 t を渡すと、いつでも同じ絵になる（戻す・止める・動画に書き出すため）
+/* こびとの手順動画：舞台（2026-12-24）。three.js r160。時刻 t を渡すと、いつでも同じ絵になる（戻す・止める・動画に書き出すため）
    立体は ../machi/katachi.bin。座標は 1＝升目ひとつ、Yが上、+Zが手前 */
 window.TEJUN=(()=>{'use strict';
 const T=THREE,PI=Math.PI,D2=PI/180,{sin,cos,abs,min,max,hypot}=Math,clamp=(v,a=0,b=1)=>min(b,max(a,v)),ease=t=>{t=clamp(t);return t*t*(3-2*t)},mix=(a,b,t)=>a+(b-a)*t;
@@ -6,7 +6,7 @@ const kf=(t,...k)=>{if(t<=k[0][0])return k[0][1];for(let i=1;i<k.length;i++)if(t
 const DIR=[[1,0,0],[-1,0,0],[0,1,0],[0,-1,0],[0,0,1],[0,0,-1]],AO=[.56,.74,.88,1];let IDX,PAL,BODY,NK;
 const MT=new T.MeshStandardMaterial({vertexColors:true,roughness:.82});
 class K{constructor(){this.p=[];this.n=[];this.c=[];this.i=[]}
- add(k,px,py,pz){const[st,n]=IDX[k];for(let j=0;j<n;j++){const o=(st+j)*6,b=BODY,v=[b[o],b[o+1],b[o+2]],dr=b[o+3],ao=b[o+4],col=PAL[b[o+5]],ax=dr>>1,sg=dr&1?0:1,u=(ax+1)%3,t=(ax+2)%3,g=this.p.length/3,f=.97+((v[0]*7+v[1]*13+v[2]*5)%7)*.01,a4=[];
+ add(k,px,py,pz,nuki){const[st,n]=IDX[k];for(let j=0;j<n;j++){const o=(st+j)*6,b=BODY,v=[b[o],b[o+1],b[o+2]];if(nuki&&nuki(v[0]+IDX[k][2],v[1]+IDX[k][3]))continue;const dr=b[o+3],ao=b[o+4],col=PAL[b[o+5]],ax=dr>>1,sg=dr&1?0:1,u=(ax+1)%3,t=(ax+2)%3,g=this.p.length/3,f=.97+((v[0]*7+v[1]*13+v[2]*5)%7)*.01,a4=[];
   for(let e=0;e<4;e++){const r=v.slice();r[ax]+=sg;r[u]+=e===1||e===2?1:0;r[t]+=e>1?1:0;const a=ao>>(e*2)&3;a4.push(a);this.p.push(r[0]-px,r[1]-py,r[2]-pz);this.n.push(...DIR[dr]);const m=AO[a]*f;this.c.push(col.r*m,col.g*m,col.b*m)}
   const fl=a4[0]+a4[2]<a4[1]+a4[3]?[1,2,3,1,3,0]:[0,1,2,0,2,3];if(sg)for(const e of fl)this.i.push(g+e);else this.i.push(g+fl[0],g+fl[2],g+fl[1],g+fl[3],g+fl[5],g+fl[4])}return this}
  box(x0,y0,z0,x1,y1,z1,hex,top){const c=new T.Color(hex),c2=new T.Color(top||hex);for(let dr=0;dr<6;dr++){const ax=dr>>1,sg=dr&1?0:1,u=(ax+1)%3,t=(ax+2)%3,g=this.p.length/3,lo=[x0,y0,z0],hi=[x1,y1,z1];for(let e=0;e<4;e++){const r=lo.slice();if(sg)r[ax]=hi[ax];if(e===1||e===2)r[u]=hi[u];if(e>1)r[t]=hi[t];this.p.push(...r);this.n.push(...DIR[dr]);const k=dr===2?c2:c;this.c.push(k.r,k.g,k.b)}this.i.push(...(sg?[0,1,2,0,2,3]:[0,2,1,0,3,2]).map(e=>g+e))}return this}
@@ -15,16 +15,17 @@ class K{constructor(){this.p=[];this.n=[];this.c=[];this.i=[]}
 const mono=(k,s=1)=>{const b=IDX[k],o=new K().add(k,b[5]/2,0,b[7]/2).mesh();o.scale.setScalar(s);const g=new T.Group;g.add(o);return g};
 const hako=f=>{const k=new K;f(k);const g=new T.Group;g.add(k.mesh());return g};
 /* ── なかま。腰から上がひとまとまりに曲がる */
+const NUKI={tane:(x,y)=>x<=-5&&y<=7,nae:(x,y)=>x<=-5&&y<=9};/* 頭の側に残る、持ちもの（絵本・花）の升目 */
 const SC=.66,KS={mayu:.74,yuzu:.7,zakuro:.66};
 class Ko{constructor(k,kara=1){const d=NK[k];this.d=d;this.kind=d.kind;const g=this.root=new T.Group,mid=this.mid=new T.Group,up=this.up=new T.Group,P=this.P={};this.sc=SC*(KS[k]||1);g.scale.setScalar(this.sc);g.add(mid);mid.add(up);let pv;
   if(d.kind==='hito'){const L=d.L,h=d.hy;this.L=L;pv={legL:[-1,L,.5],legR:[2,L,.5],armL:[-4,h-1,.5],armR:[5,h-1,.5],body:[.5,L,.5],head:[.5,h,.5]};up.position.y=L}
   else if(d.kind==='yotsu'){const b=k==='yuzu'?-5.5:-6.5;this.L=0;pv={legFL:[-2.5,3,3.5],legFR:[2.5,3,3.5],legBL:[-2.5,3,b],legBR:[2.5,3,b],body:[0,3,-1],head:[0,d.hy+2,4],tail:[0,7,-9]}}
   else{this.L=0;pv={legL:[-1.5,1,0],legR:[1.5,1,0],wingL:[-5,8,-2],wingR:[5,8,-2],body:[0,1,0],head:[0,7,1]}}
-  for(const n in pv){const[a,b,c]=pv[n],m=kara&&d.kind==='hito'&&n==='armL'?'armR':n,[qa,qb,qc]=pv[m],[,,lx,ly,lz]=IDX['n_'+k+'_'+m],o=new K().add('n_'+k+'_'+m,qa-lx,qb-ly,qc-lz).mesh()/* 手ぶら：右腕と同じ形を左にも */,lg=n.startsWith('leg');o.position.set(d.kind==='hito'?a-.5:a,b-(lg?0:this.L),c);o.rotation.order='YZX';(lg?mid:up).add(o);P[n]=o}}
+  for(const n in pv){const[a,b,c]=pv[n],m=kara&&d.kind==='hito'&&n==='armL'?'armR':n,[qa,qb,qc]=pv[m],[,,lx,ly,lz]=IDX['n_'+k+'_'+m],o=new K().add('n_'+k+'_'+m,qa-lx,qb-ly,qc-lz,kara&&n==='head'?NUKI[k]:0).mesh()/* 手ぶら：右腕と同じ形を左にも */,lg=n.startsWith('leg');o.position.set(d.kind==='hito'?a-.5:a,b-(lg?0:this.L),c);o.rotation.order='YZX';(lg?mid:up).add(o);P[n]=o}}
  te(n,o,y){o.position.set(n==='armR'?1:-1,y,1);this.P[n].add(o);return o}
- ate(S,k){const v=(n,d=0)=>S[k+'.'+n]??d;const r=this.root;r.visible=v('v',1)>.5;r.position.set(v('x'),v('y'),v('z'));r.rotation.y=v('yaw');this.mid.position.y=v('mz');this.up.rotation.x=v('lean')*D2;this.up.position.y=this.L+v('uz');for(const n in this.P)this.P[n].rotation.set(v(n+'.x')*D2,v(n+'.z')*D2,-v(n+'.y')*D2)}}
+ ate(S,k){const v=(n,d=0)=>S[k+'.'+n]??d;const r=this.root;r.visible=v('v',1)>.5;r.position.set(v('x'),v('y'),v('z'));r.rotation.y=v('yaw');this.mid.position.y=v('mz');this.mid.rotation.x=v('mr')*D2;this.up.rotation.x=v('lean')*D2;this.up.position.y=this.L+v('uz');for(const n in this.P){this.P[n].rotation.set(v(n+'.x')*D2,v(n+'.z')*D2,-v(n+'.y')*D2);this.P[n].visible=!v(n+'.k')}}}
 /* 動きの書きかた。S に数を書くだけ */
-const act=(S,k,ko)=>{const w=(n,x=0,y=0,z=0)=>{S[k+'.'+n+'.x']=x;S[k+'.'+n+'.y']=y;S[k+'.'+n+'.z']=z;return A};const A={at(x,z,yaw,y=0){S[k+'.x']=x;S[k+'.z']=z;S[k+'.yaw']=yaw;S[k+'.y']=y;return A},r:w,lean(v){S[k+'.lean']=v;return A},mz(v){S[k+'.mz']=v;return A},v(b){S[k+'.v']=b?1:0;return A},
+const act=(S,k,ko)=>{const w=(n,x=0,y=0,z=0)=>{S[k+'.'+n+'.x']=x;S[k+'.'+n+'.y']=y;S[k+'.'+n+'.z']=z;return A};const A={at(x,z,yaw,y=0){S[k+'.x']=x;S[k+'.z']=z;S[k+'.yaw']=yaw;S[k+'.y']=y;return A},r:w,lean(v){S[k+'.lean']=v;return A},mz(v){S[k+'.mz']=v;return A},v(b){S[k+'.v']=b?1:0;return A},kesu(...n){for(const q of n)S[k+'.'+q+'.k']=1;return A},
  iki(t){const b=sin(t*PI);S[k+'.uz']=.2*b;if(ko.kind==='hito')w('head',0,2*b);if(ko.kind==='yotsu')w('tail',0,20*b);if(ko.kind==='tori'){w('wingL',0,-4*b);w('wingR',0,4*b)}return A},
  aruku(d,f=1){const L=ko.kind==='hito'?ko.L*ko.sc*2.5:5.4,p=d/L*PI*2,a=sin(p),b=abs(cos(p));if(ko.kind==='hito'){w('legL',-34*a*f);w('legR',34*a*f);w('armL',26*a*f);w('armR',-26*a*f);S[k+'.uz']=.6*b*f}else if(ko.kind==='yotsu'){for(const[n,q]of[['legFL',0],['legBR',0],['legFR',1],['legBL',1]])w(n,-32*sin(p+q*PI)*f);w('tail',0,14*a)}else{const j=max(0,a);S[k+'.mz']=3.4*j*f;w('wingL',0,-42*j);w('wingR',0,42*j)}return A},
  /* x0,z0 から x1,z1 へ、a〜b秒で歩く。終わったら向きを変える */
@@ -116,9 +117,9 @@ function kumitate(id){if(naka[id])return naka[id];const h=HON[id],g=new T.Group,
 const hajime=(id,t)=>{const T=HON[id].T;let i=T.length-1;while(i&&t<T[i].t0)i--;return i};
 function egaku(id,t){const N=kumitate(id),h=HON[id];t=clamp(t,0,h.nagasa-.001);if(now!==id){for(const k in naka)scene.remove(naka[k].g);scene.add(N.g);now=id;scene.background=new T.Color(h.bg)}
  const i=hajime(id,t),u=t-h.T[i].t0,ev=(i,u)=>{const S={},m={},a={};for(const k in N.ko){a[k]=act(S,k,N.ko[k]);a[k].ko=N.ko[k]}h.T[i].f(u,S,a,m);return[S,m]};
- const[S,m]=ev(i,u);if(i&&u<1.2){const P=ev(i-1,h.T[i-1].s)[0],f=ease(u/.5),c=ease(u/1.2);for(const k of new Set([...Object.keys(S),...Object.keys(P)])){if(/\.v$|mizu\.c$/.test(k))continue;const d=/\.s[xyz]?$/.test(k)?1:0,x=S[k]??d,y=P[k]??d,e=k[0]==='c'&&k[1]==='.'?c:f;if(e<1)S[k]=mix(y,x,e)}}
+ const[S,m]=ev(i,u);if(i&&u<1.2){const P=ev(i-1,h.T[i-1].s)[0],f=ease(u/.5),c=ease(u/1.2);for(const k of new Set([...Object.keys(S),...Object.keys(P)])){if(/\.[vk]$|mizu\.c$/.test(k))continue;const d=/\.s[xyz]?$/.test(k)?1:0,x=S[k]??d,y=P[k]??d,e=k[0]==='c'&&k[1]==='.'?c:f;if(e<1)S[k]=mix(y,x,e)}}
  for(const k in N.ko)N.ko[k].ate(S,k);
- for(const k in N.o){const o=N.o[k];if(!o.isObject3D)continue;const v=(n,d)=>S[k+'.'+n]??d;if(S[k+'.x']!==undefined||S[k+'.y']!==undefined||S[k+'.z']!==undefined)o.position.set(v('x',o.position.x),v('y',o.position.y),v('z',o.position.z));o.rotation.set(v('rx',o.rotation.x*0),v('ry',0),v('rz',0));if(k==='bin'||k==='label'||k==='cap'||k==='mizu')o.scale.set(v('sx',1),v('sy',1),v('sz',1));if(S[k+'.v']!==undefined)o.visible=S[k+'.v']>.5}
+ for(const k in N.o){const o=N.o[k];if(!o.isObject3D)continue;const v=(n,d)=>S[k+'.'+n]??d;if(S[k+'.x']!==undefined||S[k+'.y']!==undefined||S[k+'.z']!==undefined)o.position.set(v('x',o.position.x),v('y',o.position.y),v('z',o.position.z));o.rotation.set(v('rx',o.rotation.x*0),v('ry',0),v('rz',0));if(k==='bin'||k==='label'||k==='cap'||k==='mizu'||k==='hako')o.scale.set(v('sx',1),v('sy',1),v('sz',1));if(S[k+'.v']!==undefined)o.visible=S[k+'.v']>.5}
  if(N.o.mizuM)N.o.mizuM.color.set(S['mizu.c']?'#7cc4df':'#d98b3a');
  /* しずく・紙吹雪・拍手のしるし */
  let n=0;const M4=new T.Matrix4,q=new T.Quaternion,e=new T.Euler,V=new T.Vector3,Z=new T.Vector3,C=new T.Color,tubu=(x,y,z,s,c,r=0)=>{if(n>=160)return;M4.compose(V.set(x,y,z),q.setFromEuler(e.set(r,r*.7,0)),Z.set(s,s,s));ink.setMatrixAt(n,M4);ink.setColorAt(n,C.set(c));n++};const rn=i=>{const x=sin(i*127.1+3.7)*43758.5453;return x-Math.floor(x)};
@@ -126,8 +127,11 @@ function egaku(id,t){const N=kumitate(id),h=HON[id];t=clamp(t,0,h.nagasa-.001);i
  if(m.sosogu){const w=N.o[m.sosogu].localToWorld(new T.Vector3(0,-9,0));for(let j=0;j<16;j++){const p=(u*2.1+j/16)%1;tubu(w.x+(rn(j)-.5)*1.1,w.y-p*p*13-.4,w.z+(rn(j+40)-.5)*1.1,.8,j%3?'#7cc4df':'#c9eef9')}}
  if(m.te||m.haku){const w=N.ko.konomi.P.armR.localToWorld(new T.Vector3(0,-5.6,2.3));if(m.te){tubu(w.x,w.y,w.z,1.5,'#7cc4df');tubu(w.x+.5,w.y+.6,w.z,.9,'#c9eef9')}else for(let j=0;j<9;j++){const p=m.haku+j*.05;tubu(w.x+(rn(j)-.5)*1.6,w.y+.6-p*p*22,w.z+1.2+p*4,.75,'#9fd8ec')}}
  if(m.dasu){const[x,y,z,c]=m.dasu;for(let j=0;j<22;j++){const p=(u*1.7+j/22)%1;const y2=y-p*p*(m.dasu[4]?16:y);tubu(x+(rn(j)-.5)*1.6+(m.dasu[4]?0:p*2),y2,z+(rn(j+9)-.5)*1.6,1.25,c)}}
- if(m.kami!==undefined){for(let j=0;j<70;j++){const p=m.kami-rn(j)*.25;if(p<0||p>2.6)continue;const an=rn(j+7)*6.28,v=10+rn(j+90)*20;tubu(20+cos(an)*v*p,max(.4,17+(34+rn(j+3)*22)*p-42*p*p),sin(an)*v*p*.7,1.3*clamp((2.6-p)*2),['#ff8a65','#ffd54f','#7ec8a4','#7fb7e6','#f3a6c0'][j%5],p*6+j)}}
+ if(m.kami!==undefined){for(let j=0;j<70;j++){const p=m.kami-rn(j)*.25;if(p<0||p>2.6)continue;const an=rn(j+7)*6.28,v=10+rn(j+90)*20;tubu((m.kx??20)+cos(an)*v*p,max(.4,17+(34+rn(j+3)*22)*p-42*p*p),(m.kz??0)+sin(an)*v*p*.7,1.3*clamp((2.6-p)*2),['#ff8a65','#ffd54f','#7ec8a4','#7fb7e6','#f3a6c0'][j%5],p*6+j)}}
  if(m.pan)for(const at of m.pan){const p=(u-at)/.5;if(p>0&&p<1)for(const[k,ds]of[['konomi',1],['nae',.8]]){const r=N.ko[k].root.position,y=(k==='konomi'?8.4:6.2);for(let j=0;j<8;j++){const an=j/8*6.28;tubu(r.x+5+cos(an)*(1.5+6*p)*.5,y+sin(an)*(1.5+6*p)*ds,r.z+cos(an)*(1.5+6*p)*ds,.9*(1-p),'#ffb84d')}}}
+ if(m.koe)for(const[x,y,z,w,big]of m.koe){if(big)for(let r=0;r<5;r++){const an=(r/4-.5)*1.7,nb=2.2*abs(sin(u*10+r*.5));for(let j=0;j<6;j++){const L=5+nb+j*1.15;tubu(x+w*cos(an)*L,y+sin(an)*L,z,1.4-.13*j,'#ee6a2e')}}else for(let j=0;j<3;j++){const p=(u*.8+j/3)%1;tubu(x+w*(3+7*p),y+.5*sin(p*9+j),z,1.15*(1-p*.4),'#6aa3c8')}}
+ if(m.hoshi){const[x,y,z]=m.hoshi;for(let j=0;j<5;j++){const an=u*5+j*1.257;tubu(x+cos(an)*6.5,y+sin(u*7+j)*.8,z+sin(an)*4.5,1.7,j%2?'#ffd54f':'#fff1b8',an)}}
+ if(m.hokori){const[x,z,p]=m.hokori;if(p>0&&p<1)for(let j=0;j<16;j++){const an=j/16*6.28;tubu(x+cos(an)*(3+9*p),.8+5*p*(1-p)*rn(j),z+sin(an)*(2+7*p),2.2*(1-p),'#e7d5b0',an)}}
  ink.count=n;ink.instanceMatrix.needsUpdate=true;if(ink.instanceColor)ink.instanceColor.needsUpdate=true;
  const as=cm.aspect,k=as<1.5?1.5/max(as,.5)*(as<1?.8:1):1,d=S['c.d']*1.12*k,ya=S['c.yaw'],p=S['c.p'],y=S['c.y']-(as<1?0:d*TJ.sage);const X=S['c.x']+(as<1?S['c.px']||0:0);/* 縦長の画面だけ横へずらす */cm.position.set(X+sin(ya)*cos(p)*d,y+sin(p)*d,S['c.z']+cos(ya)*cos(p)*d);cm.lookAt(X,y,S['c.z']);rd.render(scene,cm);return i}
 function ookisa(w,h,dpr=1){rd.setPixelRatio(dpr);rd.setSize(w,h,false);cm.aspect=w/h;cm.updateProjectionMatrix()}
@@ -137,4 +141,6 @@ async function hiraku(c,src,o={}){cv=c;rd=new T.WebGLRenderer({canvas:c,antialia
  ink=new T.InstancedMesh(new T.BoxGeometry(1,1,1),new T.MeshStandardMaterial({roughness:.5}),160);ink.frustumCulled=false;ink.castShadow=true;ink.setColorAt(0,new T.Color('#fff'));scene.add(ink)}
 const ruby=s=>s.replace(/\{([^|]+)\|([^}]+)\}/g,'<ruby>$1<rp>（</rp><rt>$2</rt><rp>）</rp></ruby>'),hira=s=>s.replace(/\{([^|]+)\|[^}]+\}/g,'$1');
 for(const k in HON){let s=0;HON[k].T.forEach(q=>{q.t0=s;s+=q.s});HON[k].nagasa=s}
-const TJ={HON,hiraku,egaku,ookisa,hajime,ruby,hira,sage:0};return TJ})();
+/* 別のファイルから、舞台を足す（toshokan.js など） */
+const tasu=(id,h)=>{HON[id]=h;let s=0;h.T.forEach(q=>{q.t0=s;s+=q.s});h.nagasa=s},bu={T,K,Ko,mono,hako,dai,cam,kf,clamp,ease,mix,IRO};
+const TJ={tasu,bu,HON,hiraku,egaku,ookisa,hajime,ruby,hira,sage:0};return TJ})();
