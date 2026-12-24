@@ -49,7 +49,7 @@
 .mori.kobo main .tsuri a{display:flex;flex-direction:column;height:100%;background:#fff;border-radius:18px;overflow:hidden;text-decoration:none;box-shadow:0 26px 44px -30px #6b4a1c99,0 0 0 1px #6b4a1c14}
 .e{display:block;position:relative;overflow:hidden;aspect-ratio:16/10;background:#f1e6cb}
 .mori .e>img,.mori .e>video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.tsuri h3{margin:20px 20px 0!important}.tsuri p{margin:8px 20px 0!important;font-size:14.5px;line-height:1.9}
+.tsuri .e{aspect-ratio:16/9}.tsuri h3{margin:20px 20px 0!important}.tsuri p{margin:8px 20px 0!important;font-size:14.5px;line-height:1.9}
 .mori .ne{font:500 27px/1.3 var(--min)!important;letter-spacing:.01em;font-feature-settings:"lnum"}.ne small{font:400 13px var(--kaku);letter-spacing:.05em;white-space:nowrap}.ne small i{font-style:normal}.ne .mitsu{display:inline-block;line-height:1.7;padding:7px 0 0}
 .tsuri .ne{margin-top:auto!important;padding-top:16px}
 .iku{margin:10px 20px 18px;font-size:14px;color:#8a4f16}.tsuri a:hover .iku{text-decoration:underline;text-underline-offset:.4em}
@@ -91,7 +91,7 @@
 .mori .shina{list-style:none;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:22px;margin:26px var(--yoko) 0}
 .shina li{display:flex;flex-direction:column;scroll-margin-top:110px}.shina .e{border-radius:18px;aspect-ratio:1/.8}.mori #seasons .e img{object-position:50% 78%}.shina h3{margin-top:18px!important}.shina p{font-size:14.5px;line-height:1.9;margin-top:6px!important}.shina .ne{margin-top:auto!important;padding-top:12px}
 .mori.kobo .buy{display:flex;flex-wrap:wrap;margin-top:2px;gap:0 20px;font-size:14px}
-.mada .e{background:#bfe3b4;display:flex}.mada .tachi{flex:1;height:100%;margin:0 -4%}.mori.kobo .junbi{align-self:flex-start;margin:9px 0 7px!important;padding:0 14px;border-radius:15px;background:#23261f12;font-size:13px;line-height:30px}
+.mori.kobo .junbi{align-self:flex-start;margin:9px 0 7px!important;padding:0 14px;border-radius:15px;background:#23261f12;font-size:13px;line-height:30px}
 /* ── なかまたち：十二の色 */
 .nakama2{padding-top:0}.nakama2 .kabe{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));margin-top:clamp(36px,3.6vw,56px)}
 .iro{position:relative;display:block;aspect-ratio:1;overflow:hidden;outline-offset:-6px}.mori.kobo main .iro{color:#fffaf0;text-decoration:none}
@@ -126,7 +126,7 @@
  .kobo .tana .niwa{--t:clamp(110px,31vw,170px);--g:16px;margin-bottom:calc(-16px - 3.4vw)}
  .mori .tsuri{gap:0 12px;margin-inline:16px}.tsuri li{padding-top:26px}.tsuri li::before,.tsuri li::after{top:-3.2vw;bottom:calc(100% - 30px);width:3px}
  .mori.kobo main .tsuri a{border-radius:15px;height:100%}.tsuri li:nth-child(n+3)::before,.tsuri li:nth-child(n+3)::after{top:-2px}
- .tsuri .e{aspect-ratio:16/11}.mori.kobo .tsuri h3{margin:13px 13px 0!important;font-size:16px;line-height:1.5}.tsuri p{margin:5px 13px 0!important;font-size:13px;line-height:1.75}.mori .ne{font-size:22px!important}.ne small{font-size:12px;letter-spacing:.02em}.tsuri .ne small i{display:inline-block;width:.25em;overflow:hidden;color:#0000;vertical-align:bottom}.mori .mitsu{white-space:normal;word-break:keep-all;overflow-wrap:anywhere}.mori :is(.tsuri,.shina,.dandori) p{text-wrap:wrap}.tsuri .iku{margin:6px 13px 13px;font-size:13px}
+ .mori.kobo .tsuri h3{margin:13px 13px 0!important;font-size:16px;line-height:1.5}.tsuri p{margin:5px 13px 0!important;font-size:13px;line-height:1.75}.mori .ne{font-size:22px!important}.ne small{font-size:12px;letter-spacing:.02em}.tsuri .ne small i{display:inline-block;width:.25em;overflow:hidden;color:#0000;vertical-align:bottom}.mori .mitsu{white-space:normal;word-break:keep-all;overflow-wrap:anywhere}.mori :is(.tsuri,.shina,.dandori) p{text-wrap:wrap}.tsuri .iku{margin:6px 13px 13px;font-size:13px}
  .hoka{margin-top:26px;font-size:14.5px}
  /* ホームページ制作 */
  .futa{margin:0;display:flex;flex-direction:column;align-items:stretch}.setsumei{order:-1;display:contents}.setsumei>*{margin-inline:var(--yoko)!important}.mori.kobo .setsumei h2{order:0;font-size:min(30px,7.4vw)}.setsumei>p{order:1;font-size:15px;line-height:1.95}

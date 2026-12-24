@@ -62,7 +62,7 @@ const oki=(k,x,z,s,ry=0,rz=0,y=0)=>{const i=RT.idx[k];return[[k,kake(gyo(x,y,z,0
 const kf=(u,...a)=>{for(let i=1;i<a.length;i++)if(u<=a[i][0]){const[p,q]=a[i-1],[r,s]=a[i],e=(u-p)/(r-p);return q+(s-q)*e*e*(3-2*e)}return a[a.length-1][1]};
 const OKISA={mayu:.80,yuzu:.76,zakuro:.72};
 /* 頭の上にのせて運ぶもの：[形, 大きさ]。SE＝頭のてっぺんの高さ */
-const NIMOTSU=[['d_crate',1.05],['d_logs',.62],['d_flowery',.7],['s_maple',.5],['d_ball',.7]],SE={tsugi:28,gen:26,shizuku:28,toki:28,konomi:28,uro:33,nae:24,fushi:27,tane:20};
+const NIMOTSU=[['d_crate',1.05],['d_logs',.62],['d_flowery',.7],['s_maple',.5],['d_ball',.7]],SE={tsugi:23,gen:21.9,shizuku:23,toki:24.8,konomi:23,uro:27.5,nae:19.9,fushi:22.9,tane:15.5};
 const noseru=(k,[n,s])=>{const i=RT.idx[n];return['up',n,kake(gyo(0,SE[k],.5,0,0,0,s),[1,0,0,-i[2]-i[5]/2,0,1,0,-i[3],0,0,1,-i[4]-i[7]/2])]};
 const EN=document.documentElement.lang==='en';
 /* 小人の体：部品ごとの付け根と、動きの角度（町の machi.js と同じ） */

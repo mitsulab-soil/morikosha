@@ -42,7 +42,7 @@
 .tj-tate video{width:100%;aspect-ratio:9/16;border-radius:20px;display:block;background:#f1e6cb}
 .tj-tsukau{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}.tj-tsukau>div{background:#fff;border-radius:18px;box-shadow:0 26px 44px -30px #6b4a1c99,0 0 0 1px #6b4a1c14;padding:24px 24px 20px}
 .mk-shell .tj-tsukau h3{font-size:18px!important;margin:0 0 8px;line-height:1.7}.mk-shell .tj-tsukau p{margin:0;font-size:15px;line-height:1.95}
-.tj-shutten{font-size:14px;line-height:2;padding-left:1.2em}.tj-shutten a{overflow-wrap:anywhere}
+.tj-shutten{font-size:14px;line-height:2;padding-left:0;list-style:none}.tj-shutten a{overflow-wrap:anywhere}
 .tj-hero-e{border-radius:18px;width:100%;height:auto;display:block}
 @media(max-width:1000px){.tj-gamen{grid-template-columns:1fr}.tj-list{grid-template-columns:repeat(2,minmax(0,1fr))}.tj-video,.tj-tsukau{grid-template-columns:1fr}}
 @media(max-width:640px){.tj-butai{margin-inline:-4px;border-radius:16px}.tj-e-waku{aspect-ratio:4/3.3}.tj-list{grid-template-columns:1fr}.tj-ji{padding:14px 14px;gap:12px;min-height:150px}.tj-ji>i{font-size:19px;width:40px;height:40px;line-height:40px}.mk-shell #tejun .tj-ji p{font-size:18.5px!important}.tj-ji small{font-size:14px}.tj-sousa{padding:12px;gap:8px}#tejun .tj-play{flex:1}#tejun .tj-toggle{flex:1 1 100%}.tj-erabu,.tj-go{width:100%}#tejun .tj-erabu button{flex:1 1 100%}#tejun .tj-go button{flex:1}.tj-kazu{right:12px;top:12px}.tj-tate{grid-template-columns:1fr;gap:24px}.tj-tate video{max-width:250px;margin:auto}}

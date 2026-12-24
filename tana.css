@@ -72,6 +72,7 @@ html:has(.tana){background:#fffaf0}
 /* 深緑の帯 */
 .mk-section.obi{margin-block:calc(var(--ma)*.5);padding-block:var(--ma);background:var(--midori);color:#fffaf0;--sen:#fffaf040;--sen2:#fffaf080}
 .obi .mk-price{font-size:clamp(76px,8.6vw,132px);line-height:1;margin:22px 0 18px -.03em;white-space:nowrap}.obi .mk-price small{font-size:16px;margin-left:.4em}
+@media(max-width:1080px){.obi .mk-price small{display:block;margin:12px 0 0 .3em}}
 .obi .mk-list:first-child{margin-top:0}.obi .mk-note{margin-top:20px;color:inherit}
 .mk-keireki{margin-top:40px;padding-top:26px;border-top:1px solid var(--sen)}.mk-keireki p{margin:8px 0 4px;font-size:15px}
 /* 札 */
@@ -280,7 +281,7 @@ html[lang=en] .hiroi>div:first-child>h1{font-size:clamp(42px,4.8vw,78px)}html[la
  /* 進め方：左に絵、右に文 */
  .mk-steps,.mk-steps.yon{grid-template-columns:minmax(0,1fr);gap:12px}
  .mk-steps article{display:grid;grid-template-columns:112px minmax(0,1fr);align-content:center;min-height:148px;padding:0}.mk-steps .tachi{grid-row:1/9;height:auto;min-height:148px}
- .mk-steps article>:not(.tachi,span){grid-column:2;margin:0 16px 0 18px}.mk-steps article>h3{padding-top:16px;font-size:19px;word-break:keep-all;overflow-wrap:anywhere}.mk-steps article>p{padding:4px 0 16px;line-height:1.85}.mk-steps article>p:not(:last-child){padding-bottom:0}.mk-steps article>.mk-text-link{margin-bottom:8px}
+ .mk-steps article>:not(.tachi,span){grid-column:2;margin:0 16px 0 18px}.mk-steps article>h3{padding-top:16px;font-size:min(19px,4.9vw);word-break:keep-all;overflow-wrap:anywhere}.mk-steps article>p{padding:4px 0 16px;line-height:1.85}.mk-steps article>p:not(:last-child){padding-bottom:0}.mk-steps article>.mk-text-link{margin-bottom:8px}
  .mk-steps article>span{left:9px;top:9px;width:30px;height:30px;font-size:15px;line-height:30px}
  .mk-hanashi:not(.tate){grid-template-columns:112px minmax(0,1fr);gap:0 18px;padding:0 18px 14px 0}.mk-hanashi:not(.tate) .tachi{min-height:150px}.mk-hanashi:not(.tate)>div{padding:20px 0 0}.mk-hanashi:not(.tate)>div:last-child{grid-column:1/-1;padding:10px 0 4px 18px}.mk-hanashi .mk-button{width:100%;padding-inline:12px}
  .mk-faq{gap:16px}.mk-faq-dai{position:relative}.mk-faq-dai .tachi{position:absolute;right:-8px;bottom:-26px;width:128px;height:128px;margin:0}.mk-faq summary{padding:16px 20px;text-wrap:balance}.mk-faq details p{padding:0 20px 20px}
@@ -300,5 +301,7 @@ html[lang=en] .hiroi>div:first-child>h1{font-size:clamp(42px,4.8vw,78px)}html[la
  .rei{padding:var(--ma) var(--yoko) 40px}.rei dl>div{grid-template-columns:minmax(0,1fr)}.rei dt{font-size:14px}.rei .map p{padding:12px 14px 13px;font-size:14px;word-break:auto-phrase}.rei .map p:nth-child(-n+2){font-size:14px}.rei .fr{height:520px;border-width:8px}
  .tana .talk-bar{background:#fffaf0}
 }
+@supports not (word-break:auto-phrase){@media(max-width:700px){.mk-section:not(.moshimo) .mk-steps article>p{text-wrap:wrap}}}
+@media(max-width:700px){.mo-annai~.niwa .fuki{display:none}}
 @media(max-width:960px){.tana .studio-head nav.open{background:#fffaf0;box-shadow:0 16px 20px #23261f14}.tana .studio-head nav.open a{border-color:#23261f1f}}
 @media(prefers-reduced-motion:reduce){.tana *,.tana ::before,.tana ::after{animation:none!important;transition:none!important}}
