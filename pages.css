@@ -78,3 +78,5 @@ html[lang=en] .info dl div{grid-template-columns:8em minmax(0,1fr)!important}
 @media(hover:hover){.mo-fuda>a:hover img{transform:translateY(-6px)}}
 @media(min-width:1000px){.mk-steps.yon{grid-template-columns:repeat(4,minmax(0,1fr))!important}}
 @media(max-width:700px){.mo-narabi{grid-template-columns:1fr;gap:26px}.mo-annai .tachi{flex-basis:104px;height:124px;margin-left:-10px}.mo-fuki{padding:14px 18px 15px;margin-bottom:22px}}
+.mo-fuda video{width:100%;height:auto;aspect-ratio:16/10;object-fit:cover;border-radius:16px;display:block;background:#dfe5de}.mo-tome{display:flex;justify-content:flex-end;margin-top:20px}.mo-tomeru{min-height:44px;border:0;background:none;color:inherit;font:400 14px/1 var(--sans,inherit);text-decoration:underline;text-underline-offset:.4em;cursor:pointer;padding:0}
+@media(hover:hover){.mo-fuda video{transition:transform .5s cubic-bezier(.2,.7,.2,1)}.mo-fuda>a:hover video{transform:translateY(-6px)}}

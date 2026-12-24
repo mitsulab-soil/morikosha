@@ -10,4 +10,5 @@ if(location.pathname.endsWith('/')||location.pathname.endsWith('index.html')){co
 })();
 
 (()=>{const stage=document.querySelector('.mk-showcase');if(!stage)return;const orbit=document.createElement('div');orbit.className='mk-art-orbit';orbit.setAttribute('aria-hidden','true');for(let i=0;i<3;i++){const ring=document.createElement('i');ring.className='mk-art-ring';orbit.append(ring)}stage.prepend(orbit);})();
-
+/* 見本の札の動画：見えている間だけ流す。釦で止められる */
+(()=>{const V=new Map,b=document.querySelector('.mo-tomeru'),en=document.documentElement.lang==='en';let tm=matchMedia('(prefers-reduced-motion: reduce)').matches;const f=()=>{V.forEach((on,v)=>{if(on&&!tm&&!document.hidden){if(!v.src)v.src=v.dataset.src;v.play().catch(()=>{})}else v.pause()});if(b){b.textContent=en?(tm?'Play the films':'Pause the films'):tm?'動画を動かす':'動画を止める';b.setAttribute('aria-pressed',tm)}},io=new IntersectionObserver(es=>{es.forEach(e=>V.set(e.target,e.isIntersecting));f()},{threshold:.25});document.querySelectorAll('.mo-v').forEach(v=>io.observe(v));if(b)b.onclick=()=>{tm=!tm;f()};document.addEventListener('visibilitychange',f)})();
