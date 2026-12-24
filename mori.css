@@ -42,7 +42,7 @@
 .desk,.hon{position:relative;background:#1b231e;color:#fffaf0}
 .screen{position:absolute;left:0;top:0;width:1760px;height:1156px;transform-origin:0 0;visibility:hidden;background:#000;overflow:hidden}
 .mori .screen img{width:1760px;height:1156px;max-width:none;filter:brightness(.93)}
-.screen img.mae{position:absolute;inset:0;animation:kie .7s forwards}@keyframes kie{to{opacity:0}}
+.mori .screen :is(img,video){object-fit:cover;object-position:top}.mori .screen video{position:absolute;inset:0;width:1760px;height:1156px;filter:brightness(.93);opacity:0}.mori .screen video.ugoku{opacity:1}.mori .screen .mae{position:absolute;inset:0;opacity:1;animation:kie .7s forwards}@keyframes kie{to{opacity:0}}
 .screen::after{content:"";position:absolute;inset:0;background:linear-gradient(112deg,#ffe3bf2e 0,#fff0 38%,#fff0 72%,#dcecff17);pointer-events:none}
 .desk .tune{position:absolute;left:0;top:0;bottom:0;width:44%;padding:0 4vw 0 7vw;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;background:linear-gradient(90deg,#0c1511f2 0,#0c1511cc 55%,#0c151100)}
 .tune>p{margin-top:16px!important}

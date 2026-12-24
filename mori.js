@@ -50,11 +50,12 @@ function screen(){const q=QUAD[innerWidth<=innerHeight?'sp':'pc'];if(!q)return;c
  const x1=b[0]-c[0],x2=d[0]-c[0],x3=a[0]-b[0]+c[0]-d[0],y1=b[1]-c[1],y2=d[1]-c[1],y3=a[1]-b[1]+c[1]-d[1],D=x1*y2-x2*y1,g=(x3*y2-x2*y3)/D,k=(x1*y3-x3*y1)/D;
  const m=[(b[0]-a[0]+g*b[0])/W,(b[1]-a[1]+g*b[1])/W,0,g/W,(d[0]-a[0]+k*d[0])/H,(d[1]-a[1]+k*d[1])/H,0,k/H,0,0,1,0,a[0],a[1],0,1];sc.style.transform=`matrix3d(${m.join()})`;sc.style.visibility='visible'}
 new ResizeObserver(screen).observe(desk);
-const bt=$$('.moods button'),mood=$('#mood'),proof=$('.proof');let st=2;
+let kaeru;const bt=$$('.moods button'),mood=$('#mood'),proof=$('.proof');let st=2;
 const MO=[['ayumu','shokudo-6','もしも、お店まで一緒に歩けたら。'],['tsumu','jinja-7','もしも、読むほどに、お社が建っていったら。'],['machi','fudosan-8','もしも、町ごと案内できたら。'],['doboku','doboku-3d','もしも、進むほど、道がのびていったら。'],['kenchiku','kenchiku-3d','もしも、五十年先の暮らしまで見えたら。'],['kosho','kosho-3d','もしも、本をひらくと、町がとびだしたら。']];
 function pick(){const[k,p,m]=MO[st],l=bt[st].getAttribute('aria-label'),im=$('img',sc),src=`assets/moshi-${k}.webp`,n=st;
  bt.forEach((b,i)=>b.setAttribute('aria-pressed',i===st));mood.innerHTML=`${m}<br>${l.replace('　','　／　')}`;proof.href=sc.href=`preview/${p}.html`;
- const pre=new Image;pre.onload=()=>{if(n!==st)return;const old=im.cloneNode();old.className='mae';old.alt='';old.onanimationend=()=>old.remove();if(!still)sc.append(old);im.src=src;im.alt=l};pre.src=src}
+ const pre=new Image;pre.onload=()=>{if(n!==st)return;const ov=$('video:not(.mae)',sc),nv=ov.cloneNode(),old=ov.classList.contains('ugoku')?ov:im.cloneNode();nv.className='';nv.removeAttribute('src');nv.dataset.pc=nv.dataset.sp=`assets/moshi-${k}.mp4`;if(old!==ov){ov.pause();ov.remove()}
+  im.src=src;im.alt=l;im.after(nv);if(still)old.remove();else{old.className='mae';old.alt='';old.onanimationend=()=>old.remove();sc.append(old)}kaeru(ov,nv)};pre.src=src}
 bt.forEach((b,i)=>b.onclick=()=>{st=i;pick()});
 
 // 図鑑：表紙を選ぶと、その本の案内係が出てくる
@@ -70,6 +71,6 @@ if(['#legal','#pp'].includes(location.hash)){$('#legal-details').open=true;$(loc
 /* 働く町：見えているあいだだけ動かす */
 {const V=new Map,B=$$('.tomeru');let tm=still;const f=()=>{for(const[v,on]of V){if(on&&!tm&&!document.hidden){if(v.dataset.pc&&!v.src)v.src=tate?v.dataset.sp:v.dataset.pc;v.play().then(()=>v.classList.add('ugoku')).catch(()=>{})}else v.pause()}
 B.forEach(b=>{b.textContent=tm?'動画を動かす':'動画を止める';b.setAttribute('aria-pressed',tm)})};const io=new IntersectionObserver(es=>{es.forEach(e=>V.set(e.target,e.isIntersecting));f()},{rootMargin:'120px'});
-$$('.mado video,.shita-e video,.narabi video').forEach(v=>{V.set(v,false);io.observe(v)});B.forEach(b=>b.onclick=()=>{tm=!tm;f()});document.addEventListener('visibilitychange',f);f()}
+$$('.mado video,.screen video,.shita-e video,.narabi video').forEach(v=>{V.set(v,false);io.observe(v)});kaeru=(a,b)=>{V.delete(a);io.unobserve(a);V.set(b,false);io.observe(b)};B.forEach(b=>b.onclick=()=>{tm=!tm;f()});document.addEventListener('visibilitychange',f);f()}
 load();size();read();
 })();
