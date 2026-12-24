@@ -50,3 +50,14 @@
 @media(max-width:640px){.tj-ue{gap:8px;margin-bottom:12px}.tj-erabu{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}#tejun .tj-erabu button{padding:6px 4px;font-size:13px;border-radius:16px;word-break:auto-phrase}#tejun .tj-toggle{flex:1 1 40%;padding:0 6px;font-size:13px;gap:6px}.tj-ji{min-height:132px}}
 /* スマホ：言葉の途中で折らない（iPhone には auto-phrase が無い。2026-12-24） */
 @media(max-width:640px){#tejun .tj-list button{grid-template-columns:84px 1fr;gap:10px}.tj-list img{width:84px;height:47px}#tejun .tj-toggle::before{flex:none}#tejun .tj-sousa .tj-toggle{font-size:13.5px;line-height:1.4;word-break:keep-all;padding:0 8px;gap:6px}.tj-ji p,.tj-list b{word-break:keep-all;overflow-wrap:anywhere;text-wrap:wrap}}
+/* 子ども向けの施設案内（shisetsu.html。2026-12-24） */
+.mk-shell #tejun .tj-koko{margin:0;align-self:center;font:500 15px/1.8 var(--maru)!important;color:#4d5d53}
+.tj-hari{display:grid;grid-template-columns:minmax(0,430px) minmax(0,1fr);gap:72px;align-items:center}
+.tj-kami{display:block;border-radius:6px;transform:rotate(-1.6deg);box-shadow:0 22px 50px #2a3b312e;transition:transform .4s}.tj-kami:hover{transform:rotate(0)}.tj-kami img{display:block;width:100%;height:auto;border-radius:6px}
+.mk-shell .tj-hari h2{font-size:clamp(28px,3.1vw,46px)!important;line-height:1.5}.tj-hari p{max-width:33em}.tj-hari .mk-button{margin-top:18px}
+.tj-video.ni{grid-template-columns:repeat(2,minmax(0,1fr))}
+.tj-tsukau>div>img{display:block;width:calc(100% + 48px);max-width:none;margin:-24px -24px 20px;height:auto;aspect-ratio:16/9;object-fit:cover;border-radius:16px 16px 0 0}
+.tj-tsukau a{display:inline-block;padding:8px 0;text-underline-offset:4px}
+@media(max-width:1000px){.tj-video.ni{grid-template-columns:1fr}.tj-hari{gap:40px;grid-template-columns:minmax(0,340px) minmax(0,1fr)}}
+@media(max-width:640px){.tj-hari{grid-template-columns:1fr;gap:32px}.tj-kami{max-width:300px;margin-inline:auto}.mk-shell #tejun .tj-koko{display:none!important}}
+@media(prefers-reduced-motion:reduce){.tj-kami{transition:none}}
