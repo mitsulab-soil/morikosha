@@ -37,8 +37,8 @@ class Butai{
   el.addEventListener('click',e=>{if(e.target.closest('a,button'))return;const a=this.dare(e);if(a){if(still||yasumi())a.iu(pick(a.kotoba),3000,1);else a.osu()}})}
  /* 指した所に、だれがいるか */
  dare(e){const r=this.cv.getBoundingClientRect(),x=(e.clientX-r.left)/this.u-this.WU/2,h=(r.bottom-e.clientY)/this.u+this.V0;let b=null,m=e.pointerType==='touch'?15:11;for(const a of this.A){if(a.m===1)continue;const d=hypot(x-a.x,(h-(a.z+ATAMA[a.k]*.5*a.s)*CT-a.y*ST)*.8);if(d<m){m=d;b=a}}return b}
- kumu(){const k=tate.matches;if(this.A&&this.k===k)return;this.k=k;this.A=[];this.Y={};this.E=[];this.kami=[];this.t=0;this.F.forEach(f=>f.e.remove());this.F=[];this.o.kumu(this,k)}
- size(){this.kumu();this.w=this.cv.clientWidth;this.h=this.cv.clientHeight;this.u=this.w/this.WU}
+ kumu(){const k=tate.matches;if(this.A&&this.k===k)return;this.k=k;this.haba=null;this.A=[];this.Y={};this.E=[];this.kami=[];this.t=0;this.F.forEach(f=>f.e.remove());this.F=[];this.o.kumu(this,k)}
+ size(){this.kumu();this.w=this.cv.clientWidth;this.h=this.cv.clientHeight;if(this.haba)this.WU=this.haba(this.w);this.u=this.w/this.WU}
  start(){if(!this.on){this.on=true;this.size();for(let i=0;i<20;i++)this.step(.05)}}
  step(dt){this.t+=dt;for(const a of this.A)a.step(dt);if(this.nichi)this.nichi(dt);
   for(const p of this.kami){p.t+=dt;p.vz=max(-26,p.vz-60*dt);p.x+=(p.vx+9*sin(p.t*3+p.r))*dt;p.z+=p.vz*dt;p.r+=dt*p.w}if(this.kami.length&&this.kami[0].t>5)this.kami=[];
@@ -117,7 +117,7 @@ const KOUBOU={
 const K=EN?{yo:['Heave…','…ho!'],otto:'Whoa, whoa.',todo:'I can’t reach!',orosu:'Coming down!',sei:'One, two—'}:{yo:['よいしょ。','ふんっ。'],otto:'おっとっと。',todo:'……とどかない！',orosu:'おろしまーす。',sei:'せーのっ。'};
 const MOCHI={
  kumu(b,sp){const el=b.el,gk=el.querySelector('.gaku'),sm=el.querySelector('.sumaho');b.el.classList.add('ikiru');
-  if(sp){Object.assign(b,{WU:132,V0:-13,s:.92});b.HU=0;const Z=25.4*b.s,put=(k,x,o={})=>new Yaku(b,k,x,o.y||-3,0,o.f||function*(a){for(;;){yield*suru(a,'mochiage',3+R()*3,o.yaw||0);if(R()<.4)a.iu(pick(K.yo),1300)}},{naosu:1,act:'mochiage',muki:o.yaw||0,...o});
+  if(sp){Object.assign(b,{WU:132,V0:-13,s:.92,haba:w=>w*79.2/min(w*.6,280)});b.HU=0;const Z=25.4*b.s,put=(k,x,o={})=>new Yaku(b,k,x,o.y||-3,0,o.f||function*(a){for(;;){yield*suru(a,'mochiage',3+R()*3,o.yaw||0);if(R()<.4)a.iu(pick(K.yo),1300)}},{naosu:1,act:'mochiage',muki:o.yaw||0,...o});
    put('gen',-20,{yaw:.18});put('konomi',2,{yaw:0,y:-1});put('tsugi',23,{yaw:-.18});
    new Yaku(b,'tane',44,-7,0,function*(a){for(;;){yield*suru(a,'tobu',1.05,-.9);if(R()<.3)a.iu(K.todo,1500);yield*suru(a,'tatsu',.4+R(),-.9)}},{muki:-.9});
    new Yaku(b,'yuzu',-47,-8,0,function*(a){for(;;){yield*suru(a,'suwaru',4+R()*3,.9);yield*suru(a,'tefuri',1.4,.5)}},{muki:.9,suwari:1});
@@ -130,7 +130,7 @@ const MOCHI={
   new Yaku(b,'mayu',-68,-15,0,function*(a){for(;;){yield*iku(a,-20-R()*20,-16,{v:9});yield*suru(a,'suwaru',2+R()*2,0);yield*iku(a,-104,-16,{v:9});yield*suru(a,'tatsu',1+R()*2,0)}},{});
   /* th＝傾き、za＝額縁の下の高さ */
   let za=TE,vz=0,th=0,vt=0,mt=0,t=0,otto=5,seq=null;const ue=()=>za+F*2+H,tori=new Yaku(b,'zakuro',60,0,ue(),function*(a){let d=-1;for(;;){yield*suru(a,'tatsu',.8+R()*2,(R()-.5));if(R()<.25)a.iu(J.chi,1000);const n=2+(R()*4|0);for(let i=0;i<n;i++){const x0=a.x;if(abs(a.x+d*13)>94)d=-d;a.muki=kao(d,-.2);a.act='tobu';a.tm=0;let q=0;a.tonde=1;while(q<.3){q+=yield;const u=min(1,q/.3);a.x=x0+d*13*u;a.hh=6*4*u*(1-u)}a.hh=0}d=R()<.4?-d:d}},{});tori.hh=0;
-  b.kaeru=fn=>{seq=(function*(){pick(ko).iu(K.orosu,900,1);for(const a of ko)a.waru(function*(a){yield*suru(a,'tatsu',.95,a.muki);});vz=-10;while(za>.4)yield;fn();yield*matsu(.42);pick(ko).iu(K.sei,900,1);yield*matsu(.2);while(za<TE-.5)yield})();seq.next()};
+  b.kaeru=fn=>{if(still||yasumi())return fn();seq=(function*(){pick(ko).iu(K.orosu,900,1);for(const a of ko)a.waru(function*(a){yield*suru(a,'tatsu',.95,a.muki);});vz=-10;while(za>.4)yield;fn();yield*matsu(.42);pick(ko).iu(K.sei,900,1);yield*matsu(.2);while(za<TE-.5)yield})();seq.next()};
   b.nichi=dt=>{t+=dt;otto-=dt;if(otto<0&&!seq){otto=6+R()*6;const a=pick(ko);mt=(a.x<0?1:-1)*(.018+R()*.012);a.iu(K.otto,1500);setTimeout(()=>mt=0,700)}
    if(seq&&seq.next(dt).done)seq=null;const oru=seq&&ko[0].act==='tatsu',m=oru?0:TE+.35*sin(t*2.3);if(oru){vz-=150*dt;za+=vz*dt;if(za<0){za=0;if(vz<-40)for(const a of b.A)a.qv+=1.2;vz*=-.22}}else{vz+=((m-za)*120-vz*15)*dt;za+=vz*dt}
    const g=mt+.004*sin(t*1.1)+.003*sin(t*2.7);vt+=((oru?0:g-th)*70-(oru?th*90:0)-vt*9)*dt;th+=vt*dt;
