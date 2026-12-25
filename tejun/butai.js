@@ -17,11 +17,11 @@ const hako=f=>{const k=new K;f(k);const g=new T.Group;g.add(k.mesh());return g};
 /* ── なかま。腰から上がひとまとまりに曲がる */
 const NUKI={tane:(x,y)=>x<=-5&&y<=7,nae:(x,y)=>x<=-5&&y<=9};/* 頭の側に残る、持ちもの（絵本・花）の升目 */
 const SC=.66,KS={mayu:.74,yuzu:.7,zakuro:.66};
-class Ko{constructor(k,kara=1){const d=NK[k];this.d=d;this.kind=d.kind;const g=this.root=new T.Group,mid=this.mid=new T.Group,up=this.up=new T.Group,P=this.P={};this.sc=SC*(KS[k]||1);g.scale.setScalar(this.sc);g.add(mid);mid.add(up);let pv;
+class Ko{constructor(k,kara=1,nu=NUKI[k]){const d=NK[k];this.d=d;this.kind=d.kind;const g=this.root=new T.Group,mid=this.mid=new T.Group,up=this.up=new T.Group,P=this.P={};this.sc=SC*(KS[k]||1);g.scale.setScalar(this.sc);g.add(mid);mid.add(up);let pv;
   if(d.kind==='hito'){const L=d.L,h=d.hy;this.L=L;pv={legL:[-1,L,.5],legR:[2,L,.5],armL:[-4,h-1,.5],armR:[5,h-1,.5],body:[.5,L,.5],head:[.5,h,.5]};up.position.y=L}
   else if(d.kind==='yotsu'){const b=k==='yuzu'?-5.5:-6.5;this.L=0;pv={legFL:[-2.5,3,3.5],legFR:[2.5,3,3.5],legBL:[-2.5,3,b],legBR:[2.5,3,b],body:[0,3,-1],head:[0,d.hy+2,4],tail:[0,7,-9]}}
   else{this.L=0;pv={legL:[-1.5,1,0],legR:[1.5,1,0],wingL:[-5,8,-2],wingR:[5,8,-2],body:[0,1,0],head:[0,7,1]}}
-  for(const n in pv){const[a,b,c]=pv[n],m=kara&&d.kind==='hito'&&n==='armL'?'armR':n,[qa,qb,qc]=pv[m],[,,lx,ly,lz]=IDX['n_'+k+'_'+m],o=new K().add('n_'+k+'_'+m,qa-lx,qb-ly,qc-lz,kara&&n==='head'?NUKI[k]:0).mesh()/* 手ぶら：右腕と同じ形を左にも */,lg=n.startsWith('leg');o.position.set(d.kind==='hito'?a-.5:a,b-(lg?0:this.L),c);o.rotation.order='YZX';(lg?mid:up).add(o);P[n]=o}}
+  for(const n in pv){const[a,b,c]=pv[n],m=kara&&d.kind==='hito'&&n==='armL'?'armR':n,[qa,qb,qc]=pv[m],[,,lx,ly,lz]=IDX['n_'+k+'_'+m],o=new K().add('n_'+k+'_'+m,qa-lx,qb-ly,qc-lz,kara&&n==='head'?nu:0).mesh()/* 手ぶら：右腕と同じ形を左にも */,lg=n.startsWith('leg');o.position.set(d.kind==='hito'?a-.5:a,b-(lg?0:this.L),c);o.rotation.order='YZX';(lg?mid:up).add(o);P[n]=o}if(k==='tane'&&kara){const q=new K().box(-4.66,0,2,-4.5,3.05,5.45,'#f1c49c').mesh();P.head.add(q)}/* 絵本をのけた、ほおのすきまをうめる */}
  te(n,o,y){o.position.set(n==='armR'?1:-1,y,1);this.P[n].add(o);return o}
  ate(S,k){const v=(n,d=0)=>S[k+'.'+n]??d;const r=this.root;r.visible=v('v',1)>.5;r.position.set(v('x'),v('y'),v('z'));r.rotation.y=v('yaw');this.mid.position.y=v('mz');this.mid.rotation.x=v('mr')*D2;this.up.rotation.x=v('lean')*D2;this.up.position.y=this.L+v('uz');for(const n in this.P){this.P[n].rotation.set(v(n+'.x')*D2,v(n+'.z')*D2,-v(n+'.y')*D2);this.P[n].visible=!v(n+'.k')}}}
 /* 動きの書きかた。S に数を書くだけ */
@@ -137,11 +137,11 @@ const scene=new T.Scene,cm=new T.PerspectiveCamera(26,1,5,1600),sun=new T.Direct
 const naka={};/* 組んだ舞台 */
 function kumitate(id){if(naka[id])return naka[id];const h=HON[id],g=new T.Group,o={},ko={};h.tukuru(g,o,ko);for(const k in ko)if(!ko[k].root.parent)g.add(ko[k].root);let s=0;h.T.forEach(q=>{q.t0=s;s+=q.s});h.nagasa=s;return naka[id]={g,o,ko}}
 const hajime=(id,t)=>{const T=HON[id].T;let i=T.length-1;while(i&&t<T[i].t0)i--;return i};
-function egaku(id,t){const N=kumitate(id),h=HON[id];t=clamp(t,0,h.nagasa-.001);if(now!==id){for(const k in naka)scene.remove(naka[k].g);scene.add(N.g);now=id;scene.background=new T.Color(h.bg)}
+function egaku(id,t){const N=kumitate(id),h=HON[id];t=clamp(t,0,h.nagasa-.001);if(now!==id){for(const k in naka)scene.remove(naka[k].g);scene.add(N.g);now=id;scene.background=TJ.toumei?null:new T.Color(h.bg)}
  const i=hajime(id,t),u=t-h.T[i].t0,ev=(i,u)=>{const S={},m={},a={};for(const k in N.ko){a[k]=act(S,k,N.ko[k]);a[k].ko=N.ko[k]}h.T[i].f(u,S,a,m);return[S,m]};
  const[S,m]=ev(i,u);if(i&&u<1.2){const P=ev(i-1,h.T[i-1].s)[0],f=ease(u/.5),c=ease(u/1.2);for(const k of new Set([...Object.keys(S),...Object.keys(P)])){if(/\.[vk]$|mizu\.c$/.test(k))continue;const d=/\.s[xyz]?$/.test(k)?1:0,x=S[k]??d,y=P[k]??d,e=k[0]==='c'&&k[1]==='.'?c:f;if(e<1)S[k]=mix(y,x,e)}}
  for(const k in N.ko)N.ko[k].ate(S,k);
- for(const k in N.o){const o=N.o[k];if(!o.isObject3D)continue;const v=(n,d)=>S[k+'.'+n]??d;if(S[k+'.x']!==undefined||S[k+'.y']!==undefined||S[k+'.z']!==undefined)o.position.set(v('x',o.position.x),v('y',o.position.y),v('z',o.position.z));o.rotation.set(v('rx',o.rotation.x*0),v('ry',0),v('rz',0));if(k==='bin'||k==='label'||k==='cap'||k==='mizu'||k==='hako'){const q=k==='bin'||k==='label'||k==='cap'?BO:1;o.scale.set(v('sx',1)*q,v('sy',1)*q,v('sz',1)*q)}if(S[k+'.v']!==undefined)o.visible=S[k+'.v']>.5}
+ for(const k in N.o){const o=N.o[k];if(!o.isObject3D)continue;const v=(n,d)=>S[k+'.'+n]??d;if(S[k+'.x']!==undefined||S[k+'.y']!==undefined||S[k+'.z']!==undefined)o.position.set(v('x',o.position.x),v('y',o.position.y),v('z',o.position.z));o.rotation.set(v('rx',o.rotation.x*0),v('ry',0),v('rz',0));if(k==='bin'||k==='label'||k==='cap'||k==='mizu'||k==='hako'){const q=k==='bin'||k==='label'||k==='cap'?BO:1;o.scale.set(v('sx',1)*q,v('sy',1)*q,v('sz',1)*q)}else if(S[k+'.s']!==undefined||S[k+'.sy']!==undefined){const q=v('s',1);o.scale.set(q*v('sx',1),q*v('sy',1),q*v('sz',1))}if(S[k+'.v']!==undefined)o.visible=S[k+'.v']>.5;else if(o.userData.kakusu)o.visible=false}
  /* 手に持つ：[物, だれ, 手（armR・armL・ryo＝両手・head）, 傾き, にぎる高さ, 前へ]。tuku＝ボトルに付いているもの */
  N.g.updateMatrixWorld(true);
  const te=(who,h)=>{const P=N.ko[who].P,v=n=>P[n].localToWorld(new T.Vector3(0,n==='head'?1:-5.6,n==='head'?7:1.2));return h==='ryo'?v('armR').add(v('armL')).multiplyScalar(.5):v(h)};
@@ -161,10 +161,11 @@ function egaku(id,t){const N=kumitate(id),h=HON[id];t=clamp(t,0,h.nagasa-.001);i
  if(m.koe)for(const[x,y,z,w,big]of m.koe){if(big)for(let r=0;r<5;r++){const an=(r/4-.5)*1.7,nb=2.2*abs(sin(u*10+r*.5));for(let j=0;j<6;j++){const L=5+nb+j*1.15;tubu(x+w*cos(an)*L,y+sin(an)*L,z,1.4-.13*j,'#ee6a2e')}}else for(let j=0;j<3;j++){const p=(u*.8+j/3)%1;tubu(x+w*(3+7*p),y+.5*sin(p*9+j),z,1.15*(1-p*.4),'#6aa3c8')}}
  if(m.hoshi){const[x,y,z]=m.hoshi;for(let j=0;j<5;j++){const an=u*5+j*1.257;tubu(x+cos(an)*6.5,y+sin(u*7+j)*.8,z+sin(an)*4.5,1.7,j%2?'#ffd54f':'#fff1b8',an)}}
  if(m.hokori){const[x,z,p]=m.hokori;if(p>0&&p<1)for(let j=0;j<16;j++){const an=j/16*6.28;tubu(x+cos(an)*(3+9*p),.8+5*p*(1-p)*rn(j),z+sin(an)*(2+7*p),2.2*(1-p),'#e7d5b0',an)}}
+ /* 舞台ごとの小さな粒：[x,y,z,大きさ,色,傾き] */for(const q of m.tubu||[])tubu(...q);ink.castShadow=!m.kagenashi;
  ink.count=n;ink.instanceMatrix.needsUpdate=true;if(ink.instanceColor)ink.instanceColor.needsUpdate=true;
  const as=cm.aspect,k=as<1.5?1.5/max(as,.5)*(as<1?.8:1):1,d=S['c.d']*1.12*k,ya=S['c.yaw'],p=S['c.p'],y=S['c.y']-(as<1?0:d*TJ.sage);const X=S['c.x']+(as<1?S['c.px']||0:0);/* 縦長の画面だけ横へずらす */cm.position.set(X+sin(ya)*cos(p)*d,y+sin(p)*d,S['c.z']+cos(ya)*cos(p)*d);cm.lookAt(X,y,S['c.z']);rd.render(scene,cm);return i}
 function ookisa(w,h,dpr=1){rd.setPixelRatio(dpr);rd.setSize(w,h,false);cm.aspect=w/h;cm.updateProjectionMatrix()}
-async function hiraku(c,src,o={}){cv=c;rd=new T.WebGLRenderer({canvas:c,antialias:true,powerPreference:'high-performance',preserveDrawingBuffer:!!o.roku});rd.shadowMap.enabled=true;rd.shadowMap.type=T.PCFSoftShadowMap;rd.toneMapping=T.ACESFilmicToneMapping;rd.toneMappingExposure=.95;
+async function hiraku(c,src,o={}){cv=c;TJ.toumei=!!o.toumei;rd=new T.WebGLRenderer({alpha:TJ.toumei,canvas:c,antialias:true,powerPreference:'high-performance',preserveDrawingBuffer:!!o.roku});rd.shadowMap.enabled=true;rd.shadowMap.type=T.PCFSoftShadowMap;rd.toneMapping=T.ACESFilmicToneMapping;rd.toneMappingExposure=.95;
  const b=await(await fetch(src)).arrayBuffer(),n=new DataView(b).getUint32(0,true),J=JSON.parse(new TextDecoder().decode(new Uint8Array(b,4,n)));IDX=J.idx;NK=J.nk;PAL=J.pal.map(c=>new T.Color('#'+c));BODY=new Uint8Array(b,4+n);
  sun.position.set(-70,150,110);sun.castShadow=true;sun.shadow.mapSize.set(2048,2048);Object.assign(sun.shadow.camera,{left:-130,right:130,top:110,bottom:-110,near:20,far:420});sun.shadow.bias=-.0005;sun.shadow.normalBias=.5;sun.shadow.radius=3;scene.add(sun,hemi);
  ink=new T.InstancedMesh(new T.BoxGeometry(1,1,1),new T.MeshStandardMaterial({roughness:.5}),160);ink.frustumCulled=false;ink.castShadow=true;ink.setColorAt(0,new T.Color('#fff'));scene.add(ink)}
@@ -172,4 +173,4 @@ const ruby=s=>s.replace(/\{([^|]+)\|([^}]+)\}/g,'<ruby>$1<rp>（</rp><rt>$2</rt>
 for(const k in HON){let s=0;HON[k].T.forEach(q=>{q.t0=s;s+=q.s});HON[k].nagasa=s}
 /* 別のファイルから、舞台を足す（toshokan.js など） */
 const tasu=(id,h)=>{HON[id]=h;let s=0;h.T.forEach(q=>{q.t0=s;s+=q.s});h.nagasa=s},bu={T,K,Ko,mono,hako,dai,cam,kf,clamp,ease,mix,IRO};
-const TJ={tasu,bu,HON,hiraku,egaku,ookisa,hajime,ruby,hira,sage:0};return TJ})();
+const TJ={tasu,bu,HON,hiraku,egaku,ookisa,hajime,ruby,hira,sage:0,toumei:false};return TJ})();
