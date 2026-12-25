@@ -24,7 +24,7 @@ TJ.tasu('toshokan',{ja:'もりの{図書館|としょかん}の、やくそく',
   g.add(hako(k=>{tana(k,-82,-39.5,40,43,9,4,3);tana(k,-41,-39.5,40,43,9,4,170)}));
   for(const[k,x,y,z,s]of[['bonsai',88,0,-31,.8],['d_ladder',4,0,-34,1.5]]){const m=mono(k,s);m.position.set(x,y,z);g.add(m)}
   /* 返す箱 */
-  o.hako=hako(k=>{k.box(-9,0,-7,9,13,7,'#ef7f3c','#f79a5e').box(-10,13,-8,10,15,8,'#fff1d0','#fffaf0').box(-6.4,15,-3.4,6.4,15.12,3.4,'#5a3a26');k.box(-5.6,2.6,7,-.3,10,7.5,'#fffaf0').box(.3,2.6,7,5.6,10,7.5,'#fffaf0').box(-.3,2.2,7,.3,9.6,7.6,'#c65f22');for(const y of[4.4,6.2,8])k.box(-4.8,y,7.5,-1.2,y+.7,7.62,'#ef7f3c').box(1.2,y,7.5,4.8,y+.7,7.62,'#ef7f3c')});o.hako.position.set(30,0,14);
+  o.hako=hako(k=>{k.box(-7.6,0,-5,7.6,3.2,5,'#ef7f3c','#f79a5e').box(-8.4,3.2,-5.8,8.4,4.1,5.8,'#fff1d0','#fffaf0').box(-7,4.1,-2.4,7,4.2,2.6,'#5a3a26');k.box(-3.2,.6,5,-.2,2.8,5.4,'#fffaf0').box(.2,.6,5,3.2,2.8,5.4,'#fffaf0').box(-.2,.5,5,.2,2.7,5.5,'#c65f22');for(const y of[1.1,1.9])k.box(-2.7,y,5.4,-.8,y+.35,5.5,'#ef7f3c').box(.8,y,5.4,2.7,y+.35,5.5,'#ef7f3c')});o.hako.position.set(30,0,14);
   const B='#5f9fd0',G='#4fa87a',W='#fff1d0';o.tobu=hon(8.6,7.4,B,W,.66);o.tobuN=hon(8.6,7.4,G,W,.66);o.hate=hako(k=>ji(k,HATE,-3,5,0,1.2,'#e4573d',1.2));for(let i=0;i<3;i++)o['z'+i]=hako(k=>ji(k,ZZ,-1.1-i*.2,1.1,0,.44+i*.1,'#ffffff',.5));
   for(const k of['hako','tobu','tobuN','hate','z0','z1','z2'])g.add(o[k]);
   for(const k of['nae','tane','toki','zakuro','mayu'])ko[k]=new Ko(k);
@@ -38,29 +38,20 @@ TJ.tasu('toshokan',{ja:'もりの{図書館|としょかん}の、やくそく',
    if(t<1.9){const h=kf(t,[.2,0],[.9,1],[1.5,1],[1.9,.5]);N.at(-26,-25,PI*.86).iki(t).r('armL',-150*h,0,10).r('armR',-150*h,0,-10).r('head',-14*h)}else{N.iku(q,0,1.5,-26,-25,-24,5,.2);motsu(N,h);N.r('head',t>4.6?6:2,8*kf(t,[4.6,0],[5,1]))}
    if(t>1.25)t<1.9?te2(S,'honN',0,kf(t,[1.25,11],[1.9,3.4]),7.2):honN(S,h);
    const T=a.tane,w=sin(t*2.6);T.at(-2+3*w,8,-.18+.16*w).aruku(3*w,.7);motsu(T,h);S['tane.lean']=-9+4*sin(t*2.6+1);honT(S,h,.05*w)}},
- {s:8.5,k:.36,ja:'はしると、ころぶよ。ゆっくり あるこう。',en:'Running makes you tumble. Let’s walk.',
-  f(t,S,a,m){cam(S,2,11.5,24,76,.06,.2);itsumo(t,S,a);const T=a.tane,N=a.nae;
-   if(t<5.6){const u=clamp((t-.1)/1.8),x=t<1.9?mix(74,13,u):mix(13,3,ease((t-1.9)/.5)),bo=t>3?max(0,sin((t-3)*9))*exp(-(t-3)*5):0;T.at(x,31,kf(t,[3.9,-PI/2],[4.5,-.35]));
-    if(t<1.95)T.aruku(74-x,1.45).lean(12).r('armL',-160).r('armR',-160);
-    else{S['tane.mr']=kf(t,[1.9,0],[2.25,70],[2.4,86],[2.55,78],[2.7,86],[3.9,86],[4.5,0]);S['tane.mz']=kf(t,[1.9,0],[2.1,6],[2.36,1.4],[2.5,2.4],[2.7,1.4],[3.9,1.4],[4.5,0])-bo;const h=kf(t,[1.9,1],[3.9,1],[4.4,0]);T.r('armL',-168*h,-10*h).r('armR',-168*h,10*h).r('legL',20*h*abs(sin(t*4))).r('legR',-14*h).r('head',-20*h,0,t>4.4&&t<5.1?26*sin((t-4.4)*18):0);if(t>5.05)T.lean(kf(t,[5.05,0],[5.35,34],[5.6,0])).r('armL',-60).r('armR',-60)}
-    if(t<1.95)te2(S,'honT',0,15.4,1,0,.12*sin(t*20),PI/2);
-    else if(t<5.4){const v=clamp((t-1.95)/1.05),d=kf(t,[3.95,0],[4.4,1]);te2(S,'tobu',mix(mix(9,-1,v),-6,d),mix(mix(11,4.3,v)+92*v*(1-v)+bo*3,.7,d),mix(31,38,d),d*.5,0,PI/2+PI*4*(1-(1-v)*(1-v)))}else honT(S);
-    if(t>2.45&&t<4)m.hoshi=[-6.5,8,31];m.hokori=[-2,31,(t-2.32)/.7]}
-   else{T.iku(t-5.6,.1,2.5,3,31,-9,42,-.15);motsu(T);honT(S)}
-   if(t<4.3){N.at(12,8,kf(t,[0,1],[1,.9],[2.2,-.5])).iki(t);if(t>2.1&&t<3.7)N.r('armL',0,118).r('armR',0,-118).r('head',-6);else motsu(N)}else{t<5.6?N.iku(t-4.3,0,1.3,12,8,14,28,-.5):N.iku(t-5.6,.1,2.5,14,28,5,42,-.1);motsu(N)}
-   if(t<2.1||t>=3.7)honN(S);else te2(S,'honN',0,.2,4.4,0,.2,.5)}},
- {s:8.5,k:.24,ja:'ことりが、おひるね{中|ちゅう}。ちいさな こえでね。',en:'Shh, the little bird is napping. Quiet voices, please.',
+ {s:7,k:.5,ja:'へやの {中|なか}は、ゆっくり あるこう。',en:'Inside, let’s walk slowly.',
+  f(t,S,a,m){cam(S,4,11.5,24,76,.06,.2);itsumo(t,S,a);const T=a.tane,N=a.nae;T.iku(t,.1,5.4,34,33,-10,36,-.1);motsu(T);honT(S);N.iku(t,.4,5.7,49,31,7,35,-.25);motsu(N);honN(S);a.mayu.iku(t,.6,5.9,62,32,24,37,-.4);if(t>5.7){const h=ease((t-5.7)/.5);T.r('head',4*h,0,14*h);N.r('head',4*h,0,-14*h)}}},
+ {s:8,k:.42,ja:'ことりが、おひるね{中|ちゅう}。ちいさな こえで はなそう。',en:'The little bird is napping. Let’s speak softly.',
   f(t,S,a,m){cam(S,-42,11.5,18,64,.05,.2);itsumo(t,S,a);const T=a.tane.at(-63,20,1).iki(t),N=a.nae.at(-21,20,-1).iki(t+.5);a.mayu.at(-29,-16,-.2).iki(t*.8);
-   if(t>.7&&t<2.2){m.koe=[[-57,9.5,24,1,1]];T.r('armL',0,140+8*sin(t*22)).r('armR',0,-140-8*sin(t*22)).r('head',-14);S['tane.uz']=.8*abs(sin(t*11))}
-   if(t>1.4&&t<3.4){okiru(S);const j=kf(t,[1.4,0],[1.68,1],[2,0],[2.25,.45],[2.55,0]),f=t<2.6?abs(sin(t*20)):0;a.zakuro.mz(11*j).r('head',-8,0,t>2.3?26*sin(t*8):0).r('wingL',0,-70*j-12*f).r('wingR',0,70*j+12*f)}else if(t>=3.4&&t<4.8){okiru(S);const p=ease((t-3.4)/1.2);a.zakuro.mz(-.8*p).r('head',24*p)}
-   if(t>1.6&&t<2.4)N.r('armL',-20,60).r('armR',-20,-60).r('head',-6);if(t>=2.4){const h=kf(t,[2.4,0],[2.8,1]);if(h>.35){N.kesu('armR');S['yubi.v']=1}N.r('armR',-60*h).r('head',4*h,0,8*h).lean(7*h);S['nae.yaw']=mix(-1,-.45,h)}
-   if(t>=2.2){const h=kf(t,[2.3,0],[2.7,1],[4.9,1],[5.4,0]);T.r('armL',-60*h).r('armR',-60*h).r('head',4*h);if(h>.35){T.kesu('armL','armR');S['fusagu.v']=1}S['tane.yaw']=mix(1,.4,h)}
-   if(t>5.4){const h=kf(t,[5.4,0],[6,1]);T.r('armR',-40*h).r('armL',-40*h).lean(14*h).r('head',4,0,8*sin(t*3));m.koe=[[-57,9.2,24,1,0]]}}},
- {s:7,k:.7,ja:'よみおわったら、この はこへ。',en:'All done? Pop the book in this box.',
-  f(t,S,a,m){cam(S,29,11,14,70,.08,.22);itsumo(t,S,a);a.mayu.at(0,34,1.1).iki(t);const go=(k,h,b,x,s,l)=>{const q=t-l,A=a[k];A.at(x,20,s*1.1);if(q<1.1){const u=kf(q,[.6,0],[1.1,1]);A.iki(t);motsu(A,u);(k==='nae'?honN:honT)(S,u*1.6)}else{const u=kf(q,[1.1,1],[1.5,.6],[2.1,0]);A.r('armL',-120*u).r('armR',-120*u);const v=clamp((q-1.1)/.75);if(v<1)te2(S,b,mix(x+s*5,30,v),mix(7,13,v)+36*v*(1-v),mix(22,14,v),s*v*PI,0,v*PI*2)}
-    const p=q-1.85;if(p>0&&p<.9){const b=sin(p*15)*exp(-p*4.4);S['hako.sy']=1-.2*b;S['hako.sx']=S['hako.sz']=1+.12*b;S['hako.y']=max(0,3*sin(p*7)*exp(-p*3))}};
-   if(t<2.9){go('tane','honT','tobu',9,1,.4);a.nae.at(51,20,-1.1).iki(t);motsu(a.nae);honN(S)}else{const w=kf(t,[2.9,0],[3.2,135],[6,135],[6.6,0]);a.tane.at(9,20,.5,3*abs(sin((t-2.9)*6))*(t<4.4)).r('armL',0,w).r('armR',0,-w);go('nae','honN','tobuN',51,-1,2.4);if(t>4.7){S['nae.yaw']=mix(-1.1,-.4,ease((t-4.7)/.4));S['nae.y']=3*abs(sin((t-4.7)*6))*(t<6.2);a.nae.r('armL',0,135).r('armR',0,-135)}}
-   if(t>4.3){m.kami=t-4.3;m.kx=30;m.kz=14}}},
+   if(t>1){const h=kf(t,[1,0],[1.5,1],[4.4,1],[5,0]);if(h>.35){N.kesu('armR');S['yubi.v']=1}N.r('armR',-60*h).r('head',4*h,0,8*h).lean(7*h);S['nae.yaw']=mix(-1,-.45,h)}
+   if(t>1.9&&t<4.8){const h=kf(t,[1.9,0],[2.3,1],[4.2,1],[4.8,0]);T.r('head',7*abs(sin((t-1.9)*3))*h);S['tane.yaw']=mix(1,.5,h)}
+   if(t>4.8){const h=kf(t,[4.8,0],[5.4,1]);T.r('armR',-40*h).r('armL',-40*h).lean(14*h).r('head',4,0,8*sin(t*3)*h);if(t>5.2)m.koe=[[-57,9.2,24,1,0]];N.r('head',5*abs(sin(t*2.4))*h)}}},
+ {s:8,k:.27,ja:'よみおわったら、この はこへ そっと。',en:'All done? Gently place the book in this box.',
+  f(t,S,a,m){cam(S,30,9.5,12,54,.06,.2);itsumo(t,S,a);a.mayu.at(48,16,-.7).iki(t);
+   /* 両手で持ったまま口の上へ。立てて、ゆっくり下ろし、入ってから手をはなす */
+   const go=(k,h,b,x,l)=>{const A=a[k].at(x,6,0,1.4).iki(t),N=k==='nae',y0=N?1.9:1.5,q=t-l,u=kf(q,[0,0],[.9,1]),d=kf(q,[1.1,0],[2.5,1]),o=kf(q,[2.5,0],[3.1,1]);
+    if(q<2.5){A.r('armL',-66-42*u+20*d,0,12).r('armR',-66-42*u+20*d,0,-12).r('head',5*u).lean(3*u);te2(S,h,0,y0+(N?3.6:4)*u-(N?6.6:7)*d,6+5.4*u,0,0,0)}
+    else{A.r('armL',mix(-88,0,o),0,12*(1-o)).r('armR',mix(-88,0,o),0,-12*(1-o)).r('head',5*(1-o)).lean(3*(1-o));S[h+'.v']=0;if(o>=1)A.r('head',5*abs(sin(t*3)))}};
+   go('tane','honT','tobu',26,.3);go('nae','honN','tobuN',34,3.5);if(t>6.8){a.tane.tefuri(t);a.nae.tefuri(t+.3)}}},
  {s:7.5,k:.72,ja:'こまったら、{青|あお}い ぼうしの {人|ひと}に きいてね。',en:'Need help? Ask the person in the blue cap.',
   f(t,S,a,m){cam(S,60,15.5,-8,80,.02,.17);itsumo(t,S,a);const N=a.nae,O=a.toki,T=a.tane;N.at(55,5,kf(t,[1.2,.35],[1.8,1.95])).iki(t);T.at(43,7,.7).iki(t+.3);a.mayu.at(80,6,-.7).iki(t);
    if(t<2.6){N.r('head',0,14*sin(t*2.4)).r('armR',-110,0,-30);te2(S,'hate',54.5,19.6+.8*sin(t*4),5,.2+.5*sin(t*2));S['hate.v']=t>.3?1:0}

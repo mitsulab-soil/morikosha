@@ -43,7 +43,8 @@
 .tana{position:relative}.ita{display:block;position:relative;z-index:1;height:4.536vw;background:url(mori/koubou/tana-pc.webp) 50% 0/100% 100%}
 .kobo .tana .niwa{--t:clamp(112px,8.6vw,170px);--g:20px;position:relative;z-index:3;height:calc(var(--t)*.95);margin-bottom:calc(-20px - 1.15vw)}
 /* つるした札 */
-.mori .tsuri{list-style:none;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:22px;margin:-2px var(--yoko) 0}
+.mori .tsuri{list-style:none;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:0 24px;margin:-2px var(--yoko) 0}
+.tsuri li{grid-column:span 2}.tsuri li:nth-child(-n+2){grid-column:span 3}.tsuri li:nth-child(n+3)::before,.tsuri li:nth-child(n+3)::after{top:-2px}.tsuri li:nth-child(-n+2) h3{font-size:1.35em}
 .tsuri li{position:relative;padding-top:clamp(34px,3.4vw,54px);transform-origin:50% 0}
 .tsuri li::before,.tsuri li::after{content:"";position:absolute;top:-.9vw;bottom:calc(100% - clamp(34px,3.4vw,54px) - 4px);width:4px;border-radius:2px;background:linear-gradient(90deg,#d8ab6d,#97683a)}.tsuri li::before{left:17%}.tsuri li::after{right:17%}
 .mori.kobo main .tsuri a{display:flex;flex-direction:column;height:100%;background:#fff;border-radius:18px;overflow:hidden;text-decoration:none;box-shadow:0 26px 44px -30px #6b4a1c99,0 0 0 1px #6b4a1c14}
@@ -110,7 +111,7 @@
 .kobo .legalwrap,.kobo .sue{background:#1f2a20;color:#efe7d8;padding-inline:var(--yoko)}
 
 /* ═════ 縦長の画面（スマホ） ═════ */
-@media(max-width:1000px){.kobo .tobira .kotoba{gap:22px;left:44%}.mori .tsuri,.mori .shina{grid-template-columns:repeat(2,minmax(0,1fr))}.futa{grid-template-columns:1fr;margin:0 var(--yoko)}.setsumei{margin-top:20px}.kobo .annai{grid-template-columns:150px minmax(0,1fr)}.kobo .annai .go{grid-column:2;margin-top:16px;flex-direction:row;gap:4px 26px}.nakama2 .kabe{grid-template-columns:repeat(4,minmax(0,1fr))}.futatsu{grid-template-columns:1fr}.mori.kobo .dandori{grid-template-columns:1fr 1fr 1fr;gap:14px}}
+@media(max-width:1000px){.kobo .tobira .kotoba{gap:22px;left:44%}.mori .tsuri,.mori .shina{grid-template-columns:repeat(2,minmax(0,1fr))}.mori .tsuri li,.mori .tsuri li:nth-child(-n+2){grid-column:auto}.mori .tsuri li:first-child{grid-column:1/-1}.futa{grid-template-columns:1fr;margin:0 var(--yoko)}.setsumei{margin-top:20px}.kobo .annai{grid-template-columns:150px minmax(0,1fr)}.kobo .annai .go{grid-column:2;margin-top:16px;flex-direction:row;gap:4px 26px}.nakama2 .kabe{grid-template-columns:repeat(4,minmax(0,1fr))}.futatsu{grid-template-columns:1fr}.mori.kobo .dandori{grid-template-columns:1fr 1fr 1fr;gap:14px}}
 @media(max-aspect-ratio:1/1){
  .kobo{--yoko:22px;--ma:60px}
  .mori.kobo h2{font-size:30px;line-height:1.5}.mori.kobo .chu{font-size:24px}

@@ -70,8 +70,8 @@ const fude=c=>[['armR','hako',hk(-.45,-14.5,-.45,.9,9,.9),KI],['armR','hako',hk(
  hata=[['armR','hako',hk(-.4,-20,-.4,.8,15,.8),KI],['armR','hako',hk(.4,-20,-.2,9,6.4,.4),AKA]],
  kuwae=c=>[['head','hako',hk(-9,-2.2,6.4,16,1.2,1.2),KI],['head','hako',hk(6.6,-2.9,5.8,3.6,2.6,2.4),c]],
  obon=[['up','hako',hk(-5.5,8.6,4.6,11,.7,7.4),KU],['up','d_cup',kake(gyo(-2.2,9.3,8.2,0,0,0,.30),[1,0,0,-.5,0,1,0,0,0,0,1,-.5])],['up','d_cup',kake(gyo(2.8,9.3,8.2,0,0,0,.30),[1,0,0,-.5,0,1,0,0,0,0,1,-.5])]];
-const J=EN?{ori:['This way, this way.','Easy… easy.'],pi:'Tweet!',wa:['Heave!','Ho!'],mata:'Turn around!',mou:'Almost there!',dekita:'Done!',shiro:'…White would be nice, too.',midori:'…No, green after all.',ee:'What?!',fumu:['Hmm, I see.','Next page…'],kaeshi:'Give me back my brush!',nya:'Meow.',ita:'Ouch…',hi:['…One sheep…','…Two sheep…','…Three sheep…'],cha:['Tea is ready.','Shall we take a break?'],chi:'Tweet.'}:
- {ori:['オーライ、オーライ。','もうちょい、右。'],pi:'ピッ。',wa:['わっしょい。','よいしょ。'],mata:'まわります。',mou:'もうすこし！',dekita:'できた！',shiro:'……白も、いいな。',midori:'……やっぱり、緑。',ee:'ええっ。',fumu:['ふむ、ふむ。','つぎのページ……。'],kaeshi:'ふで、かえして！',nya:'にゃあ。',ita:'……いたた。',hi:['……ひつじが、いっぴき。','……ひつじが、にひき。','……ひつじが、さんびき。'],cha:['お茶が入りましたよ。','ひと休み、しましょ。'],chi:'ちちっ。'};
+const J=EN?{ori:['This way, this way.','Easy… easy.'],pi:'Tweet!',wa:['Heave!','Ho!'],mata:'Turn around!',mou:'Almost there!',dekita:'Done!',shiro:'…White would be nice, too.',midori:'…No, green after all.',ee:'What?!',fumu:['Hmm, I see.','Next page…'],kaeshi:'Give me back my brush!',nya:'Meow.',ita:'Ouch…',hi:['…One sheep…','…Two sheep…','…Three sheep…'],cha:['Tea is ready.','Shall we take a break?'],chi:'Tweet.',hana:'Baa! ♪',ii:'…Smells nice…',nemu:'Baa… zzz…',hatto:'Baa!?'}:
+ {ori:['オーライ、オーライ。','もうちょい、右。'],pi:'ピッ。',wa:['わっしょい。','よいしょ。'],mata:'まわります。',mou:'もうすこし！',dekita:'できた！',shiro:'……白も、いいな。',midori:'……やっぱり、緑。',ee:'ええっ。',fumu:['ふむ、ふむ。','つぎのページ……。'],kaeshi:'ふで、かえして！',nya:'にゃあ。',ita:'……いたた。',hi:['……ひつじが、いっぴき。','……ひつじが、にひき。','……ひつじが、さんびき。'],cha:['お茶が入りましたよ。','ひと休み、しましょ。'],chi:'ちちっ。',hana:'めえっ♪',ii:'……いいにおい……。',nemu:'めえ……むにゃ。',hatto:'めっ！？'};
 /* ── 配役 */
 const KOUBOU={
  kumu(b,sp){Object.assign(b,sp?{WU:172,HU:264,V0:-58,F1:69,F2:17,SZ:37,s:.92}:{WU:408,HU:222,V0:-33,F1:86,F2:17,SZ:54,s:1});const{F1,F2}=b,kk=sp?'sp':'pc';
@@ -111,7 +111,15 @@ const KOUBOU={
   /* ひつじを数えて、ねむってしまった */
   {const fx=sp?-52:-176,fy=sp?-120:-50,sy=sp?-134:-64,sx=sp?6:-112;const fu=new Yaku(b,'fushi',fx,fy,0,function*(a){let n=0;for(;;){yield*suru(a,'neru',3.6+R()*2,.35);a.iu(J.hi[n%3],2300);n++}},{muki:.35,nemuri:1,suwari:1});
    b.E.push(()=>{const l=oki('d_fence',sx+b.WU/2,-sy,sp?.95:1.15,.25);l.g=0;return l});
-   new Yaku(b,'mayu',sx-34,sy,0,function*(a){let d=1;const w=sp?28:34,j=sp?13:15;for(;;){yield*iku(a,sx-d*j,sy,{v:15});yield*tobu(a,sx+d*j,sy,0,{h:12,s:.72});yield*iku(a,sx+d*w,sy,{v:15});yield*suru(a,'tatsu',.5+R()*1.4,0);d=-d}},{});
+   const hana=[['head','hako',hk(-5.4,-1.3,6.6,10.8,.8,.8),MIDORI],['head','hako',hk(4.6,-2.2,5.8,2.6,2.6,2.6),AKA],['head','hako',hk(5.3,-1.5,8.2,1.2,1.2,.5),KU]],yx=fx+(sp?17:21),yy=fy-(sp?5:6);let oita=0;
+   /* フシの頭にのった花。目をさますまで、そのまま */
+   b.E.push(()=>{if(!oita)return null;const X=fu.x+b.WU/2,Z=-fu.y,y=fu.z+23*b.s+.25*sin(b.t*1.7),l=[['hako',hk(X-.5,y-3,Z+1.4,1,3.6,1),MIDORI],['hako',hk(X-2,y,Z,4,4,3),AKA],['hako',hk(X-.9,y+1.1,Z+3,1.8,1.8,.6),KU],['hako',hk(X+.4,y-1.6,Z+1.4,2.8,1,1.2),MIDORI]];l.g=0;l.nashi=1;return l});
+   new Yaku(b,'mayu',sx-34,sy,0,function*(a){let d=1,n=0;const w=sp?28:34,j=sp?13:15,koe=t=>a.iu(t,1700);
+    for(;;){yield*iku(a,sx-d*j,sy,{v:15});yield*tobu(a,sx+d*j,sy,0,{h:12,s:.72});yield*iku(a,sx+d*w,sy,{v:15});yield*suru(a,'tatsu',.5+R()*1.4,0);d=-d;if(++n%4!==2)continue;
+     /* 花をくわえて、そっと近づく */
+     a.ko.mochi=hana;koe(J.hana);yield*suru(a,'tobu',1.05,0);yield*iku(a,yx+(sp?10:12),sy,{v:13});yield*iku(a,yx,yy,{v:9});yield*suru(a,'nozoku',1.5,kao(fx-yx,0));a.ko.mochi=null;oita=1;a.qv+=3;yield*suru(a,'tefuri',1.2,kao(fx-yx,-.3));
+     /* となりで、うとうと。はっと起きて、とびに戻る */
+     fu.iu(J.ii,2300);yield*suru(a,'suwaru',2.2,.1);a.iu(J.nemu,2300);yield*suru(a,'neru',6.5,.1);a.qv+=6;koe(J.hatto);yield*suru(a,'tobu',1.05,0);oita=0;yield*iku(a,sx-d*w,sy,{v:21,act:'hashiru'})}},{});
    b.zz&&b.zz.remove();const z=b.zz=document.createElement('span');z.className='zz';z.innerHTML='<i>z</i><i>z</i><i>z</i>';b.kf.append(z);z.style.cssText=`left:${((fx+7)/b.WU+.5)*100}%;bottom:${((21*b.s)*CT+fy*ST-b.V0)/b.HU*100}%`}
   /* お茶を運ぶ */
   {const xa=sp?28:-168,xb=sp?74:-104,y=sp?-140:-9.5,z=sp?0:F2;new Yaku(b,'konomi',xa,y,z,function*(a){for(;;){yield*iku(a,xb,y,{v:10,act:'bon'});a.act='tatsu';a.iu(pick(J.cha),2200);yield*suru(a,'tatsu',2.4,.2);yield*iku(a,xa,y,{v:10,act:'bon'});yield*suru(a,'tatsu',1.6+R()*2,0)}},{mochi:obon,naosu:1})}

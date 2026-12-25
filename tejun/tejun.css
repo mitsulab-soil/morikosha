@@ -61,3 +61,8 @@
 @media(max-width:1000px){.tj-video.ni{grid-template-columns:1fr}.tj-hari{gap:40px;grid-template-columns:minmax(0,340px) minmax(0,1fr)}}
 @media(max-width:640px){.tj-hari{grid-template-columns:1fr;gap:32px}.tj-kami{max-width:300px;margin-inline:auto}.mk-shell #tejun .tj-koko{display:none!important}}
 @media(prefers-reduced-motion:reduce){.tj-kami{transition:none}}
+
+/* 子どもと見るページは、見出しも丸ゴシックに（2026-12-25） */
+.tana main :is(h1,h2,h3){font-family:"Zen Maru Gothic","Hiragino Maru Gothic ProN",sans-serif!important;font-weight:700!important;letter-spacing:.02em}
+.tj-ji p,.tj-list b{word-break:keep-all;overflow-wrap:anywhere;text-wrap:wrap}
+@media(min-width:1001px){.mk-subhero:has(>figure){grid-template-columns:minmax(0,1fr) minmax(0,1.32fr)}}
