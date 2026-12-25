@@ -305,3 +305,5 @@ html[lang=en] .hiroi>div:first-child>h1{font-size:clamp(42px,4.8vw,78px)}html[la
 @media(max-width:700px){.mo-annai~.niwa .fuki{display:none}}
 @media(max-width:960px){.tana .studio-head nav.open{background:#fffaf0;box-shadow:0 16px 20px #23261f14}.tana .studio-head nav.open a{border-color:#23261f1f}}
 @media(prefers-reduced-motion:reduce){.tana *,.tana ::before,.tana ::after{animation:none!important;transition:none!important}}
+
+.mlab{display:inline-block;padding-block:8px;margin-block:-8px;text-underline-offset:.3em}
