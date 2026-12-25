@@ -319,3 +319,8 @@ html[lang=en] .hiroi>div:first-child>h1{font-size:clamp(42px,4.8vw,78px)}html[la
 .kigaru form>.mk-button{width:100%;margin-top:26px;min-height:62px;font-size:17px}.kigaru form>.mk-button+p{margin-top:12px;text-align:center}.mk-contact-result{margin-top:26px;padding-top:22px;border-top:1px solid var(--sen)}.mk-contact-result .mk-actions{margin-top:10px}
 .hoka-no{display:grid;grid-template-columns:1fr 1fr;gap:30px 40px}.hoka-no h3{font-size:19px}.hoka-no p{font-size:14px;line-height:1.9}
 @media(max-width:700px){.kigaru{gap:44px}.kigaru form>.tachi{right:4px;top:-78px;width:112px;height:104px}.hoka-no{grid-template-columns:1fr}.hitokoto button{padding-inline:14px}.kigaru form>.mk-button+p{text-align:left}}
+/* 図鑑の本棚：オリジナルであることと、一冊ずつの説明（2026-12-25） */
+.orij{display:block;margin-bottom:4px;font:500 20px/1.7 var(--maru);color:#1f5a45}
+.tana .fuda3 .toku{margin:8px 0 10px!important;font-size:14px;line-height:1.85;color:#3b4037;word-break:auto-phrase;text-align:left}
+.tana .fuda3>div{height:100%}.tana .fuda3 small{margin-top:auto}
+@media(max-aspect-ratio:1/1){.orij{font-size:18px}.tana .fuda3>div{height:auto}.tana .fuda3 .toku{grid-column:1/-1;grid-row:3;margin:6px 0 2px!important}.tana .fuda3 .mk-text-link{grid-row:4}}
