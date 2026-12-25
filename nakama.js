@@ -27,7 +27,7 @@ const HAKU=.075,HAYASA={tori:.86,kemono:.78,kodomo:.86,fushi:.5};/* 1秒に進�
 const AISATSU=['やあ。','おっと。','おさきに。','どうも。'];
 if(document.documentElement.lang==='en'){const E={tsugi:['Tsugi','This way!','Welcome to the woods.'],gen:['Gen','Wood takes its time.','Right, let’s build.'],shizuku:['Shizuku','Come again soon?','A flower for you.'],toki:['Toki','Got everything with you?','Next stop, evening.'],konomi:['Konomi','Tea is ready.','I found some acorns.'],uro:['Uro','I can see you.','Third shelf, that book.'],nae:['Nae','It sprouted!','What day is it today?'],fushi:['Fushi','No need to hurry.','Heave-ho.'],tane:['Tane','Where are you going?','Found you!'],mayu:['Mii','Baa.'],yuzu:['Yuu','Meow.'],zakuro:['Yuzu','Tweet.']};for(const k in E){N[k][0]=E[k][0];N[k][2]=E[k].slice(1);N[k].length=3}AISATSU.splice(0,9,'Hello.','Oops.','After you.')}
 const yards=[];let T=0,timer=0,paused=false,last=0,acc=0;
-try{paused=localStorage.getItem('nakama')==='yasumi'}catch(e){}
+try{localStorage.removeItem('nakama')}catch(e){}
 /* ── 立体：1枚のGLで描き、それぞれの場所の紙（canvas）へ写す。奥行きは立体どうしで決まるので、すれ違っても重ならない */
 const U=.0262,D2=Math.PI/180,TAU=Math.PI*2,SP=.32,CP=Math.sqrt(1-SP*SP);/* U＝1ますの大きさ（--t の何倍か）、SP＝見下ろす角度のsin */
 const DOGU={cedar:['s_tree',1.5],tree:['s_tree',1.4],zairyo:['d_logs',1.15,.2],boxes:['d_crate',1.6,.35],andon:['lantern',1.05],sakura:['sakura',1.05],maple:['s_maple',1.45],bamboo:['s_bamboo',1.5],pine:['pine',1.1],hut:['d_bench',1.4],signpost:['d_ladder',1.5,.3],stump:['d_stump',1.3],hedge:['d_fence',1.2]};
@@ -93,6 +93,7 @@ class Ko{constructor(k){const d=RT.nk[k];this.k=k;this.kind=d.kind;this.s=OKISA[
   else if(a==='ashibura'){k=20;this.r('legL',-20+26*sin(t*3.4));this.r('legR',-20-26*sin(t*3.4));mz=-(this.leg-.6);this.r('armL',12,10);this.r('armR',12,-10);this.r('head',0,5*sin(t*1.7))}
   else if(a==='haneru'){k=30;this.r('armL',0,140);this.r('armR',0,-140);this.r('legL',-46);this.r('legR',34);for(const n of['legFL','legFR'])this.r(n,-62);for(const n of['legBL','legBR'])this.r(n,62);this.r('wingL',0,-80);this.r('wingR',0,80);this.r('tail',-30);this.r('head',-8)}
   else if(a==='aizu'){k=26;const u=sin(t*6.2);this.r('armR',0,-(128+34*u));this.r('armL',-122,-16);this.r('head',0,5*u);uz=.4*abs(u)}
+  else if(a==='tenohira'){k=14;this.r('armR',0,-(94+1.5*b2));this.r('armL',-6,6);this.r('head',0,24,3*b2);uz=.12*b2}
   else if(a==='bonyari'){k=8;this.r('armL',-150,-12);this.r('head',-16,9);uz=.2*b2}
   else if(a==='nozoku'){k=12;kt=-13-2*b2;le=8;this.r('head',2,-10-6*b2,12*b2);this.r('armR',-60,-20);this.r('armL',-20,14);this.r('tail',0,20*b2)}
   else if(a==='korobu'){k=60;const u=clamp(t/2.5,0,1);mr=kf(u,[0,0],[.12,10],[.26,82],[.32,76],[.38,84],[.62,84],[.78,40],[.92,-5],[1,0]);mz=kf(u,[0,0],[.12,1.4],[.2,2.4],[.26,.2],[.32,.9],[.38,0],[1,0]);const q=kf(u,[0,0],[.12,-60],[.26,-172],[.62,-165],[.82,-60],[1,0]),hd=kf(u,[0,0],[.2,-16],[.38,-8],[.5,-46],[.62,-44],[.82,-10],[1,0]),l=kf(u,[0,0],[.12,34],[.26,14],[.38,0],[.5,-18],[1,0]);if(h==='yotsu')mr*=.4;mz+=(h==='hito'?3:0)*sin(clamp(mr,0,90)*D2);for(const n of['armL','armR','wingL','wingR'])this.r(n,q);this.r('legL',l);this.r('legR',-l*.6);this.r('head',hd)}
@@ -198,7 +199,7 @@ const mk=(s,C)=>document.querySelectorAll(s).forEach(el=>{const y=new C(el);el._
 const narabu=()=>{mk('.niwa',Niwa);mk('.nozoki',Nozoki);mk('.tachi',Tachi)};window.NAKAMA=RT.yomu().then(()=>{narabu();return{RT,Ko,SP,N,kake,gyo,oki,kf,yards,R,pick,clamp,still,yasumi:()=>paused,run}},e=>{RT.ok=false;window.nakamaErr=String(e);narabu();return null});
 document.addEventListener('visibilitychange',run);let rt;addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(()=>yards.forEach(y=>{const w=y.w;y.size();y.hito?.forEach(h=>{h.x*=y.w/(w||y.w);if(h.goal!==null)h.goal*=y.w/(w||y.w);h.kaku()});y.kaku&&y.kaku();y.egaku&&y.egaku()}),150)});
 /* 動きを止めるボタン */
-document.querySelectorAll('.yasumi').forEach(b=>{const f=()=>{b.textContent=document.documentElement.lang==='en'?(paused?'Let them walk':'Let them rest'):paused?'なかまを歩かせる':'なかまを休ませる';b.setAttribute('aria-pressed',paused)};if(still)b.hidden=true;f();b.onclick=()=>{paused=!paused;try{paused?localStorage.setItem('nakama','yasumi'):localStorage.removeItem('nakama')}catch(e){}f();run()}});
+document.querySelectorAll('.yasumi').forEach(b=>{const f=()=>{b.textContent=document.documentElement.lang==='en'?(paused?'Let them walk':'Let them rest'):paused?'なかまを歩かせる':'なかまを休ませる';b.setAttribute('aria-pressed',paused)};if(still)b.hidden=true;f();b.onclick=()=>{paused=!paused;f();run()}});
 /* 見出しに呼ばれたら手を振る（案内役） */
 window.nakamaVersion=1;
 })();

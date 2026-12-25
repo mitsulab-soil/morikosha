@@ -23,10 +23,11 @@
 .mori .ba img{width:100%;height:100%;max-width:none}
 .yakusha{position:absolute;inset:0;width:100%;height:100%}
 .nuri{position:absolute;pointer-events:none}
-.seri{display:none}.kotonoha{position:absolute;inset:0;pointer-events:none}
+.kotonoha{position:absolute;inset:0;pointer-events:none}
 .iu{position:absolute;left:0;bottom:0;width:0;height:0;will-change:transform;transition:opacity .1s}
 .iu>span{position:absolute;left:0;bottom:0;transform:translateX(-50%);display:block;padding:6px 15px 8px;border-radius:15px;background:#fffdf7;color:#23261f;font:500 14px/1.6 var(--maru);white-space:nowrap;box-shadow:0 6px 18px #5a3c0a2e;animation:pon .26s cubic-bezier(.3,1.7,.5,1) both;transform-origin:50% 130%}
 .iu>span::after{content:"";position:absolute;left:calc(50% + clamp(-40px,var(--o,0px),40px));top:calc(100% - 1px);margin-left:-6px;border:6px solid #0000;border-top:8px solid #fffdf7;border-bottom:0}
+.iu[data-k=r]>span::after,.iu[data-k=l]>span::after{top:calc(50% - 6px);left:-7px;margin:0;border:6px solid #0000;border-right:8px solid #fffdf7;border-left:0}.iu[data-k=l]>span::after{left:auto;right:-7px;border:6px solid #0000;border-left:8px solid #fffdf7;border-right:0}.iu[data-k=d]>span::after{top:-7px;border:6px solid #0000;border-bottom:8px solid #fffdf7;border-top:0}
 .iu b{display:block;font-weight:500;font-size:12px;line-height:1.5;color:#8a4f16}
 @keyframes pon{from{opacity:0;scale:.6}}
 .zz{position:absolute;width:0;height:0}.zz i{position:absolute;left:0;bottom:0;font:italic 500 19px/1 var(--maru);color:#8a5a10;opacity:0;animation:guu 3.9s linear infinite}.zz i:nth-child(2){animation-delay:1.3s}.zz i:nth-child(3){animation-delay:2.6s}
@@ -34,7 +35,6 @@
 .kobo .tobira .kotoba{position:absolute;z-index:3;left:47.5%;right:var(--yoko);top:clamp(96px,7.9vw,160px);max-width:none;display:flex;align-items:flex-end;gap:clamp(24px,3.4vw,64px)}
 .mori.kobo .tobira .lead{margin:0!important;font-size:clamp(15px,1.12vw,20px);line-height:2;font-weight:500;white-space:nowrap}
 .kobo .tobira .go{flex-direction:column;align-items:flex-start;gap:0}
-.kobo .tobira .yasumi{position:absolute;z-index:3;right:var(--yoko);bottom:12px;color:#5b430c;font-size:13px}
 /* ── 区切り */
 .ku{padding:var(--ma) 0}
 .dai{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:12px 5vw;align-items:end;margin:0 var(--yoko)}
@@ -43,16 +43,17 @@
 .tana{position:relative}.ita{display:block;position:relative;z-index:1;height:4.536vw;background:url(mori/koubou/tana-pc.webp) 50% 0/100% 100%}
 .kobo .tana .niwa{--t:clamp(112px,8.6vw,170px);--g:20px;position:relative;z-index:3;height:calc(var(--t)*.95);margin-bottom:calc(-20px - 1.15vw)}
 /* つるした札 */
-.mori .tsuri{list-style:none;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:0 24px;margin:-2px var(--yoko) 0}
-.tsuri li{grid-column:span 2}.tsuri li:nth-child(-n+2){grid-column:span 3}.tsuri li:nth-child(n+3)::before,.tsuri li:nth-child(n+3)::after{top:-2px}.tsuri li:nth-child(-n+2) h3{font-size:1.35em}
+.yoto{display:grid;grid-template-columns:minmax(0,250px) minmax(0,1fr);gap:0 44px;margin:0 var(--yoko)}.yoto+.yoto{margin-top:64px;padding-top:56px;border-top:1px solid var(--sen)}
+.yoto-m{padding-top:clamp(34px,3.4vw,54px)}.yoto+.yoto .yoto-m{padding-top:0}.yoto-m .tachi{display:block;width:96px;height:112px;margin:0 0 10px -14px}.mori.kobo .yoto-m h3{font:500 30px/1.5 var(--min);letter-spacing:.06em;margin:0}.yoto-m p{margin:8px 0 0!important;font-size:15px;line-height:1.95;word-break:auto-phrase}.yoto-m p b{display:block;font:500 17px/1.8 var(--maru)}
+.mori .tsuri{list-style:none;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 24px;margin:-2px 0 0}.yoto+.yoto .tsuri li{padding-top:0}.yoto+.yoto .tsuri li::before,.yoto+.yoto .tsuri li::after{display:none}
 .tsuri li{position:relative;padding-top:clamp(34px,3.4vw,54px);transform-origin:50% 0}
 .tsuri li::before,.tsuri li::after{content:"";position:absolute;top:-.9vw;bottom:calc(100% - clamp(34px,3.4vw,54px) - 4px);width:4px;border-radius:2px;background:linear-gradient(90deg,#d8ab6d,#97683a)}.tsuri li::before{left:17%}.tsuri li::after{right:17%}
 .mori.kobo main .tsuri a{display:flex;flex-direction:column;height:100%;background:#fff;border-radius:18px;overflow:hidden;text-decoration:none;box-shadow:0 26px 44px -30px #6b4a1c99,0 0 0 1px #6b4a1c14}
 .e{display:block;position:relative;overflow:hidden;aspect-ratio:16/10;background:#f1e6cb}
 .mori .e>img,.mori .e>video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.tsuri .e{aspect-ratio:16/9}.tsuri h3{margin:20px 20px 0!important}.tsuri p{margin:8px 20px 0!important;font-size:14.5px;line-height:1.9}
+.tsuri .e{aspect-ratio:16/9}.tsuri h4{margin:20px 20px 0!important}.tsuri p{margin:8px 20px 0!important;font-size:14.5px;line-height:1.9}
 .mori .ne{font:500 27px/1.3 var(--min)!important;letter-spacing:.01em;font-feature-settings:"lnum"}.ne small{font:400 13px var(--kaku);letter-spacing:.05em;white-space:nowrap}.ne small i{font-style:normal}.ne .mitsu{display:inline-block;line-height:1.7;padding:7px 0 0}
-.tsuri .ne{margin-top:auto!important;padding-top:16px}
+.tsuri h4{word-break:keep-all;overflow-wrap:anywhere}.tsuri .ne{margin-top:auto!important;padding-top:16px}
 .iku{margin:10px 20px 18px;font-size:14px;color:#8a4f16}.tsuri a:hover .iku{text-decoration:underline;text-underline-offset:.4em}
 @media(hover:hover) and (prefers-reduced-motion:no-preference){.tsuri li:hover{animation:yura 1.5s ease-in-out}}
 @keyframes yura{20%{rotate:1.3deg}45%{rotate:-1deg}70%{rotate:.5deg}}
@@ -91,13 +92,14 @@
 /* 棚のうしろの場面（2026-12-25）：本を押すと、その本の物語のひとこまが背景いっぱいに動く。文字は紙の札にのせる */
 .keshiki{position:relative;isolation:isolate;margin-top:clamp(20px,2.4vw,40px);padding:34px 0 40px;min-height:min(62vw,960px);display:flex;flex-direction:column}
 .zk{position:absolute;inset:0;z-index:-1;overflow:hidden;background:#cfe6ea}.koma,.koma :is(img,video){position:absolute;inset:0;width:100%;height:100%}.koma :is(img,video){object-fit:cover;object-position:100% 100%}.koma>video{opacity:0}.koma>video.ugoku{opacity:1}.koma+.koma{animation:awa .6s both}@keyframes awa{from{opacity:0}}
+.mori.kobo .hitokoto{position:absolute;left:0;top:0;z-index:-1;margin:0!important;max-width:none;padding:8px 18px 9px;border-radius:18px;background:#fffdf7;color:#23261f;font:500 16px/1.6 var(--maru);white-space:nowrap;box-shadow:0 8px 22px #3c4a5026;opacity:0;pointer-events:none;transition:opacity .3s}.hitokoto.deta{opacity:1!important}.hitokoto::after{content:"";position:absolute;left:var(--o);top:calc(100% - 1px);margin-left:-7px;border:7px solid #0000;border-top:9px solid #fffdf7;border-bottom:0}
 .mori.kobo .keshiki .annai{width:min(560px,43vw);grid-template-columns:104px minmax(0,1fr);gap:0 14px;margin:auto 0 0 var(--yoko);padding:22px 28px 20px 14px;border-radius:22px;background:#fffaf0f2}
 .kobo .keshiki .kakari.niwa{--t:128px;align-self:start;margin-top:4px}.mori.kobo .keshiki .setsu .serifu{font-size:15px;padding:7px 16px 8px;margin-bottom:10px!important}.mori.kobo .keshiki .setsu h3{font-size:25px}.keshiki .serifu span,.setsu .toku,#zukan .dai p{word-break:auto-phrase}.keshiki .serifu{text-wrap:balance}.keshiki .fuku{word-break:keep-all;overflow-wrap:anywhere}.mori.kobo .setsu .toku{margin-top:8px!important;font-size:14.5px;line-height:1.9;color:#3b4037;word-break:auto-phrase}
 .mori.kobo .keshiki .annai .go{grid-column:2;flex-direction:row;flex-wrap:wrap;align-items:center;gap:4px 22px;margin-top:12px}
 .keshiki>.tomeru{position:absolute;right:var(--yoko);bottom:22px;padding:0 16px;border-radius:22px;background:#fffaf0e6}
 .orij{display:block;margin-bottom:6px;font:500 20px/1.7 var(--maru);color:#1f5a45}
 #shop{margin:clamp(72px,7vw,104px) var(--yoko) 0!important}
-.mori .shina{list-style:none;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:22px;margin:26px var(--yoko) 0}
+.mori .shina{list-style:none;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;margin:26px var(--yoko) 0}
 .shina li{display:flex;flex-direction:column;scroll-margin-top:110px}.shina .e{border-radius:18px;aspect-ratio:1/.8}.mori #seasons .e img{object-position:50% 78%}.shina h3{margin-top:18px!important}.shina p{font-size:14.5px;line-height:1.9;margin-top:6px!important}.shina .ne{margin-top:auto!important;padding-top:12px}
 .mori.kobo .buy{display:flex;flex-wrap:wrap;margin-top:2px;gap:0 20px;font-size:14px}
 .mori.kobo .junbi{align-self:flex-start;margin:9px 0 7px!important;padding:0 14px;border-radius:15px;background:#23261f12;font-size:13px;line-height:30px}
@@ -119,7 +121,7 @@
 .kobo .legalwrap,.kobo .sue{background:#1f2a20;color:#efe7d8;padding-inline:var(--yoko)}
 
 /* ═════ 縦長の画面（スマホ） ═════ */
-@media(max-width:1000px){.kobo .tobira .kotoba{gap:22px;left:44%}.mori .tsuri,.mori .shina{grid-template-columns:repeat(2,minmax(0,1fr))}.mori .tsuri li,.mori .tsuri li:nth-child(-n+2){grid-column:auto}.mori .tsuri li:first-child{grid-column:1/-1}.futa{grid-template-columns:1fr;margin:0 var(--yoko)}.setsumei{margin-top:20px}.kobo .annai{grid-template-columns:150px minmax(0,1fr)}.kobo .annai .go{grid-column:2;margin-top:16px;flex-direction:row;gap:4px 26px}.nakama2 .kabe{grid-template-columns:repeat(4,minmax(0,1fr))}.futatsu{grid-template-columns:1fr}.mori.kobo .dandori{grid-template-columns:1fr 1fr 1fr;gap:14px}}
+@media(max-width:1000px){.kobo .tobira .kotoba{gap:22px;left:44%}.mori .shina{grid-template-columns:repeat(2,minmax(0,1fr))}.yoto{grid-template-columns:1fr}.yoto-m,.yoto+.yoto .yoto-m{display:flex;align-items:flex-end;gap:8px;padding:0 0 18px}.yoto .tsuri li{padding-top:0!important}.yoto .tsuri li::before,.yoto .tsuri li::after{display:none}.futa{grid-template-columns:1fr;margin:0 var(--yoko)}.setsumei{margin-top:20px}.kobo .annai{grid-template-columns:150px minmax(0,1fr)}.kobo .annai .go{grid-column:2;margin-top:16px;flex-direction:row;gap:4px 26px}.nakama2 .kabe{grid-template-columns:repeat(4,minmax(0,1fr))}.futatsu{grid-template-columns:1fr}.mori.kobo .dandori{grid-template-columns:1fr 1fr 1fr;gap:14px}}
 @media(max-aspect-ratio:1/1){
  .kobo{--yoko:22px;--ma:60px}
  .mori.kobo h2{font-size:30px;line-height:1.5}.mori.kobo .chu{font-size:24px}
@@ -127,17 +129,14 @@
  .kobo .tobira .kotoba{position:static;display:block;padding:0 22px;margin-top:-6px}
  .mori.kobo .tobira .lead{position:absolute;left:22px;top:82px;font-size:14.5px;line-height:1.95}
  .kobo .tobira .go{align-items:stretch;gap:2px}.kobo .tobira .go>a:not(.solid){justify-content:center}
- .kobo .tobira .yasumi{position:static;display:block;margin:-2px auto 0}
- /* 縦長では、せりふを絵の上に出さず、絵の下の決まった場所に出す（2026-12-25） */
- .mori.kobo .tobira .seri{display:flex;align-items:center;justify-content:center;gap:.7em;height:40px;margin:0 0 10px!important;font:500 14px/1.6 var(--maru);color:#3b2a08;transition:opacity .25s}.seri[data-kara]{opacity:0}.seri b{padding:1px 10px 2px;border-radius:99px;background:#fffdf7;font-weight:500;font-size:12px}
  .iu>span{font-size:13px;padding:5px 13px 7px}.zz i{font-size:16px}
  .dai{grid-template-columns:1fr;gap:12px}.dai p{font-size:15px;line-height:1.95}
  /* 棚と、つるした札 */
  .ita{height:11.807vw;background-image:url(mori/koubou/tana-sp.webp)}
  .kobo .tana .niwa{--t:clamp(110px,31vw,170px);--g:16px;margin-bottom:calc(-16px - 3.4vw)}
- .mori .tsuri{gap:0 12px;margin-inline:16px}.tsuri li{padding-top:26px}.tsuri li::before,.tsuri li::after{top:-3.2vw;bottom:calc(100% - 30px);width:3px}
- .mori.kobo main .tsuri a{border-radius:15px;height:100%}.tsuri li:nth-child(n+3)::before,.tsuri li:nth-child(n+3)::after{top:-2px}
- .mori.kobo .tsuri h3{margin:13px 13px 0!important;font-size:16px;line-height:1.5}.tsuri p{margin:5px 13px 0!important;font-size:13px;line-height:1.75}.mori .ne{font-size:22px!important}.ne small{font-size:12px;letter-spacing:.02em}.tsuri .ne small i{display:inline-block;width:.25em;overflow:hidden;color:#0000;vertical-align:bottom}.mori .mitsu{white-space:normal;word-break:keep-all;overflow-wrap:anywhere}.mori :is(.tsuri,.shina,.dandori) p{text-wrap:wrap}.tsuri .iku{margin:6px 13px 13px;font-size:13px}
+ .yoto{margin-inline:16px}.yoto+.yoto{margin-top:36px;padding-top:32px}.yoto-m{padding-top:22px!important}.yoto+.yoto .yoto-m{padding-top:0!important}.yoto-m .tachi{flex:0 0 76px;width:76px;height:92px;margin:0 0 0 -8px}.mori.kobo .yoto-m h3{font-size:25px}.yoto-m p{margin-top:2px!important;font-size:14px;line-height:1.8}.yoto-m p b{font-size:15px}.mori .tsuri{gap:0 12px}
+ .mori.kobo main .tsuri a{border-radius:15px;height:100%}
+ .mori.kobo .tsuri h4{margin:13px 13px 0!important;font-size:16px;line-height:1.5}.tsuri p{margin:5px 13px 0!important;font-size:13px;line-height:1.75}.mori .ne{font-size:22px!important}.ne small{font-size:12px;letter-spacing:.02em}.tsuri .ne small i{display:inline-block;width:.25em;overflow:hidden;color:#0000;vertical-align:bottom}.mori .mitsu{white-space:normal;word-break:keep-all;overflow-wrap:anywhere}.mori :is(.tsuri,.shina,.dandori) p{text-wrap:wrap}.tsuri .iku{margin:6px 13px 13px;font-size:13px}
  .hoka{margin-top:26px;font-size:14.5px}
  /* ホームページ制作 */
  .futa{margin:0;display:flex;flex-direction:column;align-items:stretch}.setsumei{order:-1;display:contents}.setsumei>*{margin-inline:var(--yoko)!important}.mori.kobo .setsumei h2{order:0;font-size:min(30px,7.4vw)}.setsumei>p{order:1;font-size:15px;line-height:1.95}
@@ -157,11 +156,11 @@
  .kobo .annai{grid-template-columns:96px minmax(0,1fr);gap:0 12px;margin-top:20px;align-items:end}.kobo .kakari.niwa{--t:136px;height:118px;margin:0 -14px 0 -18px}.mori.kobo .setsu .serifu{font-size:14px;padding:8px 14px 9px;border-radius:14px;margin-bottom:10px!important}.serifu b{display:block;font-size:12px}.mori.kobo .setsu h3{font-size:23px}.kobo .setsu .fuku{font-size:14.5px}.kobo .annai .go{grid-column:1/-1;margin-top:14px;gap:2px 22px}.kobo .annai .solid{flex:1 0 100%}
  .keshiki{padding:26px 0 76px;min-height:0}.koma :is(img,video){bottom:auto;height:205.6vw;-webkit-mask-image:linear-gradient(#000 84%,#0000);mask-image:linear-gradient(#000 84%,#0000)}
  .mori.kobo .keshiki .annai{width:auto;grid-template-columns:76px minmax(0,1fr);gap:0 8px;margin:max(306px,79vw) 14px 0;padding:18px 18px 14px 12px;border-radius:20px;align-items:start}.kobo .keshiki .kakari.niwa{--t:104px;height:100px;margin:8px -6px 0 -8px}.mori.kobo .keshiki .setsu .serifu{font-size:14px;padding:7px 13px 8px}.mori.kobo .keshiki .setsu h3{font-size:22px}.mori.kobo .setsu .toku{margin-left:-76px!important;font-size:14px;line-height:1.85}.mori.kobo .keshiki .annai .go{grid-column:1/-1;margin:10px 0 0 8px}
- .keshiki>.tomeru{bottom:16px}.orij{font-size:18px}
+ .mori.kobo .hitokoto{font-size:14px;padding:6px 14px 7px}.keshiki>.tomeru{bottom:16px}.orij{font-size:18px}
  .mori .shina{gap:34px 14px;margin-top:18px}.shina .e{border-radius:14px}.mori.kobo .shina h3{font-size:16px;margin-top:12px!important}.shina p{font-size:13px;line-height:1.75}.mori.kobo .buy{font-size:13px;gap:0 14px}
  /* 札は、絵・名前・値段だけに。くわしい説明は先のページで（2026-12-25） */
  .mori.kobo :is(.tsuri,.shina) p:not(.ne,.junbi){display:none}.mori.kobo .tsuri .ne{margin-top:4px!important}.tsuri a{display:flex;flex-direction:column}.tsuri .ne{min-height:42px;display:flex;align-items:center;flex-wrap:wrap;column-gap:.2em}.mori.kobo .tsuri .mitsu{font-size:13px;line-height:1.6}.tsuri .iku{margin-top:auto}
- .mori .shina{gap:36px 16px}.shina li{display:flex;flex-direction:column}.shina .ne{margin-top:4px!important}.shina .buy{display:flex;flex-direction:column;align-items:flex-start}
+ .mori .shina{gap:36px 16px}.shina li:first-child{grid-column:1/-1}.shina li:first-child .e{aspect-ratio:1/.8}.shina li{display:flex;flex-direction:column}.shina .ne{margin-top:4px!important}.shina .buy{display:flex;flex-direction:column;align-items:flex-start}
  .shime #journey{display:none}.shime{justify-content:space-between}
  .kobo #news li:nth-child(4){display:none}
  /* 十二の色 */
@@ -172,5 +171,6 @@
 /* 横向きのスマホ：文を絵の下へ */
 /* 横向きのスマホ：場面の下に、札を横いっぱい */
 @media(max-height:560px) and (min-aspect-ratio:1/1) and (max-width:1000px){.keshiki{min-height:0;padding:26px 0 70px}.koma :is(img,video){bottom:auto;height:62.5vw;-webkit-mask-image:linear-gradient(#000 80%,#0000);mask-image:linear-gradient(#000 80%,#0000)}.mori.kobo .keshiki .annai{width:auto;grid-template-columns:104px minmax(0,1fr);margin:33vw var(--yoko) 0}.keshiki>.tomeru{bottom:14px}}
-@media(max-height:560px) and (min-aspect-ratio:1/1){.tobira{height:auto}.ba{position:relative}.kobo .tobira .kotoba{position:static;padding:14px var(--yoko) 6px;justify-content:space-between}.kobo .tobira .yasumi{position:static;margin:0 var(--yoko) 10px}}
+@media(max-height:560px) and (min-aspect-ratio:1/1){.tobira{height:auto}.ba{position:relative}.kobo .tobira .kotoba{position:static;padding:14px var(--yoko) 6px;justify-content:space-between}}
 @media(prefers-reduced-motion:reduce){.zz i{opacity:.8}.zz i:nth-child(2){transform:translate(11px,-16px)}.zz i:nth-child(3){transform:translate(20px,-32px)}}
+@media(min-width:1001px) and (max-width:1280px){.kobo .tobira .kotoba{left:45%;gap:20px;top:92px}.kobo .tobira .kotoba .solid{white-space:nowrap}}
