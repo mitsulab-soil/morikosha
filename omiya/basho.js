@@ -10,10 +10,9 @@ const chiri=(g,n,f)=>{const m=new T.InstancedMesh(new T.PlaneGeometry(.16,.11).r
 const kata=(g,k,x,z,ry,s,y=0)=>{const m=ctx.kata(k);m.position.set(x,y,z);m.rotation.y=ry;m.scale.setScalar(s);m.receiveShadow=true;g.add(m);return m};
 const NA=['#f1e7d3','#e9dcc6','#efe0cd','#e4dccb'],NO=['#2f4a6b','#8a3b32','#3f6b56','#6b4a7a','#b5742f'],KD=[['#e0793a','#d9a441','#c94c3c'],['#7aa653','#e8c65a','#d9694a'],['#f0e2c0','#c98a4c','#8c5a38'],['#e5829a','#f3d1da','#9cc07a']];
 /* ── 1 駅前と、駅前の通り */
-{const g=grp('machi',-34,0,64);ji2(g,-45,0,150,120,-.02,'#d8d0bf');ji2(g,-30,0,60,9.4,.0,'#8d8f8d');ji2(g,-66,0,30,46,.01,'#a5a49e');
+{const g=grp('machi',-34,0,64);ji2(g,-45,0,150,120,-.02,'#d8d0bf');ji2(g,-30,0,60,9.4,.0,'#cdbfa6');/* 駅前の通りは、石畳の歩く道。車道のまん中を歩く絵にしない（子どもがまねるため） */ishi(g,-48,-7,-4.45,4.45,1.1,.62,['#ddd0b8','#d3c4a9','#e3d8c3','#cfc0a6'],.0,.06);ji2(g,-66,0,30,46,.01,'#a5a49e');
  for(const s of[-1,1]){ishi(g,-48,-7,s>0?4.7:-8.3,s>0?8.3:-4.7,.6,.6,['#cbbfa8','#d6ccb7','#c2b59d'],.0,.13);ishi(g,-48,-7,s>0?4.5:-4.75,s>0?4.75:-4.5,1.2,.25,['#b9b2a4','#c6beb0'],0,.15)}
  ishi(g,-70,-52,-7,7,.9,.9,['#d9cfbb','#e4dbc8','#cfc3ab','#dcc9a9'],0,.05);
- for(let i=0;i<8;i++){const a=ji2(g,-47.6,-3.6+i*1.03,2.6,.5,.02,'#f3efe4');const b=ji2(g,-9.2,-3.6+i*1.03,2.6,.5,.02,'#f3efe4')}for(let x=-43;x<-13;x+=4)ji2(g,x,0,2,.13,.02,'#f3efe4');
  /* 駅舎：ガラスの大きな正面、ひさし、時計 */
  tate(g,-70,0,PI/2,(K,H,A)=>{K.hako(0,0,-7,52,13.4,14,'#e9e1d2');K.hako(0,13.4,-7,53,.8,15,'#cfc5b2');K.hako(-13,14.2,-8,17,4.6,9,'#ddd3c1');K.hako(-13,18.8,-8,17.6,.5,9.6,'#b9ae9b');K.hako(14,14.2,-9,12,2.6,7,'#ddd3c1');
   H.hako(0,5.4,.05,30,6.6,.1,'#9fbcc0');for(let i=0;i<=15;i++)K.hako(-15+i*2,5.3,.2,.13,6.8,.22,'#f6f2e8');for(let j=0;j<=4;j++)K.hako(0,5.3+j*1.65,.18,30.2,.12,.2,'#f6f2e8');
