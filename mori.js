@@ -55,7 +55,7 @@ const MO=[['ayumu','shokudo-6','もしも、お店まで一緒に歩けたら。
 const sm=$('.sumaho');/* スマホでは、横に送る6つの画面が「机の画面」のかわり */
 function pick(){const[k,p,m]=MO[st],l=bt[st].getAttribute('aria-label'),im=$('img',sc),src=`assets/moshi-${k}.webp?v=k1225y`,n=st;
  bt.forEach((b,i)=>b.setAttribute('aria-pressed',i===st));mood.innerHTML=tate?`<b>${m.replace(/、/g,'、<wbr>')}</b>${l.replace('　','　／　')}`:`${m}<br>${l.replace('　','　／　')}`;proof.href=sc.href=`preview/${p}.html`;if(tate)return;
- const pre=new Image;pre.onload=()=>{if(n!==st)return;const ov=$('video:not(.mae)',sc),nv=ov.cloneNode(),old=ov.classList.contains('ugoku')?ov:im.cloneNode();nv.className='';nv.removeAttribute('src');nv.dataset.pc=nv.dataset.sp=`assets/moshi-${k}.mp4?v=k1225y`;if(old!==ov){ov.pause();ov.remove()}
+ const pre=new Image;pre.onload=()=>{if(n!==st)return;const ov=$('video:not(.mae)',sc),nv=ov.cloneNode(),old=ov.classList.contains('ugoku')?ov:im.cloneNode();nv.className='';nv.removeAttribute('src');nv.dataset.pc=nv.dataset.sp=`assets/moshi-${k}.mp4?v=k1226a`;if(old!==ov){ov.pause();ov.remove()}
   im.src=src;im.alt=l;im.after(nv);if(still)old.remove();else{old.className='mae';old.alt='';old.onanimationend=()=>old.remove();sc.append(old)}kaeru(ov,nv)};pre.src=src}
 bt.forEach((b,i)=>b.onclick=()=>{if(tate)return sm.iku(i);st=i;pick()});sm.addEventListener('ima',e=>{if(tate){st=e.detail;pick()}});
 
