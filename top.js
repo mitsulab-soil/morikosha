@@ -16,7 +16,7 @@ const MO=[['ayumu','shokudo-6','もしも、お店まで一緒に歩けたら。
 const mc=$('.mochi'),gk=$('.gaku'),bt=$$('.moods button'),mood=$('#mood'),proof=$('.proof'),sm=$('.sumaho');let st=2;
 function erabu(){const[k,p,m]=MO[st],l=bt[st].getAttribute('aria-label').replace('　','　／　'),n=st;
  bt.forEach((b,i)=>b.setAttribute('aria-pressed',i===st));mood.innerHTML=tate.matches?`<b>${m.replace(/、/g,'、<wbr>')}</b>${l}`:`${m}<br>${l}`;proof.href=gk.href=`preview/${p}.html`;if(tate.matches)return;
- const pre=new Image;pre.onload=()=>{if(n!==st)return;const kae=()=>{if(n!==st)return;const im=$('img',gk),o=$('video',gk),v=o.cloneNode();v.className='';v.removeAttribute('src');v.dataset.pc=v.dataset.sp=`assets/moshi-${k}.mp4`;V.delete(o);io.unobserve(o);o.pause();o.replaceWith(v);im.src=pre.src;im.alt=l;V.set(v,false);io.observe(v)};mc._y&&mc._y.kaeru?mc._y.kaeru(kae):kae()};pre.src=`assets/moshi-${k}.webp`}
+ const pre=new Image;pre.onload=()=>{if(n!==st)return;const kae=()=>{if(n!==st)return;const im=$('img',gk),o=$('video',gk),v=o.cloneNode();v.className='';v.removeAttribute('src');v.dataset.pc=v.dataset.sp=`assets/moshi-${k}.mp4?v=k1225y`;V.delete(o);io.unobserve(o);o.pause();o.replaceWith(v);im.src=pre.src;im.alt=l;V.set(v,false);io.observe(v)};mc._y&&mc._y.kaeru?mc._y.kaeru(kae):kae()};pre.src=`assets/moshi-${k}.webp?v=k1225y`}
 bt.forEach((b,i)=>b.onclick=()=>{if(tate.matches)return sm.iku(i);if(i===st)return;st=i;erabu()});
 sm.addEventListener('ima',e=>{if(!tate.matches)return;st=e.detail;erabu();mc._y&&mc._y.hazumu&&mc._y.hazumu()});
 tate.addEventListener('change',erabu);if(tate.matches)erabu();
@@ -27,9 +27,17 @@ const HON=/*HON*/{"year":["ことしは図鑑","tane","タネ","その歳の自�
 const zk=$('.zk'),SOKO={year:'bdd5da',today:'dce3ee',first:'eedfdb',goodbye:'cfdde6',jobs:'efe7c3',forgotten:'ddcdaf',chichibu:'dae6e4',bando:'dee6ee',saikoku:'dce6ee'};let zn='year';
 const keshiki=k=>{if(k===zn)return;zn=k;const p=document.createElement('div'),im=new Image,v=document.createElement('video');p.className='koma';p.style.background='#'+SOKO[k];im.alt='';
  im.onload=()=>{if(zn!==k)return;v.muted=v.loop=v.playsInline=true;v.preload='none';v.dataset.pc=`hondana/${k}-pc.mp4`;v.dataset.sp=`hondana/${k}-sp.mp4`;p.append(im,v);const mae=$$('.koma',zk);zk.append(p);V.set(v,false);io.observe(v);
-  setTimeout(()=>mae.forEach(q=>{const o=$('video',q);V.delete(o);io.unobserve(o);o.pause();q.remove()}),700)};
+  hb.classList.remove('deta');hi=0;clearTimeout(ht);ht=setTimeout(hanasu,650);setTimeout(()=>mae.forEach(q=>{const o=$('video',q);V.delete(o);io.unobserve(o);o.pause();q.remove()}),700)};
  im.src=`hondana/${k}-${tate.matches?'sp':'pc'}.webp`};
 tate.addEventListener('change',()=>{const k=zn;zn='';keshiki(k)});
+/* 場面の吹き出し：そこにいるふたりが、かわるがわる話す。頭の場所は絵の中の割合で [せりふ, 横長の x,y（640×400）, 縦長の x,y（幅210）, 寄せる向き] */
+const HITO={year:[['わあ、1の島だ！',429,241,85,213,-1],['つぎは、2の島まで。',457,235,112,208,1]],today:[['ふわあ。初あくび。',435,283,108,246,-1],['にゃあ。',481,301,143,259,1]],first:[['ことしも、きれいですね。',415,277,76,236,-1],['ええ、ほんとうに。',479,277,129,236,1]],goodbye:[['いってらっしゃい。',486,268,136,229,1],['いってきます！',379,257,47,217,-1]],jobs:[['しゅるしゅる、いい音だ。',424,289,83,244,-1],['木の、いいにおい。',558,276,189,235,1]],forgotten:[['おむかえ、まだかなあ。',440,241,101,208,1],['おあずかり中です。',327,298,13,250,-1]],chichibu:[['ゆっくり、おまいり。',386,291,49,248,-1],['もみじが、きれいね。',436,287,91,247,1]],bando:[['あじさいが、満開よ。',388,300,50,257,-1],['いいながめです。',446,207,110,195,1]],saikoku:[['滝の音が、するのだよ。',420,299,76,268,-1],['ほんとだ、ざあざあ。',468,317,109,280,1]]};
+const hb=document.createElement('p');hb.className='hitokoto';hb.setAttribute('aria-hidden','true');zk.after(hb);let hi=0,hm=false,ht=0;
+const oku=()=>{const[t,x,y,p,q,d]=HITO[zn][hi%2],W=zk.clientWidth,H=zk.clientHeight,sp=tate.matches,k=sp?W/210:Math.max(W/640,H/400),X=sp?p*k:W-(640-x)*k,Y=sp?q*k:H-(400-y)*k;hb.textContent=t;const w=hb.offsetWidth,h=hb.offsetHeight,r=zk.getBoundingClientRect(),a=an.getBoundingClientRect(),ya=Y-h-14,hidari=!sp&&a.top-r.top<ya+h&&a.bottom-r.top>ya?a.right-r.left+12:10,c=Math.max(hidari+w/2,Math.min(W-10-w/2,X+d*w*.3));
+ /* 顔から離れすぎるときと、説明の札にかかるときは出さない */
+ const dame=Math.abs(c-X)>w/2-8||(sp&&ya+h>a.top-r.top);hb.style.transform=`translate(${(c-w/2).toFixed(1)}px,${ya.toFixed(1)}px)`;hb.style.setProperty('--o',(X-c+w/2).toFixed(1)+'px');hb.classList.toggle('deta',!dame)};
+const hanasu=()=>{clearTimeout(ht);if(!hm||document.hidden)return;oku();if(still||tm)return;ht=setTimeout(()=>{hb.classList.remove('deta');ht=setTimeout(()=>{hi++;hanasu()},700)},3600)};
+new IntersectionObserver(([e])=>{hm=e.isIntersecting;hanasu()},{threshold:.15}).observe(zk);addEventListener('resize',()=>{if(hm)hanasu()});document.addEventListener('visibilitychange',hanasu);document.addEventListener('tome',hanasu);
 const hon=k=>{const[n,h,kn,sub,sf,pg,it,toku]=HON[k];$$('.satsu button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.b===k));
  $('.serifu b',an).textContent=kn;$('.serifu span',an).textContent=sf;$('h3',an).textContent=n;$('.fuku',an).textContent=sub;$('.toku',an).textContent=toku;keshiki(k);const s=$('.solid',an),a=$('.kau',an);s.href=k+'.html#read';s.textContent=(k==='year'?11:12)+'ページ目まで試し読み';a.href='https://mitsulab.booth.pm/items/'+it;a.textContent=`購入　500円（PDF ${pg}ページ）　↗`;
  an.classList.remove('deru');void an.offsetWidth;an.classList.add('deru');$('.kakari',an)._y?.kaeru(h)};
