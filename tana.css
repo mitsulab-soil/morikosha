@@ -51,7 +51,7 @@ html:has(.tana){background:#fffaf0}
 .mk-subhero h1+p,.mk-subhero h1+.mk-price{margin-top:20px}.mk-subhero p+p{margin-top:12px}.mk-subhero .mk-price{margin-top:18px}.mk-subhero h1+p{max-width:35em}
 .mk-subhero figure{align-self:end;position:relative;z-index:2}
 /* 絵は、木の額に入れて棚に立てる */
-.mk-subhero figure>:is(img,a,picture){display:block;width:100%;padding:12px;background:var(--ita);border-radius:5px;box-shadow:inset 0 0 0 1px #8a5a3440,inset 0 0 0 11px #d3a870,0 26px 30px -20px #5a3c0a80}
+.mk-subhero figure>:is(img,a,picture,video){display:block;width:100%;padding:12px;background:var(--ita);border-radius:5px;box-shadow:inset 0 0 0 1px #8a5a3440,inset 0 0 0 11px #d3a870,0 26px 30px -20px #5a3c0a80}
 .mk-subhero figure img{width:100%;aspect-ratio:16/10;object-fit:cover;object-position:top}
 .mk-subhero figcaption{position:absolute;right:28px;top:-17px;padding:5px 16px 6px;border-radius:3px;background:#fffdf7;font-size:13px;line-height:1.6;box-shadow:0 8px 16px -6px #5a3c0a59;rotate:1.2deg}
 /* 絵のない扉：こびとと道具を大きく */
@@ -288,7 +288,7 @@ html[lang=en] .hiroi>div:first-child>h1{font-size:clamp(42px,4.8vw,78px)}html[la
  .mk-faq{gap:16px}.mk-faq-dai{position:relative}.mk-faq-dai .tachi{position:absolute;right:-8px;bottom:-26px;width:128px;height:128px;margin:0}.mk-faq summary{padding:16px 20px;text-wrap:balance}.mk-faq details p{padding:0 20px 20px}
  .mk-cta{padding-top:64px}.mk-cta h2{font-size:min(7.4vw,38px)}.mk-shita{height:calc(var(--ban)*.72 + clamp(172px,48vw,250px))}.tana .mk-shita>.niwa{--t:clamp(126px,35vw,190px)}
  .tana:has(.talk-bar){padding-bottom:0}.mk-footer{padding:44px var(--yoko) 34px}.tana:has(.talk-bar) .mk-footer{padding-bottom:calc(92px + env(safe-area-inset-bottom))}.nazoru{margin-bottom:20px}.nazoru::before{left:24px;bottom:auto;top:-9px;border:7px solid #0000;border-bottom:10px solid var(--ki);border-top:0}.mk-other{gap:0 18px}.mk-two:has(>div>.mk-contact-form)>div:first-child{position:static}.mk-footer-links{grid-template-columns:repeat(2,auto);gap:0 26px}.mk-footer-bottom>span:last-child{display:none}
- .tana .info dl>div{grid-template-columns:4.5em minmax(0,1fr)}.info dd{word-break:auto-phrase}
+ .tana .info dl>div{grid-template-columns:5.2em minmax(0,1fr)}.info dd{word-break:auto-phrase}
  .pf{grid-template-columns:minmax(0,1fr)}.ph{width:156px}.pf-name{margin:16px 0 38px}.pf-name b{font-size:25px}.pf-name small>.nw:last-child{display:block}.pf-name small>.pf-sep:last-of-type{display:none}.pf-r{margin-top:44px}.tbl-fold{padding:0 20px}
  .en-works{grid-template-columns:minmax(0,1fr)}
  /* 図鑑・日本の町・質問 */
