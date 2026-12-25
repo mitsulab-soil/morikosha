@@ -16,7 +16,7 @@ const MO=[['ayumu','shokudo-6','もしも、お店まで一緒に歩けたら。
 const mc=$('.mochi'),gk=$('.gaku'),bt=$$('.moods button'),mood=$('#mood'),proof=$('.proof'),sm=$('.sumaho');let st=2;
 function erabu(){const[k,p,m]=MO[st],l=bt[st].getAttribute('aria-label').replace('　','　／　'),n=st;
  bt.forEach((b,i)=>b.setAttribute('aria-pressed',i===st));mood.innerHTML=tate.matches?`<b>${m.replace(/、/g,'、<wbr>')}</b>${l}`:`${m}<br>${l}`;proof.href=gk.href=`preview/${p}.html`;if(tate.matches)return;
- const pre=new Image;pre.onload=()=>{if(n!==st)return;const kae=()=>{if(n!==st)return;const im=$('img',gk),o=$('video',gk),v=o.cloneNode();v.className='';v.removeAttribute('src');v.dataset.pc=v.dataset.sp=`assets/moshi-${k}.mp4?v=k1225y`;V.delete(o);io.unobserve(o);o.pause();o.replaceWith(v);im.src=pre.src;im.alt=l;V.set(v,false);io.observe(v)};mc._y&&mc._y.kaeru?mc._y.kaeru(kae):kae()};pre.src=`assets/moshi-${k}.webp?v=k1225y`}
+ const pre=new Image;pre.onload=()=>{if(n!==st)return;const kae=()=>{if(n!==st)return;const im=$('img',gk),o=$('video',gk),v=o.cloneNode();v.className='';v.removeAttribute('src');v.dataset.pc=v.dataset.sp=`assets/moshi-${k}.mp4?v=k1226a`;V.delete(o);io.unobserve(o);o.pause();o.replaceWith(v);im.src=pre.src;im.alt=l;V.set(v,false);io.observe(v)};mc._y&&mc._y.kaeru?mc._y.kaeru(kae):kae()};pre.src=`assets/moshi-${k}.webp?v=k1225y`}
 bt.forEach((b,i)=>b.onclick=()=>{if(tate.matches)return sm.iku(i);if(i===st)return;st=i;erabu()});
 sm.addEventListener('ima',e=>{if(!tate.matches)return;st=e.detail;erabu();mc._y&&mc._y.hazumu&&mc._y.hazumu()});
 tate.addEventListener('change',erabu);if(tate.matches)erabu();
