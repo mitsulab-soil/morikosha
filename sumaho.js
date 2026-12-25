@@ -5,7 +5,7 @@
 const still=matchMedia('(prefers-reduced-motion: reduce)').matches,sp=matchMedia('(max-width:700px)');
 const hajime=ul=>{
  const L=[...ul.children],top=ul.classList.contains('sumaho'),G=top?L.map(l=>l.querySelector('video')):[],h0=+ul.dataset.hajime||0;let ima=-1,mi=false,tm=still,t=0,sawari=false;
- const f=()=>G.forEach((v,i)=>{if(i===ima&&mi&&!tm&&!document.hidden){if(!v.src)v.src=v.dataset.sp;v.play().then(()=>v.classList.add('ugoku')).catch(()=>{})}else v.pause()});
+ const f=()=>G.forEach((v,i)=>{if(i===ima&&mi&&!tm&&!document.hidden){if(!v.src)v.src=v.dataset.sp;v.play().then(()=>{const d=()=>v.classList.add('ugoku');v.requestVideoFrameCallback?v.requestVideoFrameCallback(d):d()}).catch(()=>{})}else v.pause()});
  const yoko=()=>ul.scrollWidth>ul.clientWidth+4;
  const miru=()=>{t=0;if(!ul.offsetWidth)return;if(!yoko()){if(ima>=0){L[ima].classList.remove('ima');ima=-1}return}const c=ul.getBoundingClientRect(),m=c.left+c.width/2;let b=0,d=1e9;L.forEach((l,i)=>{const r=l.getBoundingClientRect(),q=Math.abs(r.left+r.width/2-m);if(q<d){d=q;b=i}});if(b===ima)return;ima=b;L.forEach((l,i)=>l.classList.toggle('ima',i===b));f();ul.dispatchEvent(new CustomEvent('ima',{detail:b,bubbles:true}))};
  /* scrollBy だと、となりの1枚で止まる */
