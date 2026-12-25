@@ -23,7 +23,7 @@
 .mori .ba img{width:100%;height:100%;max-width:none}
 .yakusha{position:absolute;inset:0;width:100%;height:100%}
 .nuri{position:absolute;pointer-events:none}
-.kotonoha{position:absolute;inset:0;pointer-events:none}
+.seri{display:none}.kotonoha{position:absolute;inset:0;pointer-events:none}
 .iu{position:absolute;left:0;bottom:0;width:0;height:0;will-change:transform;transition:opacity .1s}
 .iu>span{position:absolute;left:0;bottom:0;transform:translateX(-50%);display:block;padding:6px 15px 8px;border-radius:15px;background:#fffdf7;color:#23261f;font:500 14px/1.6 var(--maru);white-space:nowrap;box-shadow:0 6px 18px #5a3c0a2e;animation:pon .26s cubic-bezier(.3,1.7,.5,1) both;transform-origin:50% 130%}
 .iu>span::after{content:"";position:absolute;left:calc(50% + clamp(-40px,var(--o,0px),40px));top:calc(100% - 1px);margin-left:-6px;border:6px solid #0000;border-top:8px solid #fffdf7;border-bottom:0}
@@ -100,7 +100,7 @@
 .iro:nth-child(10){color:#23261f!important}
 /* ── 代表とお知らせ */
 .futatsu{display:grid;grid-template-columns:minmax(0,1.24fr) minmax(0,1fr);gap:64px clamp(48px,7vw,104px);padding-inline:var(--yoko)}
-#about h2{margin-bottom:26px}#about p{font-size:16px;line-height:2.1}#about p+p{margin-top:14px}#about .na{margin-top:22px!important}
+#about h2{margin-bottom:26px}#about p{font-size:16px;line-height:2.1}#about p+p{margin-top:14px}#about .daihyo{display:flex;align-items:center;gap:24px;margin-top:36px}#about .daihyo img{display:block;flex:0 0 112px;width:112px;height:auto;aspect-ratio:4/5;object-fit:cover;object-position:50% 25%}#about .daihyo p{margin:0;font-size:14px;line-height:1.9}#about .daihyo b{display:block;font:500 22px/1.6 var(--min);letter-spacing:.1em}#about .daihyo i{display:block;margin-bottom:6px;font:italic 400 15px/1.5 "Cormorant Garamond",serif;letter-spacing:.08em}#about .daihyo a{display:inline-block;padding-block:8px;margin-block:-8px;text-underline-offset:.3em}#about .daihyo+.go{margin-top:26px}
 #news{position:relative}.kobo #news h2{padding:26px 0 0}#news>.tachi{position:absolute;right:0;top:-34px;width:150px;height:134px}
 .kobo #news ul{list-style:none;margin:22px 0 0}.kobo #news li{padding:14px 0 8px;border-top:1px solid var(--sen)}.kobo #news li:last-child{border-bottom:1px solid var(--sen)}.kobo #news time{display:block;font-size:13px;line-height:1.5;color:#5c6157;font-variant-numeric:tabular-nums}.kobo #news a{display:inline-flex;align-items:center;min-height:40px;font-size:15px;line-height:1.7}
 /* ── 相談：空に文、下に地面 */
@@ -112,13 +112,15 @@
 /* ═════ 縦長の画面（スマホ） ═════ */
 @media(max-width:1000px){.kobo .tobira .kotoba{gap:22px;left:44%}.mori .tsuri,.mori .shina{grid-template-columns:repeat(2,minmax(0,1fr))}.futa{grid-template-columns:1fr;margin:0 var(--yoko)}.setsumei{margin-top:20px}.kobo .annai{grid-template-columns:150px minmax(0,1fr)}.kobo .annai .go{grid-column:2;margin-top:16px;flex-direction:row;gap:4px 26px}.nakama2 .kabe{grid-template-columns:repeat(4,minmax(0,1fr))}.futatsu{grid-template-columns:1fr}.mori.kobo .dandori{grid-template-columns:1fr 1fr 1fr;gap:14px}}
 @media(max-aspect-ratio:1/1){
- .kobo{--yoko:22px;--ma:72px}
+ .kobo{--yoko:22px;--ma:60px}
  .mori.kobo h2{font-size:30px;line-height:1.5}.mori.kobo .chu{font-size:24px}
  .tobira{height:auto;padding-bottom:18px}.ba{position:relative;aspect-ratio:1118/1716}
  .kobo .tobira .kotoba{position:static;display:block;padding:0 22px;margin-top:-6px}
  .mori.kobo .tobira .lead{position:absolute;left:22px;top:82px;font-size:14.5px;line-height:1.95}
  .kobo .tobira .go{align-items:stretch;gap:2px}.kobo .tobira .go>a:not(.solid){justify-content:center}
  .kobo .tobira .yasumi{position:static;display:block;margin:-2px auto 0}
+ /* 縦長では、せりふを絵の上に出さず、絵の下の決まった場所に出す（2026-12-25） */
+ .mori.kobo .tobira .seri{display:flex;align-items:center;justify-content:center;gap:.7em;height:40px;margin:0 0 10px!important;font:500 14px/1.6 var(--maru);color:#3b2a08;transition:opacity .25s}.seri[data-kara]{opacity:0}.seri b{padding:1px 10px 2px;border-radius:99px;background:#fffdf7;font-weight:500;font-size:12px}
  .iu>span{font-size:13px;padding:5px 13px 7px}.zz i{font-size:16px}
  .dai{grid-template-columns:1fr;gap:12px}.dai p{font-size:15px;line-height:1.95}
  /* 棚と、つるした札 */
@@ -145,7 +147,11 @@
  .mori.kobo .satsu{grid-template-columns:repeat(9,27vw);gap:8px;overflow-x:auto;overflow-y:hidden;padding-top:18px;margin:-18px 0 -3.6vw;scrollbar-width:none;overscroll-behavior-x:contain}.satsu::-webkit-scrollbar{display:none}.kobo .hondana .niwa{margin-bottom:0}
  .kobo .annai{grid-template-columns:96px minmax(0,1fr);gap:0 12px;margin-top:20px;align-items:end}.kobo .kakari.niwa{--t:136px;height:118px;margin:0 -14px 0 -18px}.mori.kobo .setsu .serifu{font-size:14px;padding:8px 14px 9px;border-radius:14px;margin-bottom:10px!important}.serifu b{display:block;font-size:12px}.mori.kobo .setsu h3{font-size:23px}.kobo .setsu .fuku{font-size:14.5px}.kobo .annai .go{grid-column:1/-1;margin-top:14px;gap:2px 22px}.kobo .annai .solid{flex:1 0 100%}
  .mori .shina{gap:34px 14px;margin-top:18px}.shina .e{border-radius:14px}.mori.kobo .shina h3{font-size:16px;margin-top:12px!important}.shina p{font-size:13px;line-height:1.75}.mori.kobo .buy{font-size:13px;gap:0 14px}
- .tsuri .ato,.shina .ato{display:none}
+ /* 札は、絵・名前・値段だけに。くわしい説明は先のページで（2026-12-25） */
+ .mori.kobo :is(.tsuri,.shina) p:not(.ne,.junbi){display:none}.mori.kobo .tsuri .ne{margin-top:4px!important}.tsuri a{display:flex;flex-direction:column}.tsuri .ne{min-height:42px;display:flex;align-items:center;flex-wrap:wrap;column-gap:.2em}.mori.kobo .tsuri .mitsu{font-size:13px;line-height:1.6}.tsuri .iku{margin-top:auto}
+ .mori .shina{gap:36px 16px}.shina li{display:flex;flex-direction:column}.shina .ne{margin-top:4px!important}.shina .buy{display:flex;flex-direction:column;align-items:flex-start}
+ .shime #journey{display:none}.shime{justify-content:space-between}
+ .kobo #news li:nth-child(4){display:none}
  /* 十二の色 */
  .nakama2 .kabe{grid-template-columns:repeat(3,minmax(0,1fr))}.iro b{left:11px;top:9px;font-size:15px}.iro span{display:none}
  .futatsu{gap:72px}#about p{font-size:15px;line-height:2}#news>.tachi{width:128px;height:116px;top:-22px}.kobo #news li:nth-child(5){display:none}

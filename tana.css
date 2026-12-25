@@ -166,8 +166,9 @@ html:has(.tana){background:#fffaf0}
 /* ═════ 代表プロフィール・創業の思い ═════ */
 .sec{padding:var(--ma) var(--yoko)}.sec-h{margin-bottom:clamp(30px,3.2vw,48px)}.tana :is(.dai-n,.dai-l,.fold-i,.lb,.pf-sep){display:none}
 .pf{display:grid;grid-template-columns:minmax(0,.74fr) minmax(0,1fr);gap:44px clamp(40px,6.4vw,96px);align-items:start}
-.ph{padding:12px;background:var(--ita);border-radius:5px;box-shadow:inset 0 0 0 1px #8a5a3440,inset 0 0 0 11px #d3a870,0 26px 30px -20px #5a3c0a80}.ph img{width:100%;aspect-ratio:4/4.6;object-fit:cover}
-.pf-name{margin:22px 0 14px;font-size:14px;line-height:1.8}.pf-name b{display:block;font:500 28px/1.6 var(--min);letter-spacing:.08em}.pf-name small{font-size:14px}.pf-name small>.nw{display:block}
+/* 代表：写真は枠なしで小さく、まん中に。その下に名前と肩書き（2026-12-25） */
+.s-face .sec-h{text-align:center}.pf{row-gap:0}.pf-l{display:contents}.ph{grid-column:1/-1;width:212px;margin:0 auto}.ph img{width:100%;aspect-ratio:4/5;object-fit:cover;object-position:50% 30%!important}
+.pf-name{grid-column:1/-1;margin:20px 0 clamp(44px,4.6vw,66px);text-align:center;font-size:14px;line-height:1.8}.pf-name b{display:block;font:500 28px/1.6 var(--min);letter-spacing:.1em}.pf-name i{display:block;margin:0 0 8px;font:italic 400 16px/1.6 "Cormorant Garamond",serif;letter-spacing:.08em}.pf-name small{font-size:14px}.pf-name small>.nw{display:inline-block}.tana .pf-name .pf-sep{display:inline}
 .tbl summary{display:grid;grid-template-columns:minmax(0,1fr) 16px;gap:18px;align-items:center;min-height:64px;cursor:pointer;list-style:none}.tbl summary::-webkit-details-marker,.pf-cv summary::-webkit-details-marker{display:none}
 .pf-cv>summary{display:grid;grid-template-columns:minmax(0,1fr) 16px;gap:18px;align-items:center;min-height:60px;border-top:1px solid var(--sen);cursor:pointer;list-style:none}
 .tana :is(.tbl,.pf-cv)>summary::after{content:"";width:12px;height:12px;border:solid currentColor;border-width:0 1.5px 1.5px 0;transform:translateY(-3px) rotate(45deg);transition:transform .25s}.tana :is(.tbl,.pf-cv)[open]>summary::after{transform:translateY(3px) rotate(225deg)}
@@ -288,7 +289,7 @@ html[lang=en] .hiroi>div:first-child>h1{font-size:clamp(42px,4.8vw,78px)}html[la
  .mk-cta{padding-top:64px}.mk-cta h2{font-size:min(7.4vw,38px)}.mk-shita{height:calc(var(--ban)*.72 + clamp(172px,48vw,250px))}.tana .mk-shita>.niwa{--t:clamp(126px,35vw,190px)}
  .tana:has(.talk-bar){padding-bottom:0}.mk-footer{padding:44px var(--yoko) 34px}.tana:has(.talk-bar) .mk-footer{padding-bottom:calc(92px + env(safe-area-inset-bottom))}.nazoru{margin-bottom:20px}.nazoru::before{left:24px;bottom:auto;top:-9px;border:7px solid #0000;border-bottom:10px solid var(--ki);border-top:0}.mk-other{gap:0 18px}.mk-two:has(>div>.mk-contact-form)>div:first-child{position:static}.mk-footer-links{grid-template-columns:repeat(2,auto);gap:0 26px}.mk-footer-bottom>span:last-child{display:none}
  .tana .info dl>div{grid-template-columns:4.5em minmax(0,1fr)}.info dd{word-break:auto-phrase}
- .pf{grid-template-columns:minmax(0,1fr)}.ph{max-width:300px;margin:auto}.tbl-fold{padding:0 20px}
+ .pf{grid-template-columns:minmax(0,1fr)}.ph{width:156px}.pf-name{margin:16px 0 38px}.pf-name b{font-size:25px}.pf-name small>.nw:last-child{display:block}.pf-name small>.pf-sep:last-of-type{display:none}.pf-r{margin-top:44px}.tbl-fold{padding:0 20px}
  .en-works{grid-template-columns:minmax(0,1fr)}
  /* 図鑑・日本の町・質問 */
  .mk-subhero.hon{--yoko:22px;grid-template-columns:minmax(0,1fr)}.hon>div:first-child{padding-bottom:0}.hon .hyoshi{width:min(56vw,250px);margin:40px 0 0 auto;margin-right:4vw}.hon .hyoshi>span{right:-10px;top:-13px}.mk-subhero.hon:not(:has(>figure)){padding-bottom:calc(var(--ban)*.7)}.hon .mo-annai .tachi{left:-6px}.hon .mo-fuki{left:18px;right:auto;max-width:34vw;bottom:calc(var(--ban)*.72 + 126px);padding:9px 14px 10px;font-size:13px;line-height:1.65}.tana .hon>.niwa{left:30%}
@@ -305,3 +306,16 @@ html[lang=en] .hiroi>div:first-child>h1{font-size:clamp(42px,4.8vw,78px)}html[la
 @media(max-width:700px){.mo-annai~.niwa .fuki{display:none}}
 @media(max-width:960px){.tana .studio-head nav.open{background:#fffaf0;box-shadow:0 16px 20px #23261f14}.tana .studio-head nav.open a{border-color:#23261f1f}}
 @media(prefers-reduced-motion:reduce){.tana *,.tana ::before,.tana ::after{animation:none!important;transition:none!important}}
+
+.mlab{display:inline-block;padding-block:8px;margin-block:-8px;text-underline-offset:.3em}
+
+/* 気軽な相談（2026-12-25） */
+.muryo{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;font-size:14px}.muryo b{padding:5px 18px 6px;border-radius:99px;background:#fffdf7;font:500 17px/1.6 var(--maru)}
+.kigaru{display:grid;grid-template-columns:minmax(0,680px);justify-content:center;gap:40px}.kigaru form{position:relative}.kigaru form>.tachi{position:absolute;right:22px;top:-104px;width:150px;height:140px;pointer-events:none}
+.kigaru form h2{font-size:clamp(26px,2.4vw,34px)}.kigaru form>:is(label,fieldset){margin-top:34px!important}.kigaru label small{font-weight:400;font-size:13px}.kigaru legend{margin-bottom:10px}
+.tana .kigaru .mk-topics{border:0;padding:0}.tana .kigaru .mk-topics label{border:1.5px solid #dcd3bf;border-radius:99px;background:#fffdf9;padding:4px 18px;font-size:15px;transition:background .2s,border-color .2s}.tana .kigaru .mk-topics input{position:absolute;opacity:0;width:1px;height:1px}.tana .kigaru .mk-topics label:has(:checked){background:var(--ki);border-color:var(--ki);color:#23261f}
+.hitokoto{display:flex;flex-wrap:wrap;gap:8px;margin:4px 0 12px}.hitokoto button{min-height:44px;padding:4px 16px 5px;border:0;border-radius:16px;background:#fdebb4;color:#3b2a08;font:500 14px/1.6 var(--maru);cursor:pointer}.hitokoto button:hover{background:var(--ki)}
+.kigaru summary{display:inline-flex;align-items:center;min-height:46px;font-size:14px;text-decoration:underline;text-underline-offset:.4em;text-decoration-color:var(--sen2);cursor:pointer;list-style:none}.kigaru summary::-webkit-details-marker{display:none}.kuwashiku{margin-top:14px}.kuwashiku label{margin:12px 0 6px}
+.kigaru form>.mk-button{width:100%;margin-top:26px;min-height:62px;font-size:17px}.kigaru form>.mk-button+p{margin-top:12px;text-align:center}.mk-contact-result{margin-top:26px;padding-top:22px;border-top:1px solid var(--sen)}.mk-contact-result .mk-actions{margin-top:10px}
+.hoka-no{display:grid;grid-template-columns:1fr 1fr;gap:30px 40px}.hoka-no h3{font-size:19px}.hoka-no p{font-size:14px;line-height:1.9}
+@media(max-width:700px){.kigaru{gap:44px}.kigaru form>.tachi{right:4px;top:-78px;width:112px;height:104px}.hoka-no{grid-template-columns:1fr}.hitokoto button{padding-inline:14px}.kigaru form>.mk-button+p{text-align:left}}

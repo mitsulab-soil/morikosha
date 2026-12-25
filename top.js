@@ -6,7 +6,7 @@ const tb=$('.tobira'),oriru=()=>document.body.classList.toggle('oritta',scrollY>
 
 /* 動画：見えているあいだだけ動かす。「動画を止める」で全部止まる */
 const V=new Map,B=$$('.tomeru');let tm=still;
-const f=()=>{for(const[v,on]of V){if(on&&!tm&&!document.hidden){if(v.dataset.pc&&!v.src)v.src=tate.matches?v.dataset.sp:v.dataset.pc;v.play().then(()=>v.classList.add('ugoku')).catch(()=>{})}else v.pause()}
+const f=()=>{for(const[v,on]of V){if(on&&!tm&&!document.hidden){if(v.dataset.pc&&!v.src)v.src=tate.matches?v.dataset.sp:v.dataset.pc;v.play().then(()=>{const d=()=>v.classList.add('ugoku');v.requestVideoFrameCallback?v.requestVideoFrameCallback(d):d()}).catch(()=>{})}else v.pause()}
  document.dispatchEvent(new CustomEvent('tome',{detail:tm}));B.forEach(b=>{b.textContent=tm?'動画を動かす':'動画を止める';b.setAttribute('aria-pressed',tm)})};
 const io=new IntersectionObserver(l=>{l.forEach(e=>V.set(e.target,e.isIntersecting));f()},{rootMargin:'120px'});
 $$('.e>video,.gaku video,.shita-e video').forEach(v=>{V.set(v,false);io.observe(v)});B.forEach(b=>b.onclick=()=>{tm=!tm;f()});document.addEventListener('visibilitychange',f);f();

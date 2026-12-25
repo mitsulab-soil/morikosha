@@ -12,7 +12,7 @@
  const talk=document.querySelector('.studio-head .talk');
  if(talk&&!talk.hasAttribute('aria-current')&&!document.querySelector('#contact-builder')){
   const bar=document.createElement('div'),link=document.createElement('a'),isle=document.querySelector('.island'),end=document.querySelector('#top #contact .ways');
-  bar.className='talk-bar';link.href=talk.getAttribute('href');link.textContent=document.documentElement.lang==='en'?'Contact us　→':'制作の相談をする　→';bar.append(link);document.body.append(bar);
+  bar.className='talk-bar';link.href=talk.getAttribute('href');link.textContent=document.documentElement.lang==='en'?'Contact us　→':'気軽に相談する（無料）　→';bar.append(link);document.body.append(bar);
   if(isle&&'IntersectionObserver' in window){
    const seen=new Set();
    const watch=new IntersectionObserver(list=>{for(const e of list)e.isIntersecting?seen.add(e.target):seen.delete(e.target);bar.classList.toggle('away',seen.size>0)},{threshold:.12});
