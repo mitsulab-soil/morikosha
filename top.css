@@ -174,3 +174,5 @@
 @media(max-height:560px) and (min-aspect-ratio:1/1){.tobira{height:auto}.ba{position:relative}.kobo .tobira .kotoba{position:static;padding:14px var(--yoko) 6px;justify-content:space-between}}
 @media(prefers-reduced-motion:reduce){.zz i{opacity:.8}.zz i:nth-child(2){transform:translate(11px,-16px)}.zz i:nth-child(3){transform:translate(20px,-32px)}}
 @media(min-width:1001px) and (max-width:1280px){.kobo .tobira .kotoba{left:45%;gap:20px;top:92px}.kobo .tobira .kotoba .solid{white-space:nowrap}}
+/* 4つ並ぶとき、2段目との間（2026-12-26） */
+.yoto .tsuri li:nth-child(n+3){margin-top:24px}@media(max-width:760px){.yoto .tsuri li:nth-child(n+3){margin-top:12px}}
