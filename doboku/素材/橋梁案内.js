@@ -135,7 +135,7 @@ function openDesk(key,fromMenu=true){
  }
  pick(work?(i===4?5:i===3?3:1):i>=4?5:2)
  Array.from(group.children).forEach((b,n)=>b.setAttribute('aria-pressed',String(work&&[0,1,2,3,5,4][n]===i)))
- if(fromMenu)history.replaceState(null,'',location.href)
+ if(fromMenu)history.replaceState({bridgeMode:key},'',location.href)
  jump(guide)
 }
 menus.insertAdjacentHTML('beforeend','<p>鋼橋の施工を学ぶための一例です。個々の工事の手順や仕様は設計図書と適用基準の原本で確認してください。</p><h2 id="bgPile">基礎の施工例　既製杭</h2>')
@@ -242,7 +242,7 @@ function select(key,fromMenu=true){
   }
  }
  refresh=true;draw()
- if(fromMenu){history.replaceState(null,'',location.href);jump(guide)}
+ if(fromMenu){history.replaceState({bridgeMode:key},'',location.href);jump(guide)}
 }
 q('#bgReset').onclick=()=>select('all')
 view.onclick=e=>{
@@ -266,7 +266,7 @@ view.onclick=e=>{
 function route(){
  field.classList.remove('pileOpen')
  const hit=/^#field\/bridge\/(part[0-5]|stage[0-7]|work[1-5]|type[0-3]|book[0-5]|pile|all)$/.exec(location.hash)
- if(hit)history.replaceState(null,'','#field/bridge')
+ if(hit||location.hash==='#field/bridge')history.replaceState({bridgeMode:hit?.[1]||'all'},'','#field/bridge')
  const active=location.hash==='#field/bridge'
  guide.hidden=!active;field.classList.toggle('bridgeStart',active)
  if(!active){closeDesk();return}
