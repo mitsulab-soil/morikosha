@@ -1,0 +1,1 @@
+window.readPages({"source": "https://www.mlit.go.jp/river/shishin_guideline/gijutsu/gijutsukijunn/sekkei/pdf/sekkei_all_2026.pdf", "hash": "dbb63058e3b8cc063f74938a464b6ba782adcb97caf099c7481364d604bcec38", "extract": {"1": "国土交通省 河川砂防技術基準 設計編\n\n\n\n\n本統合版資料において、＜関連となる通知＞、＜参考となる資料＞に記載の指針・\nガイドライン・参考図書等に対し、令和７年６月時点の最新情報（最新版の発出日\n等）を参考のため赤字で記載している。"}})

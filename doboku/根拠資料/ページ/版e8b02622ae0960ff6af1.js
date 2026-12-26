@@ -1,0 +1,1 @@
+window.readPages({"source": "https://www.mlit.go.jp/tec/content/001990185.pdf", "hash": "ae9d1ba85098f4bd913021ad4e354b85010d3c28930cf9480611859343e18b41", "extract": {"1": "土木工事施工管理基準及び規格値（案）\n\n\n\n\n      令和8年3月\n\n     国 土 交 通 省"}})

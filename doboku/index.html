@@ -1,0 +1,36 @@
+<!doctype html><html lang="ja"><meta charset="utf-8"><meta name="referrer" content="no-referrer"><link rel="icon" href="/favicon.svg"><meta name="viewport" content="width=device-width,initial-scale=1"><title>自治体の土木実務ガイド｜杜工舎</title>
+<link rel="stylesheet" href="素材/style.css">
+<link rel="stylesheet" href="素材/杜工舎.css"><link rel="stylesheet" href="素材/まち.css"><link rel="stylesheet" href="素材/本棚.css"><link rel="stylesheet" href="素材/工房.css"><link rel="stylesheet" href="素材/見方の図.css"><link rel="stylesheet" href="素材/表紙.css"><body class="mori kobo"><header class="studio-head"><a class="sig" href="/"><img src="素材/杜工舎.svg" alt="" width="38" height="46"><span>杜工舎<small>MORIKOSHA</small></span></a><span class="devLabel">開発中</span><nav id="pages"><a href="#map">現場を探す</a><a href="#law">関連法令</a><a href="#ref">工事基準</a><a href="#study">工種一覧</a><a class="booksLink" href="#books">資料集・版履歴</a><a href="実務ノート.html">実務ノート</a><a href="流域を歩く.html">秩父の実地形</a></nav><button id="navToggle" aria-expanded="false" aria-controls="pages">メニュー</button></header>
+<main><details class="notice"><summary>ご利用前に　原本の確認と免責事項</summary><aside class="terms" style="background:#fff4d8;color:#493815;border-left:5px solid #b5781a;margin:0 0 15px;padding:10px 16px;font-size:14px;line-height:1.65"><strong>ご利用前に　｜　現場と基準書を結ぶ学習用の入口です。</strong>　実際の設計・積算・工事・点検では、必ず所属自治体の規程、契約図書、リンク先の国の基準・技術指針の原本を確認し、適用する版と現場条件に基づき権限のある担当者が判断してください。教材や添付の写しだけで施工・合否判定をしないでください。誤記や改訂の可能性があります。本サービスの利用に伴う施工不良、契約不履行、手戻り、再施工、費用負担その他の損害について、責任を負いかねます。</aside></details><section id="map"><div class="row cover">
+<h1>現場と、数千ページの基準書をつなぐ。</h1>
+<div class="coverIntro"><strong>自治体の土木実務ガイド</strong><p>現場を選んで、こびとと見てみよう。<br>図解から、基準書の該当ページへ。</p></div>
+
+<button class="animal kitten" aria-label="ねこのゆーに聞く" aria-expanded="false"><img alt="" src="素材/ねこのゆー.png"></button>
+<button class="animal chick" aria-label="小鳥のゆずに聞く" aria-expanded="false"><img alt="" src="素材/小鳥のゆず.png"></button>
+</div>
+<div class="mapLead"><span>実務では所属自治体の規程・契約図書と国の原本を必ず確認してください。</span></div>
+<button id="overlay" aria-pressed="false">関連法令を重ねる</button>
+<div id="groups" aria-label="分野別の表示"></div><div id="town"></div><div id="places" class="chips"></div></section>
+<section id="field" hidden><div class="row"><h1 id="title"></h1><a class="btn" href="#map">全景へ戻る</a></div>
+<div class="cols"><div><div id="canvasBox"></div><div class="chips"><button id="overview">全景で見る</button><button id="replay">解説を再生</button><button id="closeup">注目箇所へ</button><button id="larger" aria-label="拡大">＋</button><button id="smaller" aria-label="縮小">−</button></div><div id="machine"></div><small>ドラッグで角度を変更。画面は注目箇所を示す模式図です。寸法・施工手順・安全距離は表していません。</small><div id="basis" class="card"></div></div>
+<div><article class="card"><em>ゲンの解説</em><div id="answer"></div></article><details class="card"><summary>ツギの確認問題を開く</summary><h2 id="question"></h2><div id="options"></div><div id="feedback" aria-live="polite"></div></details><div id="extra"></div></div></div></section>
+<section id="works" hidden>
+ <div class="row"><h1 id="worksName"></h1><a class="btn" href="#map">全景へ戻る</a></div>
+ <div id="worksNav"></div><div class="cols">
+ <div><div id="basinStage"></div><div class="chips"><button id="nearW" aria-label="拡大">＋</button><button id="farW" aria-label="縮小">−</button><small>ドラッグで回転できます。位置関係の模式図です。</small></div></div>
+ <article class="card"><div class="speak"><i></i><b>ツギと見るポイント</b></div><p id="wf"></p><h2>資料で確認すること</h2><p id="wp"></p>
+ <a id="wSource"></a><p><a id="wIndex">発行元の掲載情報</a></p><small>現象や施設を見分けるための図です。危険度や避難、設計の判断には使えません。</small></article></div></section>
+<section id="books" hidden>
+<h1>資料集と版の履歴</h1>
+<p>発行元が掲載する資料を分野別にまとめました。現行版と、契約や設計に適用する版が異なることがあります。原本の適用日と自治体の指定を確認してください。</p>
+<div id="bookTools"><input type="search" aria-label="資料名・年・分野で検索" placeholder="橋、点検、令和6年など"><span id="bookCount" aria-live="polite"></span></div><div id="bookTypes"></div>
+<small>緑の見出しは最新掲載版です。適用開始前の資料も含みます。小さな文字は旧版、黒字は版の記録のみです。履歴は確認できた範囲を表示しています。</small>
+<div id="library"></div></section>
+<section id="law" hidden><h1>関連法令と技術資料</h1><p>施設ごとの入口です。法律・省令と技術的助言、共通仕様書では適用関係が異なります。施行日、管理者、契約で指定した版を確認してください。</p><input id="lawFind" placeholder="例　橋、河川法、災害" aria-label="法令検索"><div id="laws" class="grid"></div></section>
+<section id="ref" hidden><h1>工事基準を探す</h1><p>国土交通省 関東地方整備局「土木工事共通仕様書」令和8年3月改定。目次の条番号から本文のPDFページへ移動します。PDF閲覧ソフトにより先頭が開く場合は条番号で検索してください。</p>
+<div class="card"><a rel="noopener" href="https://www.ktr.mlit.go.jp/gijyutu/gijyutu00000035.html">国交省 関東地方整備局｜最新掲載版・施工管理基準・写真管理基準</a><p>発注者の適用版を確認してください。ここで検索するのは関東地方整備局の共通仕様書です。各自治体の実務要覧は検索対象外です。</p></div>
+<div class="chips"><input id="search" placeholder="例　側溝工、10-1-10-3、配筋" aria-label="条文を検索"><select id="chapter" aria-label="章を選択"><option value="">すべての章</option></select></div><p id="count"></p><div id="results"></div><button id="more">さらに表示</button></section>
+<section id="study" hidden><h1>市町村の工種一覧</h1><p>まず町の現場で、出典を確認しながら学びます。各地点で資料名・該当箇所を表示します。</p><div id="lessons" class="chips"></div>
+<div class="card"><h2>自治体実務の学習</h2><p>巡回・被災記録・数量計算・書類の区分は実務ノートで練習できます。</p><a href="実務ノート.html">実務ノートへ</a></div></section>
+<footer>一般的な解説です。実際の運用は所属自治体の取り決めに従ってください。　開発中　<a href="NOTICE.txt">出典・利用条件</a></footer></main>
+<script src="素材/three.min.js"></script><script src="根拠資料/copies.js"></script><script src="sites.js"></script><script src="town.js"></script><script src="index-data.js"></script><script src="素材/山の景観.js"></script><script src="素材/field.js"></script><script src="素材/machines.js"></script><script src="素材/groups.js"></script><script src="素材/app.js"></script><script src="素材/水の道.js"></script><script src="素材/案内役.js"></script><script src="素材/使い方.js"></script><script src="素材/部材.js"></script><script src="素材/現場案内.js"></script><script src="素材/工種.js"></script><script src="素材/見方の図.js"></script><script src="素材/意見.js"></script><script src="素材/表紙.js"></script><link rel="stylesheet" href="素材/資料.css"><script src="素材/資料台帳.js"></script><script src="素材/資料台帳_法令.js"></script><script src="素材/資料台帳_保全.js"></script><script src="根拠資料/版索引.js"></script><script src="根拠資料/法令抜粋.js"></script><link rel="stylesheet" href="素材/橋の仕事.css"><script src="素材/橋の仕事.js"></script><script src="素材/災害と川.js"></script><script src="素材/流域施設.js"></script><script src="素材/資料.js"></script></html>

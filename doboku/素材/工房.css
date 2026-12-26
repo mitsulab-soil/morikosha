@@ -1,0 +1,107 @@
+body.mori.kobo{background:linear-gradient(var(--ki) 0 365px,var(--ji) 365px);font-family:var(--maru);min-height:100vh}
+.kobo .studio-head{position:relative;display:flex;flex-wrap:nowrap;gap:20px;padding:0 var(--yoko);height:76px;background:var(--ki);border:none;z-index:10}
+.kobo .studio-head .sig{font:500 25px/1.18 var(--min);letter-spacing:.17em}
+.kobo .studio-head nav{margin-left:auto;gap:clamp(12px,1.65vw,36px)}
+.kobo .studio-head nav a{font-weight:500;font-size:14px}.kobo .studio-head nav .talk{padding:0 19px;border-radius:4px}
+.kobo main{max-width:none;padding:0 var(--yoko) 40px}
+.mori.kobo main .terms{background:#fff8dfbf!important;border:0!important;border-radius:8px;padding:9px 13px!important;font-size:12px!important;line-height:1.6!important;color:#413405!important}
+.mori.kobo main h1{font:500 clamp(29px,3vw,46px)/1.4 var(--min)!important;letter-spacing:.07em;color:#23261f!important}
+.kobo #map .row{margin:10px 0}.kobo #map .row p{font-size:14px;color:#443918}
+.kobo #startWalk,.kobo #overlay{border-radius:5px;font-size:15px;font-weight:500;padding:12px 16px}
+.kobo #startWalk{background:var(--midori);color:var(--ji)}.kobo #overlay{background:transparent;color:#25241c;border:1px solid #43371466}
+.kobo #overlay[aria-pressed=true]{background:#fffaf0}
+.kobo #uses{margin:0}.kobo #uses summary{color:#28291b;font-size:14px}
+#map .tana{margin:0 calc(-1 * var(--yoko));height:46px;position:relative}
+#map .tana .ita{position:absolute;height:clamp(28px,3.25vw,56px);width:100%;top:25px}
+#friends{display:flex;position:absolute;bottom:9px;right:var(--yoko);align-items:end;z-index:3}
+#friends button,.buddy button,.speak button{display:block;background:transparent;border:none;padding:0;margin:0}
+#friends button{width:88px;height:82px;transition:transform .2s}
+#friends button:hover{transform:translateY(-6px)}
+#friends i{width:88px;height:88px;display:block;background:url(tsugi.webp) 0 0/1056px 264px;animation:chiko .92s steps(8) infinite}
+#friends button:last-child i{background-image:url(gen.webp);animation-delay:-.5s}
+@keyframes chiko{to{background-position:-704px 0}}
+#friends .iu{position:relative;display:block;left:auto;bottom:18px;width:auto}
+#friends .iu span{position:relative;display:block;max-width:340px;white-space:normal;transform:none;font-size:13px}
+#friends .iu span:after{top:45%;left:100%;margin:0;border:7px solid transparent;border-left-color:#fffdf7}
+#friends .iu a{white-space:nowrap}
+.kobo #groups{margin:5px 0 9px;gap:7px;flex-wrap:wrap;overflow:visible}
+.kobo #groups .buddy{display:none}
+.kobo #groups button,.kobo #groups .zoneTab{display:flex;color:#242c20;font-size:13px;background:#fffdf6;border-radius:7px;border:1px solid #94895f75;padding:6px 12px}
+.kobo #groups button.zoneTab{display:none}.kobo #groups button[aria-pressed=true]{background:var(--midori);color:white}
+#groupTools{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+#groupTools input{width:220px;border-radius:6px;padding:7px 11px;font-size:14px}
+#groupTools a{font-weight:bold;font-size:14px;margin-left:6px}
+#town{outline:1px solid #40391924;border:4px solid #fffdf6;background:#d9efee;box-shadow:0 6px 30px #50371214}
+.kobo #town .district,.kobo .tsuri a{color:var(--zone);border:2px solid var(--zone);border-radius:10px;background:#fffdf6;font-weight:700}
+.kobo #town .district svg{color:inherit}.kobo #town .district:hover,.kobo .tsuri a:hover{background:#fff2b0}
+#map .basin{margin:0 0 9px}.kobo .routes{margin-top:27px}
+#map .tsuri{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(148px,1fr));gap:0 12px}
+#map .tsuri a{display:flex;justify-content:center;align-items:center;gap:5px;min-height:54px;text-decoration:none;font-size:15px;text-align:center;box-shadow:0 4px 0 #54381814}
+#map .tsuri svg{width:22px}#map .tsuri li:before,#map .tsuri li:after{top:0}
+#map #places{margin-top:16px}#map #places button{font-size:14px}
+#zoneMenu{border-radius:12px;padding:10px 14px;border-left:7px solid var(--zone);background:#fffdf6}
+#zoneMenu strong{color:var(--zone)}
+#workbook{padding:18px 22px;background:#fffdf7;border-radius:18px;margin:12px 0;box-shadow:0 4px 0 #3725020d}
+#workbook h2{margin:0 0 9px;font-size:23px}
+#workbook .lessonNav{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}
+#workbook button{border-radius:40px;padding:7px 14px;font-size:14px}
+#workbook .lessonPage{display:grid;grid-template-columns:1fr 1.08fr;gap:18px}
+#workbook .lessonPage>div{min-width:0}#workbook .lessonPage p{margin:6px 0 9px}
+#workbook .lessonPage a{font-size:14px}#workbook .lessonPage a+a{margin-left:12px}
+#workbook figure{margin:0}.sheet{overflow:hidden;position:relative;cursor:zoom-in;border:1px solid #d3d1c5;background:white}
+.sheet>div{position:relative}.sheet img{display:block;width:100%;height:auto}
+.sheet mark{position:absolute;outline:3px solid #d32518;background:transparent;outline-offset:1px;pointer-events:none}
+.sheet.zoom{max-height:480px;overflow:auto;cursor:zoom-out}.sheet.zoom>div{width:100%!important;margin:0!important}
+#workbook figcaption{font-size:12px;line-height:1.6;color:#515249}
+#workbook .refTools{display:flex;gap:7px;flex-wrap:wrap;margin:8px 0}
+#workbook canvas{display:block;width:100%;height:auto;border-radius:14px;background:#e3efea;touch-action:pan-y}
+#workbook .buddy{margin:7px 0;justify-content:start}
+#workbook .buddy i{flex:none}
+.kobo #field .row{margin:12px 0}.kobo #field .row .buddy{display:none}
+.kobo #field .card,.kobo #lens{background:var(--paper,#fffdf7);border-radius:16px}
+.kobo #lens{padding:15px}#field .cols{align-items:start}.kobo .card p{line-height:1.85}
+.kobo #field details summary{margin:0;cursor:pointer}.kobo #field details[open] summary{margin:0 0 9px}
+body.kobo:not(:has(#map:not([hidden]))){background:linear-gradient(var(--ki) 0 185px,var(--ji) 185px)}
+.kobo #law>h1,.kobo #ref>h1,.kobo #study>h1{margin:26px 0 12px}
+.kobo .card{border-radius:16px}
+#law .grid>.card{border-top:5px solid var(--zone,var(--midori))}
+#finder{margin:8px 0}#finder a{padding:8px 14px;background:white;display:inline-block;margin:4px;border-radius:12px}
+@media(max-width:1000px){.kobo{--yoko:15px}.kobo .studio-head{height:auto;flex-wrap:wrap;gap:5px;padding-block:10px}.kobo .studio-head nav{margin:0;gap:4px 13px;flex-wrap:wrap}.kobo .studio-head nav a{font-size:13px;min-height:28px}.kobo .studio-head nav .talk{padding:3px 9px}.kobo .studio-head .sig{font-size:19px}.kobo .studio-head .sig img{width:27px;height:34px}.kobo .studio-head .sig small{font-size:8px}#map .tana{height:66px}#map .tana .ita{top:48px;background-image:url(tana-sp.webp)}}
+@media(max-width:740px){.kobo{--yoko:11px}body.mori.kobo{background:linear-gradient(var(--ki) 0 370px,var(--ji) 370px)}
+.kobo #map .row{margin:5px 0;gap:7px}.kobo #map .row p{font-size:12px}
+.kobo #startWalk,.kobo #overlay{font-size:12px;padding:8px 10px}
+#friends{bottom:10px}#friends button,#friends i{width:64px;height:64px}#friends i{background-size:768px 192px;animation-name:kobitostep}
+#friends .iu span{max-width:calc(100vw - 162px);font-size:11px;line-height:1.5;padding:6px 9px}#friends .iu{bottom:10px}
+#map .tana{height:71px}#map .tana .ita{top:53px}
+#workbook .lessonPage{display:block}#workbook{padding:13px}#workbook button{font-size:13px;padding:6px 10px}
+#map .tsuri{grid-template-columns:repeat(3,minmax(0,1fr));gap:0 6px}#map .tsuri a{font-size:12px}#map .tsuri a svg{display:none}
+.kobo #groups button{font-size:12px;padding:5px 7px}#groupTools input{width:170px}
+.kobo #town .district{font-size:11px;padding:5px 6px;border-radius:8px}
+#town .district:last-child{left:24%!important;top:12%!important}
+#town .district:nth-last-child(2){left:77%!important}
+#town .district:nth-last-child(3){left:72%!important}
+}
+@media(prefers-reduced-motion:reduce){#friends i{animation:none}}
+#friends .iu .shut{display:inline;width:auto;height:auto;min-width:22px;color:#914120;margin:0 0 0 4px}
+#workbook .mini{margin:7px 0}#workbook .sheet>div{display:block}#workbook .sheet{display:flow-root}
+#workbook #parts{margin:0}
+#workbook .cutaway{max-width:400px;margin:0 auto 10px}
+#workbook .speak{background:#fff1c5}
+#workbook .card{margin:0;padding:13px;border:0;background:#fffdf6}
+#workbook .switches button{margin-right:5px;margin-bottom:4px}
+#workbook .switches button[aria-pressed=true]{background:#ffda70;color:#243326}
+@keyframes pon{from{opacity:0;scale:.6}}
+body.mori.kobo,body.kobo:not(:has(#map:not([hidden]))){background:#fffaf0}
+.kobo main{position:relative;isolation:isolate}
+.kobo main .terms{position:relative;margin-bottom:22px!important;background:#fff2cb!important}
+.kobo main .terms:before,#map .tana:before{content:"";position:absolute;bottom:-9px;left:calc(-1 * var(--yoko));right:calc(-1 * var(--yoko));height:130vh;background:var(--ki);z-index:-1}
+#map .tana:before{left:0;right:0;bottom:10px}
+#map .tana{height:45px;margin-bottom:10px}
+#map .tana .ita{top:auto;bottom:-10px;height:38px}
+#friends{bottom:17px}
+#map .tsuri{margin-top:0}
+.kobo #groups{padding-top:2px}
+#field .row h1{font-size:clamp(25px,2.5vw,38px)!important}
+#workbook .lessonPage small{font-size:13px}
+@media(max-width:1000px){#map .tana{height:74px}#friends{bottom:14px}#map .tana .ita{height:31px}}
+@media(max-width:740px){#groupTools{display:grid;grid-template-columns:repeat(4,auto);gap:2px 12px}#groupTools input{grid-column:1/5;width:100%}#groupTools a{margin:0}#friends .iu{bottom:5px}#friends .iu span{font-size:12px}.kobo main .terms{font-size:12px!important}.kobo #groups{margin-top:13px}#map .tana{height:81px}#map .tana:has(.shut){height:186px}}

@@ -1,0 +1,20 @@
+#fieldDiagram{margin:12px 0;padding:13px;background:#fffdf6;border:1px solid #d6dacc;border-radius:17px;font-family:var(--maru,sans-serif);color:#244c42;box-shadow:0 3px 0 #42634910}
+#fieldDiagram .fdHead{display:flex;align-items:center;justify-content:space-between;margin-bottom:9px;gap:6px;font-size:16px;line-height:1.5}
+#fieldDiagram .fdHead span{font-size:12px;color:#52685d;white-space:nowrap}
+#fieldDiagram .fdArt{position:relative;background:linear-gradient(#d9eeec,#f4f7ed);border-radius:11px;overflow:hidden;container-type:inline-size}
+#fieldDiagram svg{width:100%;display:block;height:auto}
+#fieldDiagram i{width:17cqw;height:17cqw;position:absolute;background:url(tsugi.webp) 0 0/1200% 300%;transform:translate(-50%,-50%) scaleX(var(--facing));animation:fdHello .76s steps(8) 1;filter:drop-shadow(0 2px 1px #21362344);pointer-events:none}
+#fieldDiagram i.gen{background-image:url(gen.webp)}
+@keyframes fdHello{to{background-position:-136cqw 0}}
+#fieldDiagram .fdBtns{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}
+#fieldDiagram .fdBtns button{font:inherit;font-weight:700;font-size:14px;min-height:41px;padding:5px 8px;flex:auto;border:1px solid #b9cfc5;border-radius:12px;background:#fff;color:#24594b;box-shadow:none;margin:0;line-height:1.45}
+#fieldDiagram .fdBtns button[aria-pressed=true]{background:#215c4a;color:#fff;border-color:#215c4a}
+#fieldDiagram .fdBtns button:focus-visible{outline:3px solid #cb7c27;outline-offset:1px}
+#fieldDiagram .fdLine{line-height:1.75;font-size:15px}
+#fieldDiagram .fdSource{display:block;border-top:1px dashed #cbd6cb;margin-top:9px;padding-top:8px;line-height:1.6;font-size:12px;color:#395f55;text-underline-offset:3px;overflow-wrap:anywhere}
+@media(prefers-reduced-motion:reduce){#fieldDiagram i{animation:none}}
+#field #diagramJump{display:none}
+@media(max-width:850px){
+  #field #diagramJump:not([hidden]){display:block;background:#215c4a;color:#fff;border:1px solid #215c4a;font-size:14px;padding:8px 12px;border-radius:12px}
+  #field #canvasBox{scroll-margin-top:64px}
+}

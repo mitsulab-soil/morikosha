@@ -1,0 +1,1 @@
+window.readPages({"source": "https://www.mlit.go.jp/river/shishin_guideline/gijutsu/gijutsukijunn/sekkei/pdf/sekkei_199705.pdf", "hash": "69c4355d7cf6c7e61f697da77cd129e0e23adec841de487da1d2b1ce940a02bd", "extract": {"1": "建設省 河川砂防技術基準(案) 設計編"}})

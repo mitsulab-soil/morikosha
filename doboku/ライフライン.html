@@ -1,0 +1,114 @@
+<!doctype html><html lang="ja"><meta charset="utf-8"><meta name="referrer" content="no-referrer"><link rel="icon" href="/favicon.svg"><meta name="viewport" content="width=device-width,initial-scale=1"><title>道路の下のライフライン｜杜工舎</title>
+<link rel="stylesheet" href="素材/style.css">
+<link rel="stylesheet" href="素材/杜工舎.css"><link rel="stylesheet" href="素材/まち.css"><link rel="stylesheet" href="素材/本棚.css"><link rel="stylesheet" href="素材/工房.css"><style>
+#util h1{padding-top:15px;font-size:clamp(26px,3vw,42px);color:#1f5c47}
+#util .pick{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+#util .pick a{padding:8px 17px;font-weight:bold;border:2px solid var(--u);background:#fffdf7;border-radius:24px;text-decoration:none;color:#213f35}
+#util .pick a[aria-current]{background:var(--u);color:#fff}
+#util .group{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:20px}
+#utilityStage{display:block;position:relative;background:linear-gradient(#d5ecec,#fff5d9);border-radius:22px;overflow:hidden;aspect-ratio:1.6;touch-action:pan-y}
+#utilityStage canvas{width:100%;height:100%;cursor:grab;display:block}
+#util .focus{font-weight:600;position:absolute;left:10px;top:10px;background:#fffdf7;padding:4px 12px;border-radius:24px;pointer-events:none;font-size:14px}
+#util .buttons{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
+#util .buttons button{padding:5px 16px;font-size:14px;border-radius:20px}
+#util .card{margin:0 0 12px;padding:16px 20px;line-height:1.8}
+#util .card h2{font-size:22px;line-height:1.47}
+#util .card small,#util .hint{font-size:13px;display:block;line-height:1.7}
+#util .card a{display:inline-block;font-size:14px}
+#util .voice{display:flex;align-items:center;border-radius:16px;background:#fff1bf;padding:8px 12px;gap:10px;margin-top:12px}
+#util .voice button{flex:none;width:62px;height:62px;border:0;padding:0;background:transparent url("素材/gen.webp") 0 0/744px 186px;animation:ugen .92s steps(8) infinite}
+#util .voice b{font-size:13px;display:block;color:#24533e}
+#util .voice div{font-size:15px}
+@keyframes ugen{to{background-position:-496px 0}}
+@media(max-width:860px){#util .group{display:block}#util .pick a{padding:6px 11px;font-size:14px}#util .card{margin-top:12px}#util .focus{font-size:12px}}
+@media(prefers-reduced-motion:reduce){#util .voice button{animation:none}}
+</style><link rel="stylesheet" href="素材/表紙.css"><body class="mori kobo"><header class="studio-head"><a class="sig" href="/"><img src="素材/杜工舎.svg" alt="" width="38" height="46"><span>杜工舎<small>MORIKOSHA</small></span></a><span class="devLabel">開発中</span><nav id="pages"><a href="index.html#map">現場を探す</a><a href="index.html#law">関連法令</a><a href="index.html#ref">工事基準</a><a href="index.html#study">実務教材</a><a href="実務ノート.html">実務ノート</a><a href="流域を歩く.html">秩父の実地形</a></nav><button id="navToggle" aria-expanded="false" aria-controls="pages">メニュー</button></header>
+<main><aside class="terms" style="background:#fff4d8;color:#493815;border-left:5px solid #b5781a;margin:0 0 15px;padding:10px 16px;font-size:14px;line-height:1.65"><strong>ご利用前に　｜　現場と基準書を結ぶ学習用の入口です。</strong>　実際の設計・積算・工事・点検では、必ず所属自治体の規程、契約図書、リンク先の国の基準・技術指針の原本を確認し、適用する版と現場条件に基づき権限のある担当者が判断してください。教材や添付の写しだけで施工・合否判定をしないでください。誤記や改訂の可能性があります。本サービスの利用に伴う施工不良、契約不履行、手戻り、再施工、費用負担その他の損害について、責任を負いかねます。</aside>
+<section id="util">
+<h1>道路の下のライフライン</h1>
+<p>共同溝は、道路管理者が道路の地下に設け、２以上の公益事業者の電線や管などを収める施設です。名前を選ぶと、模型の中の設備が色づきます。</p>
+<div class="pick" aria-label="設備を選ぶ"><a href="#power" style="--u:#99472c">電気</a><a href="#gas" style="--u:#7d5514">都市ガス</a><a href="#water" style="--u:#17618d">上水道</a><a href="#sewer" style="--u:#25634c">下水道</a></div>
+<div class="group">
+<div>
+<div id="utilityStage"><div class="focus" id="utilName"></div></div>
+<div class="buttons"><button id="turnLeft">左に回す</button><button id="turnRight">右に回す</button><button id="frontView">断面を正面から</button><button id="startView">初めの角度</button></div>
+<small class="hint">ドラッグでも回せます。４種類を比較するための模式図です。配列・色・隔壁・管径・深さ・離隔は説明用で、実際の埋設位置や共用条件、施工方法を示しません。</small>
+<div class="voice"><button id="utilGen" title="ゲンに聞く" aria-label="ゲンに聞く。別のポイントを表示"></button><div aria-live="polite"><b>ゲン　｜　押すと、もうひとこと</b><span id="utilWord"></span></div></div>
+</div>
+<div>
+<article class="card" aria-live="polite">
+<h2 id="utilKind"></h2><p id="utilDetail"></p>
+<a id="utilSource" rel="noopener"></a>
+<p id="utilWho" style="margin:12px 0 5px"></p>
+<a id="utilAct" href="https://laws.e-gov.go.jp/law/338AC0000000081#Mp-At_2" rel="noopener"></a>
+<small>e-Gov法令検索の現行条文へのリンクです。頁番号のない法令は条・項・号を表示しています。</small>
+</article>
+<article class="card">
+<em>共同溝工事　／　開削土工</em>
+<h2>掘る前に、位置をどう確かめる？</h2>
+<p>関東地方整備局のこの仕様書では、受注者は道路管理台帳などと占用者との現地確認によって埋設管の位置を明確にします。鋼矢板や仮設杭を施工する前の埋設物の有無の確認には、別の条件があります。第３項もあわせて確認してください。</p>
+<a href="https://www.ktr.mlit.go.jp/ktr_content/content/000941515.pdf#page=88" rel="noopener">国土交通省 関東地方整備局『土木工事共通仕様書』令和８年３月改定 第10編 10-11-5-1 第２・３項　冊子10-88頁／PDF 88頁 ↗</a>
+<small><a href="https://www.ktr.mlit.go.jp/gijyutu/gijyutu00000035.html" rel="noopener">改定・掲載先 ↗</a>　適用は所属自治体の規程と契約図書で確認してください。</small>
+</article>
+</div></div>
+<footer>杜工舎が各法令及び関東地方整備局の共通仕様書を基に要約し、立体図を独自に作成しました。<a href="https://www.ktr.mlit.go.jp/guide/copyright.html" rel="noopener">関東地方整備局の利用条件 ↗</a>　<a href="index.html#map">全景へ戻る</a>　<a href="NOTICE.txt">出典・利用条件</a></footer>
+</section></main>
+<script src="素材/three.min.js"></script>
+<script>
+(()=>{
+const $=id=>document.getElementById(id)
+const data={
+ power:['電気','電線','送電・配電に使う電線を見てみましょう。一般送配電事業では、事業者が維持・運用する送電用・配電用の電気工作物を使って電気の託送供給などを行います。','一般送配電事業者、送電事業者、配電事業者など','電気事業法 第２条第１項第８号','339AC0000000170#Mp-At_2','２',0xd9432b,'共同溝法の「電線」には、一定の電気通信事業に使われるものも含まれるよ。'],
+ gas:['都市ガス','ガス管','ガスを運ぶ導管です。一般ガス導管事業では、事業者が維持・運用する導管を使って供給区域で託送供給を行います。対象から除かれる場合は原文を確認してください。','一般ガス導管事業者、特定ガス導管事業者、ガス製造事業者','ガス事業法 第２条第５項','329AC0000000051#Mp-At_2','３',0xe9910b,'ガス管を見たら、共同溝法第２条第３項第３号で、どの事業者が挙げられているかを読んでみよう。'],
+ water:['上水道','水管','飲み水に適した水を供給する水道。水道施設には、取水・貯水・導水・浄水・送水・配水の各施設があります。模型では水を送る管に注目しましょう。','水道事業者、水道用水供給事業者','水道法 第３条第１項・第８項','332AC0000000177#Mp-At_3','４',0x1388ce,'水道施設には、水をきれいにする浄水施設も、水を配る配水施設も含まれるよ。'],
+ sewer:['下水道','下水道管','下水には、汚水と雨水があります。下水道は、下水を排除する排水施設、接続する処理施設や、これらを補うポンプ施設・貯留施設などを含む仕組みです。','公共下水道管理者、流域下水道管理者、都市下水路管理者','下水道法 第２条第１号・第２号','333AC0000000079#Mp-At_2','６',0x00815e,'「下水」は汚水だけを指すのかな？　下水道法第２条第１号には雨水も登場するよ。']
+}
+let repaint=()=>{},cur='power',n=0
+function say(){ $('utilWord').textContent=[data[cur][8],'共同溝の「２以上」は、設備の種類ではなく公益事業者の数を指すよ。第２条第５項を見てみよう。','開削土工の第２項には、台帳などのほかに、占用者との現地確認も出てくるよ。'][n%3] }
+function choose(){
+ const k=location.hash.slice(1);cur=Object.hasOwn(data,k)?k:'power';n=0
+ const d=data[cur]
+ document.querySelectorAll('#util .pick a').forEach(a=>{if(a.hash==='#'+cur)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')})
+ $('utilName').textContent='色の部分　'+d[1];$('utilKind').textContent=d[0]+'　／　'+d[1];$('utilDetail').textContent=d[2];$('utilWho').textContent='共同溝法に挙がる公益事業者の例　'+d[3]+'。'
+ $('utilSource').href='https://laws.e-gov.go.jp/law/'+d[5];$('utilSource').textContent=d[4]+' ↗'
+ $('utilAct').textContent='共同溝の整備等に関する特別措置法 第２条第３項第'+d[6]+'号・第４項・第５項 ↗'
+ say();repaint()
+}
+$('utilGen').onclick=()=>{n++;say()};window.addEventListener('hashchange',choose);choose()
+try{
+ const T=THREE,scene=new T.Scene(),G=window.utilityModel=new T.Group(),host=$('utilityStage')
+ G.name='共同溝の比較模型';scene.add(G);scene.add(new T.HemisphereLight(0xfffaff,0xe3e5f8,1.85))
+ const sun=new T.DirectionalLight(0xfff3ca,2);sun.position.set(-4,9,6);scene.add(sun)
+ const cam=new T.OrthographicCamera(-6,6,3.75,-3.75,.1,60)
+ const r=new T.WebGLRenderer({antialias:true,alpha:true});r.setPixelRatio(Math.min(devicePixelRatio,2));host.append(r.domElement)
+ const pieces=[]
+ function obj(g,c,x,y,z,k){
+  let m=new T.Mesh(g,new T.MeshStandardMaterial({color:c,roughness:.73}));m.position.set(x,y,z);G.add(m);if(k){m.name=data[k][1];pieces.push([m,k])}return m
+ }
+ const box=(x,y,z,w,h,d,c)=>obj(new T.BoxGeometry(w,h,d),c,x,y,z)
+ const stone=0xaebbb9
+ box(0,-2.05,0,7,.32,5,stone)
+ for(let x of [-3.35,0,3.35])box(x,-.37,0,.29,3.12,5,stone)
+ box(0,1.29,0,7,.3,5,stone);box(0,1.58,0,7.2,.3,5,0xc79966);box(0,1.83,0,7.5,.22,5,0x57636c)
+ for(let z of [-2,-.68,.68,2])box(0,1.95,z,.09,.03,.84,0xfff8d2)
+ for(let x of [-3,3])box(x,2,0,1.49,.15,5,stone)
+ function pipe(k,x,y,rad){
+ let m=obj(new T.CylinderGeometry(rad,rad,5.7,36),data[k][7],x,y,0,k);m.rotation.x=Math.PI/2
+ obj(new T.CircleGeometry(rad*.72,36),0x203844,x,y,2.856)
+ for(let z of [-1.86,1.86])box(x,y-rad-.065,z,rad*2+.2,.13,.22,0x66736d)
+ }
+ for(let i=0;i<4;i++)pipe('power',-2.73+i*.47,.48,.18)
+ pipe('gas',1.84,.37,.43);pipe('water',-1.67,-1.07,.61);pipe('sewer',1.84,-1.05,.67)
+ let angle=-.43,tilt=.35
+ function render(){G.rotation.order='XYZ';G.rotation.y=angle;G.rotation.x=tilt;cam.position.set(0,0,15);r.render(scene,cam)}
+ repaint=()=>{for(let [m,k] of pieces)m.material.color.set(cur===k?data[k][7]:0xa4b2ba);render()}
+ new ResizeObserver(()=>{r.setSize(host.clientWidth,host.clientHeight,false);render()}).observe(host)
+ $('turnLeft').onclick=()=>{angle-=.28;render()};$('turnRight').onclick=()=>{angle+=.28;render()}
+ $('frontView').onclick=()=>{angle=tilt=0;render()};$('startView').onclick=()=>{angle=-.43;tilt=.35;render()}
+ let x
+ host.onpointerdown=e=>{host.setPointerCapture(e.pointerId);x=e.clientX}
+ host.onpointermove=e=>{if(host.hasPointerCapture(e.pointerId)){angle+=(e.clientX-x)*.012;x=e.clientX;render()}}
+ repaint()
+}catch(e){$('utilityStage').textContent='この端末では立体図を表示できません。各設備の解説と法令リンクはそのまま使えます。';document.querySelector('#util .buttons').hidden=true;console.warn(e)}
+})()
+</script><script src="素材/意見.js"></script><script src="素材/表紙.js"></script><link rel="stylesheet" href="素材/資料.css"><script src="素材/資料台帳.js"></script><script src="素材/資料台帳_法令.js"></script><script src="素材/資料台帳_保全.js"></script><script src="根拠資料/copies.js"></script><script src="根拠資料/版索引.js"></script><script src="根拠資料/法令抜粋.js"></script><script src="素材/資料.js"></script></body></html>

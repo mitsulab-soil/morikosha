@@ -1,0 +1,45 @@
+杜工舎　自治体の土木実務ガイド　開発中
+国土地理院 標高タイル・地理院タイル（標準地図）を加工して作成。
+https://maps.gsi.go.jp/development/demtile.html
+https://maps.gsi.go.jp/development/ichiran.html
+工種別の技術資料の発行元・章節・参照先は各画面に記載。
+公的機関の推薦・監修を受けたものではありません。
+
+Three.js (MIT)
+Copyright 2010-2023 Three.js Authors
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+国土交通省ウェブサイトを出典とする図版
+https://www.mlit.go.jp/link.html
+https://www.mlit.go.jp/page/kanbo01_hy_003657.html
+https://www.ktr.mlit.go.jp/guide/copyright.html
+https://www.digital.go.jp/resources/open_data/public_data_license_v1.0
+国土交通省 道路局『橋梁定期点検要領』令和6年7月 PDF 370・390・400頁
+https://www.mlit.go.jp/road/sisaku/yobohozen/tenken/yobo7_16.pdf
+国土交通省 道路局『道路トンネル定期点検要領』令和6年9月 PDF 101・106頁
+https://www.mlit.go.jp/road/sisaku/yobohozen/tenken/yobo7_20.pdf
+国土交通省『道路橋示方書』Ⅰ編 令和7年8月通知 PDF 10・11頁
+https://www.mlit.go.jp/road/sign/kijyun/pdf/hashikouka.pdf
+杜工舎が各PDFの頁を画像化し、画面に注目範囲の赤枠を追加。原資料の写真の画素を加工せず、元の頁と出典を併記しています。説明・3Dの模式図は杜工舎が作成。公開機関が制作・認定した教材ではありません。
+
+本文の出典　各画面に表示する国土交通省、関東地方整備局などの公表資料。公表資料を杜工舎が抜粋・整形し、着目箇所を枠で囲んでいます。
+法令　e-Gov法令検索（https://laws.e-gov.go.jp/）と法令APIによる。見出し、改行、読み仮名を整理しています。
+最新掲載版が実際の設計や契約に適用されるとは限りません。現行の条文、指定された基準書、契約図書、所属自治体の取決めを確認してください。
+地図、3Dモデル、図解は実在する地点、事業、施設の設計や現状を表すものではありません。

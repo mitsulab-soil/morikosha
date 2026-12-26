@@ -1,0 +1,1 @@
+window.readPages({"source": "https://www.mlit.go.jp/tec/content/001464734.pdf", "hash": "cfa3b2bbe0292e6490b5948e75018332a042a2cbf25e236ba69e248f8229b289", "extract": {"1": "土木工事安全施工技術指針\n\n\n\n\n    令和４年２月\n\n国土交通省大臣官房技術調査課"}})

@@ -1,0 +1,270 @@
+@media screen{
+body.mori.kobo{--yoko:max(5.6vw,calc((100vw - 1460px)/2));--ki:#ffc43a;--maru:'Hiragino Maru Gothic ProN','Yu Gothic',sans-serif;background:#fffaf0}
+.kobo .studio-head{height:clamp(68px,5.8vw,90px);background:#ffca45;color:#28261d}
+.kobo .studio-head nav{gap:clamp(14px,1.8vw,38px)}
+#navToggle,.sr{display:none}
+h1 .sr{display:block;position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden;white-space:nowrap}
+.kobo .studio-head .sig{font:500 25px/1.23 'Yu Mincho',serif;letter-spacing:.16em}
+.kobo .studio-head nav a:not(.talk){box-shadow:none}
+body.kobo #map .cover{position:relative;display:block;height:17.9vw;margin:0 calc(-1 * var(--yoko));padding:0;background:radial-gradient(ellipse at 60% 60%,#ffe58b66,transparent 68%),linear-gradient(#ffca45,#ffbd32 40%,#efad2a 53%,#ffca45 85%);isolation:isolate}
+#map .cover h1{margin:0;padding:0}
+.cover img{display:block;width:100%;height:auto}
+.cover h1 img,.cover .miniBridge,.cover .animal,.coverIntro,.cover #startWalk{position:absolute;z-index:3}
+.cover h1 img,.cover .animal img,.cover .miniBridge img{filter:drop-shadow(.21vw .3vw .13vw #6f400d44) drop-shadow(.64vw -.31vw .73vw #85440459)}
+.cover h1 .first{bottom:51%;left:5.05%;width:52%}
+.cover h1 .second{bottom:-3%;left:5.05%;width:41.23%}
+.cover .topBoard{position:absolute;bottom:42%;width:100%;height:2.65vw;box-shadow:0 1.3vw 1.6vw -.66vw #7d46157a}
+.cover .miniBridge{width:19.4%;left:54%;bottom:-2%}
+.cover .animal{background:none;border:none;padding:0;box-shadow:none;border-radius:0;transition:transform .3s}
+.cover .kitten{width:7.3%;bottom:-3.6%;right:16.2%}
+.cover .chick{width:4.8%;bottom:-3%;right:11.4%}
+.cover .animal:is(:hover,[aria-expanded=true]),.cover .miniBridge:hover{transform:translateY(-6%) rotate(-4deg)}
+.cover .chick img{animation:chirp 5s infinite}
+.cover .kitten img{animation:meow 6s infinite;transform-origin:bottom}
+@keyframes chirp{0%,74%,86%,100%{transform:none}78%{transform:translateY(-20%) rotate(-9deg)}83%{transform:translateY(-8%)}}
+@keyframes meow{0%,62%,78%,100%{transform:none}69%{transform:rotate(5deg)}}
+#map .coverIntro{left:61%;top:2%;color:#39301e;font:500 clamp(13px,1.05vw,20px)/1.7 var(--maru);letter-spacing:.03em}
+#map .coverIntro strong{font:600 1.25em/1.6 var(--min)}
+.kobo #map .row .coverIntro p{margin:.3em 0;font:inherit;line-height:1.65;color:inherit}
+#map .cover #startWalk{right:5.6%;top:13%;font-size:clamp(13px,1.05vw,19px);padding:.9em 1.45em;border:0;border-radius:4px;box-shadow:0 3px 0 #143e31}
+#map .cover #startWalk:hover{background:#124332}
+#map .tana{height:2.55vw;z-index:0;margin-bottom:0}
+#map .tana .ita{height:100%;bottom:0;box-shadow:0 11px 19px -9px #71431766}
+#map .tana:before,main .terms:before{display:none}
+#map .cover #friends{inset:0;z-index:5;pointer-events:none;display:block}
+#map #friends button,#friends .iu{pointer-events:auto}
+#friends>button{position:absolute;bottom:-5%;left:45.6%;width:8.3vw;height:8.3vw}
+#friends>button:last-child{left:87.75%;bottom:-5%}
+#friends>button i{background-size:1200% 300%;height:100%;width:100%;animation-name:mkWalk}
+@keyframes mkWalk{to{background-position:72.727% 0}}
+#map #friends .iu{position:absolute;inset:auto 8% 42% auto;z-index:6}
+#map #friends .iu[hidden]{display:none}
+#map #friends .iu span{max-width:min(460px,90vw);padding:15px 20px;line-height:1.8;font-size:15px;box-shadow:0 10px 36px #21150530}
+#map #friends .iu span:after{left:80%;top:100%;border-color:#fffdf7 transparent transparent}
+.kobo .mapLead{display:flex;gap:10px;align-items:center;justify-content:space-between;margin:17px 0 11px;font-size:13px;color:#594d39}
+.notice summary{color:#355444;font-size:13px;cursor:pointer;text-decoration:underline;text-underline-offset:4px}
+.kobo .mapLead:has(details[open]){display:block}
+.kobo main .notice .terms{font-size:14px!important;margin:10px 0!important;background:#ffefc0!important;padding:14px!important;line-height:1.85!important}
+main>.notice{margin:18px 0}
+.kobo #groups{gap:7px;padding:0;margin:0 0 14px}
+.kobo #groups button:not(.zoneTab){font-size:14px;padding:8px 12px;border-radius:7px;min-height:43px}
+#map #groupTools{margin-left:auto;flex:1 1 210px;display:block;max-width:460px}
+#map #groupTools input{border-radius:7px;font-size:15px;width:100%;height:43px;background:#fff;border:1px solid #c4bcaa;padding-inline:16px}
+#map #groups #overlay{color:var(--midori);border-color:var(--midori);font-weight:600}
+#map #groups #overlay[aria-pressed=true]{background:var(--midori);color:white}
+.kobo #town{border:0;outline:0;border-radius:18px}
+#map .basin{margin:18px auto;gap:12px}
+#map .basin .utilList{display:flex;gap:15px;margin-left:auto}
+#map #uses{margin:25px 0;border-block:1px solid #ddcfb3;padding:15px 0}
+#map #uses summary{font:500 21px var(--min)}
+#map .tsuri{grid-template-columns:repeat(6,1fr)}
+#field .cols{grid-template-columns:minmax(0,1.42fr) minmax(0,1fr);gap:clamp(15px,2vw,36px)}
+#field .cols>div{min-width:0}
+#field .cols>div:first-child{position:sticky;top:10px;align-self:start}
+#field .row button{padding:8px 14px;font-size:14px}
+#field #canvasBox{overflow:hidden;border-radius:16px}
+#field #lens,#field .card,#field #workbook,#law .card,#fieldDiagram{box-shadow:0 9px 20px -13px #59390842;border:1px solid #e8dfca;background:#fffefa}
+#field #lens{margin-top:0}
+#law .grid>.card{border-top:4px solid var(--zone)}
+#law .grid,#lessons{margin-top:22px}
+#study #lessons{display:grid;grid-template-columns:repeat(4,1fr)}
+#study #lessons button{min-height:65px;font-size:16px;border:0;border-left:5px solid var(--zone,#26654f);background:#fff;color:#174733;text-align:left;padding:15px;box-shadow:0 9px 20px -13px #59390842}
+#study #lessons button:hover{background:#ffedbe}
+@media(max-width:1100px){
+.kobo .studio-head{height:65px;flex-wrap:nowrap;justify-content:space-between}
+#navToggle{display:block;color:#fff;background:#1f5c47;padding:6px 14px;min-height:38px;border-radius:4px}
+.kobo .studio-head nav#pages{display:none;position:absolute;top:100%;background:#ffcf54;left:0;right:0;padding:15px var(--yoko) 23px;gap:8px 12px;box-shadow:0 16px 24px #36150025}
+.kobo .studio-head nav#pages.isOpen{display:grid;grid-template-columns:1fr 1fr}
+.kobo .studio-head nav#pages a{min-height:40px;border-bottom:1px solid #79531333;font-size:15px}
+#map .coverIntro{top:4%;font-size:12px}
+.kobo #map .row .coverIntro p{line-height:1.4}
+#map .cover #startWalk{right:3%;font-size:12px;padding:.8em}
+#map .tsuri{grid-template-columns:repeat(4,1fr)}
+#study #lessons{grid-template-columns:repeat(3,1fr)}
+.kobo #groups button:not(.zoneTab){font-size:13px;padding:6px;gap:3px}
+}
+@media(max-width:850px){
+#field .cols{display:flex;flex-direction:column}
+#field .cols>div:first-child{position:static}
+#field .cols>div{width:100%}
+.kobo #map .row .coverIntro p{display:none}
+#map .coverIntro{left:60%;top:10%}
+#map .cover #startWalk{top:6%}
+#map #groupTools{max-width:none}
+.kobo .mapLead{flex-wrap:wrap;gap:3px}
+}
+@media(max-width:740px){
+body.mori.kobo{--yoko:3.8vw}
+.kobo .studio-head{height:56px;padding:8px 5vw}
+.kobo .studio-head .sig{font-size:19px}
+body.kobo #map .cover{height:46vw;background:linear-gradient(#ffca45,#ffbc35 35%,#ffcf55 75%)}
+.cover h1 .first{bottom:67%;width:91%;left:4%}
+.cover h1 .second{bottom:24.5%;width:72%;left:4%}
+.cover .topBoard{bottom:58%;height:5vw}
+#map .tana{height:5vw}
+#map .coverIntro{left:5%;top:auto;bottom:3%;font-size:clamp(11px,2.7vw,17px)}
+.cover .miniBridge{width:25%;left:40%;bottom:-3%}
+.cover .kitten{width:13%;right:10%;bottom:24%}
+.cover .chick{width:9%;right:2%;bottom:24%}
+#map .cover #startWalk{bottom:2%;top:auto;right:4%;font-size:clamp(11px,2.8vw,17px);padding:.6em .9em}
+#friends>button,#friends>button:last-child{bottom:18.5%;left:65%;width:17vw;height:17vw}
+#friends>button:last-child{left:87%;bottom:62%;width:14vw;height:14vw}
+#map #friends .iu{inset:auto 5% 0 auto}
+#map #friends .iu span{padding:10px 15px;font-size:13px}
+.kobo .mapLead{margin:10px 0;font-size:12px;gap:4px;line-height:1.55}
+.kobo .notice summary{font-size:12px}
+#map #groups{gap:5px;margin-bottom:9px}
+#map #groups button:not(.zoneTab){font-size:12px;min-height:34px;padding:5px 7px;flex:auto;justify-content:center}
+#map #groups svg{width:16px;height:16px}
+#map #groupTools{flex:1 1 52%}
+#map #groupTools input{font-size:16px;height:40px;padding-inline:9px}
+#map .tsuri,#study #lessons{grid-template-columns:repeat(2,1fr)}
+#map .basin .utilList{margin:0}
+#map .basin{gap:6px}
+#map #town .district{font-size:11px}
+}
+@media(prefers-reduced-motion:reduce){#map .cover *{animation:none!important;transition:none!important}}
+}
+@media screen{
+.kobo .studio-head nav{gap:clamp(10px,1.36vw,29px)}
+.kobo .studio-head nav .booksLink{font-weight:700}
+#map .coverIntro strong{font-size:1.15em}
+#map .cover #startWalk{right:4%}
+#map #friends .iu span{background:#fffdf7}
+#field .cols>div:first-child{position:relative;top:0}
+@media(min-width:851px){#field #canvasBox{position:sticky;top:5px;z-index:1}}
+@media(max-width:740px){
+.cover h1 .first{width:85%;left:2%}
+.cover h1 .second{width:66%;left:2%}
+#map .coverIntro{left:3%;bottom:4%}
+#map .coverIntro strong{font-size:clamp(10px,2.74vw,18px);letter-spacing:0}
+.cover .miniBridge{left:42.5%;width:22%}
+#friends>button{left:65%;width:14vw;height:14vw}
+#friends>button:last-child{left:85%}
+#map #groups button:not(.zoneTab){padding:6px 4px}
+}
+}
+@media screen{
+/* 全景を主画面に。画面の縦幅が小さいときも地図上のボタンが触れる余地を確保する。 */
+body.mori.kobo{--yoko:max(3.4vw,calc((100vw - 1580px)/2))}
+body.kobo .studio-head{height:64px;z-index:20}
+body.kobo #atlas{display:flex;position:relative;flex-direction:column;margin:0 calc(-1 * var(--yoko));height:calc(100svh - var(--headH,64px));min-height:520px;isolation:isolate;background:#fff9ed}
+body.kobo #map #atlas.expanded{position:fixed;inset:0;z-index:110;margin:0;height:100dvh;min-height:0}
+body.wideMap .studio-head,body.wideMap #atlas .cover,body.wideMap #atlas .fieldTools{display:none!important}
+body.wideMap{overflow:hidden}
+body.kobo #map #atlas .cover{height:66px;margin:0;display:flex;align-items:center;padding:0 var(--yoko);background:linear-gradient(#ffca45,#ffcd55);flex-wrap:nowrap;gap:2.2vw;border-bottom:3px solid #e4a733;z-index:7}
+#atlas .cover .coverIntro{position:static;font:500 15px var(--min);order:-1;flex-shrink:0;margin:0;color:#124635}
+#atlas .coverIntro strong{font-weight:600;letter-spacing:.02em}
+body.mori.kobo main #map #atlas .cover h1{font:500 clamp(20px,2.04vw,34px)/1.3 var(--min)!important;letter-spacing:.03em;color:#243e30!important;flex:1;white-space:nowrap}
+#map #atlas .cover #startWalk{position:static;order:9;background:transparent;color:#153d32;font-weight:600;box-shadow:none;font-size:14px;padding:7px 0}
+#atlas .cover .animal{position:relative;inset:auto;align-self:end;flex:none;min-width:0;margin:0 -1.15vw 0 -.6vw;width:56px}
+#atlas .cover .chick{width:42px;margin-right:0}
+#map #atlas #friends{position:static;display:flex;align-self:end;height:64px;order:0;margin:0 -1.7vw;flex-shrink:0}
+#atlas #friends>button,#atlas #friends>button:last-child{position:static;width:70px;height:70px;margin:-2px -7px}
+#map #atlas #friends .iu{top:95%;bottom:auto;right:4vw}
+#map #atlas #friends .iu span:after{top:auto;bottom:100%;left:60%;border-color:transparent transparent #fffdf7}
+#map #atlas #town{margin:0;border-radius:0;flex:1;width:100%;min-height:0;height:auto;box-shadow:none;overflow:hidden}
+#map #atlas .fieldTools{display:flex;gap:12px;align-items:center;padding:10px 2.4vw;background:#fffcf5;flex-shrink:0;box-shadow:0 3px 12px #264e4021;z-index:5}
+#map #atlas #groupTools{flex:1 1 auto;max-width:460px;min-width:155px;margin:0}
+#map #atlas #areas{display:flex;gap:4px;flex-wrap:nowrap;overflow:auto;scrollbar-width:thin}
+#map #areas button,#map #atlas #overlay,#map #atlas #byTask{display:flex;align-items:center;justify-content:center;white-space:nowrap;flex:none;background:none;border:1px solid transparent;padding:8px .7vw;min-height:40px;font-size:clamp(12px,.96vw,16px);font-weight:600;color:#203e34;border-radius:9px}
+#map #areas button:not(:first-child):before{content:'';height:.7em;width:.7em;border-radius:50%;background:var(--zone);margin-right:7px}
+#map #areas button:is(:hover,[aria-pressed=true]),#map #atlas #byTask[aria-expanded=true],#map #atlas #overlay[aria-pressed=true]{background:var(--zone,#1f5c47);color:white}
+#map #areas button[aria-pressed=true]:before{background:white}
+#map #atlas #overlay,#map #atlas #byTask{border-color:#b3c4b5}
+#map #atlas #overlay{margin-left:auto}
+#map #atlas #groups{display:none;position:absolute;right:2vw;top:126px;z-index:9;background:#fffdf6;padding:12px;box-shadow:0 6px 24px #3523012e;border-radius:12px}
+#map #atlas #groups.tasksOpen{display:flex}
+#map #atlas #finder{position:absolute;z-index:11;left:2.5vw;top:115px;max-width:min(650px,94vw);max-height:50vh;overflow:auto;padding:12px;background:#fffcf2;border-radius:15px;box-shadow:0 6px 24px #3523012e}
+#map #atlas .mapLead{margin:0;padding:7px 3vw;background:#fffaf0;font-size:12px;flex:none}
+#map #atlas .notice[open] .terms{position:absolute;bottom:38px;margin:0!important;left:3vw;right:3vw;background:#fff7da!important;z-index:10;box-shadow:0 2px 40px #2f271333}
+#atlas #zoneMenu{margin:0;min-height:64px;box-shadow:0 3px 12px #264e4021;z-index:4}
+#atlas #zoneMenu a{border-radius:8px;padding:6px 10px;font-size:14px}
+#town .kbt-land .kbt-nav{right:20px;bottom:18px;border:0;border-radius:12px;box-shadow:0 4px 20px #14372f40}
+#town .kbt-land .kbt-nav button{height:48px;width:49px;font-size:23px}
+#town .kbt-land .kbt-nav button:first-child,#town .kbt-land .kbt-nav .fillMap{width:69px;font-size:14px}
+#map #town .district{line-height:1.4;white-space:nowrap;font-size:clamp(13px,1vw,16px);padding:7px 13px;box-shadow:0 5px 16px #162e2c35;border-width:1.6px}
+@media(max-width:1120px){
+#map #atlas .fieldTools{flex-wrap:wrap;gap:5px 8px;padding:7px 2vw}
+#map #atlas #areas{order:6;width:100%;justify-content:space-between}
+#map #atlas #areas button{min-height:32px;padding:5px 10px}
+#map #atlas #groupTools{max-width:none}
+#map #atlas #groups{top:156px}
+#atlas .cover .coverIntro{display:none}
+}
+@media(max-width:740px){
+body.kobo .studio-head{height:53px}
+body.kobo #map #atlas .cover{height:46px;gap:7px;padding:0 3vw}
+body.mori.kobo main #map #atlas .cover h1{font-size:clamp(12px,3.3vw,18px)!important;letter-spacing:0}
+#map #atlas .cover #startWalk{display:none}
+#atlas .cover .animal{width:39px;margin:0 -3px}
+#atlas .cover .chick{width:28px}
+#map #atlas #friends{height:40px;margin:0 -6px}
+#atlas #friends>button,#atlas #friends>button:last-child{width:39px;height:43px;margin:-3px -5px}
+#map #atlas #groupTools{min-width:0;flex:1}
+#map #atlas #groupTools input{font-size:16px;height:36px;padding:0 8px}
+#map #atlas .fieldTools{gap:4px}
+#map #atlas #areas{justify-content:start;scrollbar-width:none}
+#map #atlas #areas button,#map #atlas #overlay,#map #atlas #byTask{font-size:12px;padding:6px;min-height:35px}
+#map #atlas #finder{top:80px}
+#map #atlas #groups{top:127px}
+#map #atlas .mapLead{font-size:11px;padding:6px 3vw;gap:1px}
+#map #town .district{font-size:11px;min-height:29px;padding:4px 6px}
+#town .kbt-land .kbt-msg{display:none}
+#town .kbt-land .kbt-nav{right:10px;bottom:10px}
+#town .kbt-land .kbt-nav button{height:42px;width:45px}
+#atlas #zoneMenu{max-height:135px;overflow:auto;gap:4px;padding:6px}
+#atlas #zoneMenu a small{display:none}
+#atlas #zoneMenu a{font-size:13px;min-height:32px}
+}
+}
+#worksNav,#worksIndex{display:flex;flex-wrap:wrap;gap:7px;margin:18px auto}
+#worksNav a,#worksIndex a{display:block;padding:7px 13px;text-decoration:none;color:#265647;border:1px solid #b3c7bd;border-radius:8px;background:#fffdf8;font-size:14px}
+#worksNav a[aria-current=true]{background:#215d49;color:#fff}
+#works .cols{align-items:start}
+#works .cols>div{min-width:0}
+#works .speak{justify-content:start;align-items:center}
+#basinStage{touch-action:none;border-radius:18px;background:linear-gradient(145deg,#cee6e9,#e9f3ed);cursor:grab}
+#basinStage canvas{display:block;width:100%;height:auto}
+#works .chips{margin-top:10px}
+.devLabel{white-space:nowrap;letter-spacing:.08em;font:500 12px var(--maru);color:#65400c;border:1px solid #83570e87;padding:3px 8px;border-radius:4px}
+#map .fieldTools #areas{gap:1px}
+#map #atlas #areas button{padding-inline:.55vw}
+#atlas #zoneMenu a[href^="#works"]{color:#176074;background:#eff9f6}
+#map #atlas .fieldTools{gap:8px}
+#map #atlas .kbt-nav button:focus-visible{outline:3px solid #ffbb11}
+body.kobo .studio-head{border-bottom:1px solid #825d141c}
+#map #atlas #friends .iu{right:3vw}
+#map #atlas .mapLead .notice{background:none}
+@media(max-width:1190px){.kobo .studio-head nav a{font-size:13px}.kobo .studio-head{gap:12px}.kobo .studio-head nav{gap:13px}}
+@media(max-width:1100px){#navToggle{margin-left:auto}}
+@media(max-width:740px){
+ #works .cols{display:block}#worksNav{flex-wrap:nowrap;overflow:auto}#worksNav a{flex:none}
+ #map #atlas #areas{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:3px;padding:0}
+ #map #atlas #areas button{font-size:11.5px;min-height:32px;text-overflow:ellipsis;white-space:normal;line-height:1.25;gap:3px}
+ #map #atlas #areas button:before{flex:none;margin:0;width:6px;height:6px}
+ #map #atlas .fieldTools{gap:4px}
+ #map #atlas #groups{top:166px}
+ #map #atlas #town .district{max-width:95px}
+ #map #atlas #zoneMenu{display:flex;max-height:110px;overflow:auto}
+ #map #atlas #zoneMenu[hidden]{display:none}
+ body.kobo #atlas{min-height:610px}
+ #map #atlas #town:not([data-home="1"]) .kbt-nav{bottom:6px}
+ #map #atlas .cover .animal{flex-shrink:1}
+ #map #atlas #friends{flex-shrink:0}
+ #map #atlas .mapLead{font-size:11px}
+ #map #atlas .cover .coverIntro{display:none}
+ #map #atlas #groups.tasksOpen{display:grid;grid-template-columns:1fr 1fr}
+}
+@media(max-width:380px){body.mori.kobo main #map #atlas .cover h1{font-size:3.12vw!important}#map #atlas #areas button{font-size:10.5px}#map #atlas #friends{display:none}#map #atlas .cover .animal{flex-shrink:0}#map #atlas .cover .kitten{width:39px}.kobo .studio-head{gap:9px}}
+@media(max-height:550px) and (orientation:landscape){body.kobo #atlas{min-height:445px}.kobo #atlas .mapLead>span{display:none}}
+
+#mobileTips,#mobileShortcuts{display:none}
+@media(max-width:740px) and (min-height:790px) and (max-aspect-ratio: 57/100){
+ #town[data-home="1"]:not(.tracing) #mobileTips{display:grid;gap:2px;width:100%;text-align:center;color:#264e43;position:absolute;inset:6% 0 auto;pointer-events:none;font-size:12px}
+ #mobileTips b{font:600 19px var(--min)}
+ #town[data-home="1"]:not(.tracing) #mobileShortcuts{position:absolute;inset:auto 0 14%;display:flex;gap:6px;align-items:center;justify-content:center}
+ #mobileShortcuts a{font-size:12px;text-decoration:none;font-weight:600;padding:7px;background:#ffffffc9;border-radius:7px;color:#264e43}
+}
+@media(max-width:740px){#map #atlas #areas button{font-size:clamp(10px,2.88vw,13px)}.kobo .mapLead>span{max-width:100%}}
+@media(max-width:1100px){.devLabel{font-size:11px}.kobo .studio-head .sig{margin-right:5px}}

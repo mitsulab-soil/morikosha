@@ -1,0 +1,53 @@
+body{--leaf:#1f5c47;--paper:#fffdf8;--sun:#ffc93f;--edge:#dedecf;color:#243b32}
+body>header{gap:16px;padding:8px 3.2%}header nav{gap:15px}header nav a{font-weight:600;font-size:14px}header nav .report{border-bottom:2px solid #eca933}
+main{padding:14px 3.2%}main .terms{font-size:12px!important;padding:8px 13px!important;margin-bottom:12px!important}
+#map .row{justify-content:flex-start;margin:0;gap:10px}#map .row>div{margin-right:auto}
+#uses{margin:0 0 5px}#uses summary{margin:0}#map h1{color:var(--leaf)}
+#groups{align-items:center;margin-bottom:3px}#groups button[aria-pressed=true],#groups button:hover{color:#253a30}#groups button,.basin button{border-color:#c8d4c3}
+#town{height:clamp(440px,min(49vw,65vh),810px);background:#d8ebea;box-shadow:0 0 0 1px #d7e3d8,0 6px 0 #ebecdb}
+#town .district{font-size:14px;padding:6px 12px;border:1.5px solid #fff;box-shadow:0 3px 0 #22584535,0 5px 12px #17362622}
+#town .district svg{color:var(--leaf)}
+#zoneMenu{display:flex;align-items:center;flex-wrap:wrap;gap:7px;margin-bottom:10px}
+#zoneMenu[hidden],#parts[hidden]{display:none}
+#zoneMenu a,.routes a{color:var(--leaf);text-decoration:none;font-weight:bold}
+#zoneMenu a,#zoneMenu button,.mini button,.switches button,.promenade button{border-radius:18px;border:1px solid #cbd7c9;background:var(--paper);padding:6px 13px;font-size:14px;color:var(--leaf)}
+#zoneMenu a small{display:block;font-size:12px;font-weight:400}
+#zoneMenu a:hover,.routes a:hover,.switches button[aria-pressed=true],.mini button:hover{color:#193629;background:#ffda70}
+.routes{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:18px}
+.routes article{background:var(--paper);padding:15px 20px;border-radius:20px;border:1px solid var(--edge)}
+.routes b{display:block;font:700 19px/1.7 'Hiragino Mincho ProN',serif}
+.routes a{display:inline-block;margin-right:14px;font-size:14px;font-weight:400}
+.promenade{position:relative;display:flex;justify-content:space-between;align-items:center;margin:14px 0 0;min-height:62px;border-bottom:1px dashed #bfccb6}
+.promenade i,.speak i{width:64px;height:64px;flex:none;background:url(tsugi.webp) 0 0/768px 192px;animation:kobitostep .85s steps(8) infinite}
+.promenade i{position:absolute;bottom:0;left:25%;background-image:url(gen.webp);animation:kobitostep .85s steps(8) infinite,roam 17s linear infinite}
+@keyframes roam{0%{left:25%}49%{left:75%;transform:scaleX(1)}50%{left:75%;transform:scaleX(-1)}99%{left:25%;transform:scaleX(-1)}}
+.speak{display:flex;align-items:center;gap:5px;padding:9px 12px 9px 0;border-radius:20px;background:#eaf2df;color:#234736;font-size:15px;margin:10px 0}
+.speak b{color:var(--leaf);font-size:14px}.speak a{white-space:nowrap}
+#digest .speak,#basis .speak{background:#fff0bc}#digest i,#basis i{background-image:url(gen.webp)}
+#field .row{gap:10px;margin-bottom:9px;justify-content:flex-start}
+#field .row h1{color:var(--leaf)}
+.mini,.switches{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.mini a{font-size:14px;padding:5px 9px}
+#lens .speak{margin-top:0}.card{box-shadow:0 3px 0 #27322508}
+#options button{border-radius:15px}#parts a{display:block;font-size:13px;margin-top:8px}
+#parts .cutaway{background:radial-gradient(#fff,#e7f1ef);border-radius:18px;margin-bottom:9px}
+#parts canvas{display:block;width:100%;max-height:240px;object-fit:contain;touch-action:pan-y;cursor:grab}
+#parts p{margin:10px 0 4px;font-weight:600}#parts small{font-size:12px}
+#results .line{background:var(--paper);padding:13px}#results .line:first-child{border-radius:15px 15px 0 0}
+#places{margin-top:12px}footer{line-height:1.9}
+.calm *{animation:none!important;transition:none!important}
+@media(max-width:980px){.routes{grid-template-columns:1fr;gap:5px}.routes b{font-size:16px}.routes article{padding:9px 15px}.promenade i{display:none}#groups .buddy{display:none}}
+@media(max-width:740px){
+body>header{gap:4px;padding:7px 11px}.brand img{height:32px;width:26px}header nav{gap:6px 12px}header nav a{font-size:13px}
+header .brand em{margin:0 9px 0 0;padding-right:9px}body>header strong{font-size:11px}
+main{padding:10px}main .terms{font-size:11px!important;margin-bottom:8px!important}
+#map h1{font-size:19px}#map .row p{font-size:12px}#map .row{gap:5px}
+#startWalk,#overlay{padding:8px 11px;font-size:12px}#groups button{font-size:12px;padding:5px 7px}
+#groups{gap:5px}.basin{gap:4px}.basin span{font-size:11px}
+#town{min-height:345px;height:clamp(345px,81vw,470px)}
+#town .district{font-size:11px;padding:5px 6px}
+#field .row h1{font-size:20px}.promenade b{font-size:14px}
+#zoneMenu a,#zoneMenu button{font-size:13px;padding:5px 9px}
+.speak{font-size:14px}.speak i{margin:0 -4px}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.promenade i{display:none}}

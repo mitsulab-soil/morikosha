@@ -1,0 +1,1 @@
+window.readPages({"source": "https://www.mlit.go.jp/mizukokudo/river/content/001850387.pdf", "hash": "41a6819c16229be8b2e35bc3cda70289489961dbb0298675c5d53a953f7ac018", "extract": {"2": "目 次\n\n\n\n\n  ０．激甚化・頻発化する自然災害\n  １．災害復旧制度\n  ２．災害復旧事業と改良復旧事業の概要\n  ３．災害復旧事業の留意点\n  ４．災害復旧における最近の取組\n\n\n                       2"}})

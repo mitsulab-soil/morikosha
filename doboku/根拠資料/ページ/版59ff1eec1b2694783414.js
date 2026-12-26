@@ -1,0 +1,1 @@
+window.readPages({"source": "https://www.mlit.go.jp/road/sisaku/yobohozen/tenken/yobo7_12.pdf", "hash": "85a9cc24ed0b688012d467167e16f3cc0f0de593825e54c6331439f87a17d513", "extract": {"2": "本要領の位置づけ\n\n 本要領は、道路法施行令 35 条の２第１項第２号の規定に基づいて行\nう点検について、最小限の方法、記録項目を具体的に記したものです。\n なお、道路の重要度や施設の規模などを踏まえ道路管理者が必要に応\nじて、より詳細な点検、記録を行うことを妨げるものではありません。"}})

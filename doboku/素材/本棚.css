@@ -1,0 +1,28 @@
+/* 杜工舎HPの共通ヘッダー・工房の装い・吹き出し・檜の棚・吊り札 */
+:root{--maru:"Zen Maru Gothic","Hiragino Maru Gothic ProN",sans-serif;--sumi:#17201b;--mori:#16211c;--kami:#e9ede7;--usu:#dde3dc;--sen:#17201b33;--hinoki:#b8722f;--akari:#ffb56b;--min:"Zen Old Mincho","Hiragino Mincho ProN","Yu Mincho",serif;--kaku:"Zen Kaku Gothic New","Hiragino Kaku Gothic ProN",sans-serif}
+.studio-head{box-sizing:border-box;position:sticky;top:0;z-index:12;display:flex;justify-content:space-between;align-items:center;height:86px;padding:0 6vw;font:14px/1.5 'Hiragino Kaku Gothic ProN',sans-serif}
+.studio-head *{box-sizing:border-box}
+.studio-head a,.studio-head button{text-decoration:none;color:inherit;width:auto;min-height:44px;margin:0;border-radius:0;background:none;box-shadow:none;letter-spacing:.045em;white-space:nowrap;font:inherit;cursor:pointer}
+.studio-head .sig{display:flex;align-items:center;gap:11px;font:500 25px/1.25 'Yu Mincho',serif;letter-spacing:.17em}
+.studio-head .sig img{width:38px;height:46px;object-fit:contain}
+.studio-head .sig small{display:block;font:10px/1.6 Georgia,serif;letter-spacing:.19em;color:#38584b}
+.studio-head nav,.studio-head #nav{display:flex;align-items:center;gap:clamp(14px,2.1vw,44px);font:inherit}
+.studio-head nav a{display:flex;align-items:center;padding:0;border:0;position:relative}
+.studio-head nav a:not(.talk)::after{content:"";position:absolute;inset:auto 0 2px;height:1px;background:#99662d;transform:scaleX(0);transform-origin:left;transition:transform .24s}
+.studio-head nav a:is(:hover,[aria-current],:focus-visible)::after{transform:scaleX(1)}
+.kobo{--ji:#fffaf0;--ki:#ffc93f;--midori:#1f5c47;--shu:#d9432b;--ita:#c79a63;--sen:#23261f24;--maru:"Zen Maru Gothic","Hiragino Maru Gothic ProN",sans-serif;--yoko:max(28px,calc((100vw - 1240px)/2));--ma:clamp(84px,8.4vw,128px);background:var(--ji);color:#23261f}
+.kobo main{display:block}.kobo section{position:relative}
+.kobo .studio-head{background:none;color:#23261f;transition:background .3s,box-shadow .3s}
+.kobo .studio-head .sig img{filter:none}.kobo .studio-head .sig small{color:#23261fcc}
+.kobo.oritta .studio-head,.kobo .studio-head:has(nav.open){background:#fffaf0f7;box-shadow:0 1px 0 #23261f1a}
+.kobo .studio-head nav a:not(.talk)::after{background:currentColor}
+.kobo .studio-head nav .talk{background:var(--midori);color:#fffaf0}.kobo .studio-head nav .talk:hover{background:#2c7358}
+.mori.kobo .studio-head nav.open,.mori.kobo .studio-head #nav.open{background:#fffaf0}.mori.kobo .studio-head nav.open a{border-color:#23261f1f}
+.iu>span{position:absolute;left:0;bottom:0;transform:translateX(-50%);display:block;padding:6px 15px 8px;border-radius:15px;background:#fffdf7;color:#23261f;font:500 14px/1.6 var(--maru);white-space:nowrap;box-shadow:0 6px 18px #5a3c0a2e;animation:pon .26s cubic-bezier(.3,1.7,.5,1) both;transform-origin:50% 130%}
+.iu>span::after{content:"";position:absolute;left:calc(50% + clamp(-40px,var(--o,0px),40px));top:calc(100% - 1px);margin-left:-6px;border:6px solid #0000;border-top:8px solid #fffdf7;border-bottom:0}
+.iu[data-k=r]>span::after,.iu[data-k=l]>span::after{top:calc(50% - 6px);left:-7px;margin:0;border:6px solid #0000;border-right:8px solid #fffdf7;border-left:0}.iu[data-k=l]>span::after{left:auto;right:-7px;border:6px solid #0000;border-left:8px solid #fffdf7;border-right:0}.iu[data-k=d]>span::after{top:-7px;border:6px solid #0000;border-bottom:8px solid #fffdf7;border-top:0}
+.iu b{display:block;font-weight:500;font-size:12px;line-height:1.5;color:#8a4f16}
+.tana{position:relative}.ita{display:block;position:relative;z-index:1;height:4.536vw;background:url(tana-pc.webp) 50% 0/100% 100%}
+.kobo .tana .niwa{--t:clamp(112px,8.6vw,170px);--g:20px;position:relative;z-index:3;height:calc(var(--t)*.95);margin-bottom:calc(-20px - 1.15vw)}
+.tsuri li{position:relative;padding-top:clamp(34px,3.4vw,54px);transform-origin:50% 0}
+.tsuri li::before,.tsuri li::after{content:"";position:absolute;top:-.9vw;bottom:calc(100% - clamp(34px,3.4vw,54px) - 4px);width:4px;border-radius:2px;background:linear-gradient(90deg,#d8ab6d,#97683a)}.tsuri li::before{left:17%}.tsuri li::after{right:17%}

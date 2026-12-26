@@ -1,0 +1,1 @@
+window.readPages({"source": "https://www.mlit.go.jp/road/sisaku/yobohozen/tenken/yobo4_3.pdf", "hash": "188fd9d7b37fb8b4d8af1793ebc5872e7ca804eb0e90b13b01eb2535a07d11e8", "extract": {"2": "本要領の位置付け\n\n 本要領は、道路法施行規則第４条の５の６の規定に基づいて行う定期点検に\nついて、道路管理者が遵守すべき事項や法令を運用するにあたり最低限配慮す\nべき事項を記したものです。\n なお、定期点検を行う際に参考となる技術的な留意点は、付録１ 定期点検の\n実施にあたっての一般的な注意点等を参考にしてください。"}})

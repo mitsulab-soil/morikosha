@@ -1,0 +1,35 @@
+<!doctype html><html lang="ja"><meta charset="utf-8"><meta name="referrer" content="no-referrer"><link rel="icon" href="/favicon.svg"><meta name="viewport" content="width=device-width,initial-scale=1"><title>静岡の流域を歩く｜自治体の土木実務ガイド</title>
+<link rel="stylesheet" href="素材/style.css">
+<link rel="stylesheet" href="素材/杜工舎.css"><header><a href="index.html#map" class="brand"><img src="素材/杜工舎.svg" alt=""><em>杜工舎<small>MORIKOSHA</small></em>自治体の土木実務ガイド</a><nav><a href="index.html#map">町へ</a><a href="index.html#law">関連法令</a><a href="index.html#ref">工事基準</a><a href="index.html#study">実務教材</a><a href="実務ノート.html">実務ノート</a><a href="流域を歩く.html">秩父の実地形</a></nav></header>
+<main><aside class="terms" style="background:#fff4d8;color:#493815;border-left:5px solid #b5781a;margin:0 0 15px;padding:10px 16px;font-size:14px;line-height:1.65"><strong>ご利用前に　｜　現場と基準書を結ぶ学習用の入口です。</strong>　実際の設計・積算・工事・点検では、必ず所属自治体の規程、契約図書、リンク先の国の基準・技術指針の原本を確認し、適用する版と現場条件に基づき権限のある担当者が判断してください。教材や添付の写しだけで施工・合否判定をしないでください。誤記や改訂の可能性があります。本サービスの利用に伴う施工不良、契約不履行、手戻り、再施工、費用負担その他の損害について、責任を負いかねます。</aside><style>.terrain{display:grid;grid-template-columns:1.3fr 1fr;gap:26px;align-items:start}#relief{width:100%;aspect-ratio:1.25;touch-action:pan-y;background:#deebdf;border-radius:24px}article{padding:18px;margin-bottom:12px}article p{margin-bottom:8px}article a{font-size:14px}#valleyIntro{display:flex;flex-wrap:wrap;align-items:center}#valleyIntro h1{margin:0}input[type=range]{width:135px;vertical-align:middle}@media(max-width:850px){.terrain{display:block}}</style>
+<div id="valleyIntro"><h1>静岡の山から、駿河湾へ。</h1></div>
+<p>尾根に囲まれた谷をたどると、川の両側に平地が広がります。道や市街地の形と重ねてみましょう。</p>
+<div class="terrain"><div><canvas id="relief" aria-label="静岡周辺の立体地形"></canvas>
+<div class="chips"><button id="layer" aria-pressed="false">地図を重ねる</button><button id="flat">真上から</button><button id="tilt">斜めから</button><label>高さ <input type="range" id="rise" min="1" max="6" value="3"><output id="mult">3倍</output></label></div>
+<p>色は標高の目安です。低地は淡い緑、山地は深緑から茶色、高い尾根は白。上が北。横幅は約64 km。海などの標高欠測部は高さ0で表示。施設の事例には画面の範囲外も含みます。</p>
+<small>国土地理院「<a href="https://maps.gsi.go.jp/development/demtile.html">標高タイル</a>」「<a href="https://maps.gsi.go.jp/#9/35.174/138.164/">標準地図</a>」を加工して作成。ズーム9、列452、行202。地形の読み取り用で、設計や避難判断には使えません。</small></div>
+<div><article class="card"><h2>山あいで、何を守る？</h2><p>安倍川上流の有東木（うとうぎ）では、沢の上流にたまった土砂が土石流となり、下流の家や施設に被害を及ぼすおそれがあります。そこで複数の砂防堰堤を整備する計画が立てられました。</p><p><b>ツギ</b>　沢の出口に家があると、上流で起きたことがどう関わるかな？</p><a href="index.html#field/sabo">模型へ</a>　<a href="https://www.cbr.mlit.go.jp/shizukawa/office/overview/pdf/r07_gaiyo.pdf#page=18">国の原本 ↗</a>　<small>冊子17頁・PDF 18頁</small></article><article class="card"><h2>造った後も、仕事は続く</h2><p>孫佐島（まごさじま）砂防堰堤では、施設の働きを保ち、高めるための改築が計画されました。静岡河川事務所は、既存施設の老朽化や流木への対策を挙げています。</p><p><b>ツギ</b>　新設と改築では、何が違うだろう？</p><a href="index.html#field/sabo">模型へ</a>　<a href="https://www.cbr.mlit.go.jp/shizukawa/office/overview/pdf/r07_gaiyo.pdf#page=19">国の原本 ↗</a>　<small>冊子18頁・PDF 19頁</small></article><article class="card"><h2>砂浜もまちを守る</h2><p>駿河海岸の大井川工区では、海岸沖の構造物「離岸堤」と、砂を補う「養浜」を組み合わせます。砂浜の幅を確保し、高潮や高波で水が陸に入るのを防ぐことが目的です。</p><p><b>ツギ</b>　川から届く砂が減ると、砂浜はどうなるだろう？</p><a href="index.html#field/coast">模型へ</a>　<a href="https://www.cbr.mlit.go.jp/shizukawa/office/overview/pdf/r07_gaiyo.pdf#page=25">国の原本 ↗</a>　<small>冊子24頁・PDF 25頁</small></article><small>出典　国土交通省 中部地方整備局 静岡河川事務所『2025年度 事業概要』令和7年4月。事業内容は同資料時点。模型は架空の町です。</small></div></div></main>
+<script src="素材/three.min.js"></script><script src="素材/静岡.js"></script><script src="素材/案内役.js"></script>
+<script>
+const T=THREE,stage=new T.Scene(),cam=new T.OrthographicCamera(-42,42,34,-34,.1,300),R=new T.WebGLRenderer({canvas:relief,antialias:true,alpha:true})
+const geo=new T.PlaneGeometry(64,64,255,255),tex=new T.TextureLoader().load(baseMap,render)
+tex.colorSpace=T.SRGBColorSpace
+const mesh=new T.Mesh(geo,new T.MeshStandardMaterial({map:tex,roughness:1}))
+const colors=[],ramp=[[0,0xcde1a4],[150,0x81b67a],[650,0x3a8063],[1450,0x888659],[2200,0xba9f81],[3100,0xfffcf1]]
+for(const h of heights){
+ const i=Math.max(1,ramp.findIndex(([z])=>z>=h)),[z,a]=ramp[i-1],[zz,b]=ramp[i]
+ const color=h==null?new T.Color(0x5798ae):new T.Color(a).lerp(new T.Color(b),(h-z)/(zz-z))
+ colors.push(color.r,color.g,color.b)
+}
+geo.setAttribute('color',new T.Float32BufferAttribute(colors,3))
+const plain=new T.MeshStandardMaterial({vertexColors:true}),mapped=mesh.material
+mesh.material=plain
+layer.onclick=()=>{const show=mesh.material===plain;mesh.material=show?mapped:plain;layer.setAttribute('aria-pressed',show);layer.textContent=show?'地形だけ見る':'地図を重ねる';render()}
+stage.add(mesh,new T.AmbientLight(0xffffff,1.75))
+const sun=new T.DirectionalLight(0xfff7e5,2);sun.position.set(-55,50,55);stage.add(sun)
+function render(){R.setSize(relief.clientWidth*1.6,relief.clientHeight*1.6,false);R.render(stage,cam)}
+function shape(){heights.forEach((h,i)=>geo.attributes.position.setZ(i,(h||0)*rise.value/1000));geo.attributes.position.needsUpdate=true;geo.computeVertexNormals();mult.value=rise.value+'倍';render()}
+flat.onclick=()=>{cam.position.set(0,0,100);cam.lookAt(0,0,0);render()}
+tilt.onclick=()=>{cam.position.set(0,-84,68);cam.lookAt(0,0,2);render()}
+rise.oninput=shape;tilt.click();shape();window.onresize=render
+</script><link rel="stylesheet" href="素材/資料.css"><script src="根拠資料/copies.js"></script><script src="根拠資料/版索引.js"></script><script src="根拠資料/法令抜粋.js"></script><script src="素材/資料.js"></script></html>

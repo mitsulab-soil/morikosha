@@ -1,0 +1,1 @@
+window.readPages({"source": "https://www.mlit.go.jp/tec/content/001880549.pdf", "hash": "e0f540910286ea6262c038e0868882cf9af2d73a3e5ae77a7ef48b1858d0f5ab", "extract": {"1": "写真管理基準（案）\n\n\n\n\n  令和7年3月\n\n 国 土 交 通 省"}})

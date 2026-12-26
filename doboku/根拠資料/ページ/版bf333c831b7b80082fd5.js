@@ -1,0 +1,1 @@
+window.readPages({"source": "https://www.mlit.go.jp/common/001192319.pdf", "hash": "a498a0668da464a08c32d4d21935e0db57d0783337f8315191409f3ff4f0c9f7", "extract": {"1": "災害復旧における入札契約方式の\n    適用ガイドライン\n\n\n\n\n    平成 29 年 7 月\n\n\n    国 土 交 通 省"}})

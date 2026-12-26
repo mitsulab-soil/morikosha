@@ -1,0 +1,1 @@
+window.readPages({"source": "https://www.mlit.go.jp/tec/content/001880544.pdf", "hash": "8465d2a26dbc77d3f0c04b31119ce58198f8edd512d89a6982fe2a1b252c5983", "extract": {"1": "土木工事共通仕様書（案）\n\n\n\n\n    令和7年3月\n\n   国土交通省"}})

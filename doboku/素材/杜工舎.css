@@ -1,0 +1,74 @@
+body{background:#faf8ef;color:#203f35}
+body>header{background:#fffdf6;color:#203f35;border-bottom:1px solid #dadccc;padding:10px 3.6%;gap:20px}
+body>header a,body>header strong,body>header .brand b{color:#203f35}
+header .brand{display:flex;align-items:center;font:700 19px 'Hiragino Mincho ProN',serif}
+.brand img{width:35px;height:42px;margin-right:9px}
+.brand em{font:700 14px serif;text-align:center;border-right:1px solid #c9ceba;margin-right:15px;padding-right:15px}
+.brand em small{display:block;font:8px sans-serif;letter-spacing:1px}
+header nav a:hover,header nav a.active{box-shadow:inset 0 -5px #ffc93f;text-decoration:none}
+h1,h2{font-family:'Hiragino Mincho ProN','Yu Mincho',serif}
+main .terms{font-size:13px!important;line-height:1.55!important;border-radius:3px 12px 12px 3px;border-color:#ffc93f!important}
+#groups button,#groups button:hover{background:transparent;border:1px solid #ced4c9;color:#21473d;border-radius:24px}
+#groups button[aria-pressed=true],#groups button:hover{background:#ffcf51;color:#203f35;border-color:#ffcf51}
+#town .kbt-lab:before{background:#295849}
+#town[data-home="1"] .kbt-lab,#town[data-home="1"] [data-site]:not(button),#town:not([data-home="1"]) .district{display:none!important}
+#town .district{position:absolute;transform:translate(-50%,-50%);background:#fffdf4;color:#1c4137;box-shadow:0 3px 10px #142c2840;border:2px solid white;border-radius:24px;font-weight:700;padding:8px 15px;white-space:nowrap;display:flex;align-items:center;gap:7px;z-index:3}
+#town .district:hover,#town .district:focus-visible{background:#ffcf51}
+#riverGuide{background:#fffdf6;border-radius:14px;padding:12px;margin:8px 0}
+#riverGuide a{display:inline-block;margin:3px 12px 3px 0}
+#places button[hidden],#riverGuide[hidden]{display:none}
+@media(max-width:740px){body>header{gap:7px}header nav{gap:9px}header nav a{font-size:13px}header .brand b{font-size:14px}#town .district{padding:6px 9px;font-size:13px;gap:3px}#town .district svg{width:16px}body>header strong{font-size:12px}}
+#groups .zoneTab[aria-pressed=false]{display:none}
+#groups .zoneTab{order:2}
+#town .district{padding:5px 10px;font-size:14px;gap:5px}
+#town .district svg{width:19px;height:19px}
+#town .district:after{content:'›';opacity:.7}
+#places{margin-top:20px}
+@media(max-width:640px){#town .district{font-size:12px;padding:5px 6px}#town .district svg,#town .district:after{display:none}#groups{flex-wrap:wrap}#groups button{font-size:12px;padding:5px 7px}#groups svg{display:none}}
+body{background:#fffaf0;color:#23261f;font-family:'Zen Maru Gothic','Hiragino Maru Gothic ProN','Yu Gothic',sans-serif}
+body>header{background:#fffaf0;border-bottom:1px solid #23261f24}
+header nav a,.brand,header .brand b{color:#1f5c47}
+#groups button[aria-pressed=true],#groups button:hover{background:#ffc93f}
+#overlay,.go{background:#1f5c47;color:white;border-radius:30px;border:0;padding:11px 21px}
+#overlay[aria-pressed=true]{background:#ffc93f;color:#23261f}
+.card,#riverGuide{border:1px solid #23261f24;border-radius:20px;background:#fffdf7}
+.buddy{display:flex;align-items:center;gap:5px;margin-left:auto;font-size:14px;color:#1f5c47}
+.buddy span{border-radius:16px;background:#fff;border:1px solid #d7d8c9;padding:5px 12px}
+.buddy i{display:block;width:50px;height:50px;background:url(tsugi.webp) 0 0/600px 150px;animation:steps8 .95s steps(8) infinite,stroll 5s linear infinite;margin:0 12px}
+.buddy i:last-child{background-image:url(gen.webp);animation-delay:-.4s,-2.5s}
+@keyframes steps8{to{background-position:-400px 0}}
+@keyframes stroll{0%{transform:translateX(-12px)}49%{transform:translateX(12px)}50%{transform:translateX(12px) scaleX(-1)}99%{transform:translateX(-12px) scaleX(-1)}}
+@media(prefers-reduced-motion:reduce){.buddy i{animation:none}}
+@media(max-width:740px){.buddy{font-size:12px;margin:3px auto}.buddy i{margin:0}#town .district{top:calc(45% + (var(--y) - 50%) * .68)!important}#town .district:nth-last-child(3){left:70%!important}}
+@media print{.buddy{display:none}}
+@media(max-width:740px){#town .district:last-child{left:21%!important;top:17%!important}#town .district:nth-last-child(2){left:75%!important}}
+.basin{display:flex;align-items:center;flex-wrap:wrap;gap:6px 10px;margin:0 0 10px;font-size:13px}
+.basin button{background:#fffdf7;color:#1f5c47;border:1px solid #ced4c9;border-radius:18px;padding:5px 11px;font-size:13px}
+.basin button[aria-pressed=true]{color:#1f4036;background:#ffc93f}
+#town.tracing .district{display:none}
+#town{height:clamp(430px,60vh,850px)}
+@media(max-width:680px){body>header a.brand{font-size:16px}header .brand b{display:none}.basin{gap:4px;font-size:12px}.basin button{padding:5px 8px}#town{height:49vh}}
+#startWalk{background:#ffc93f;color:#213e32;border:0;border-radius:28px;font-weight:bold;padding:12px 18px;margin-left:auto}
+body.guiding{padding-bottom:var(--walk)}
+#walk{position:fixed;bottom:12px;left:50%;transform:translateX(-50%);background:#fffaf0;box-shadow:0 8px 36px #10261845;z-index:300;border:2px solid #1f5c47;border-radius:22px;width:min(820px,96vw);padding:12px 20px;color:#193b31;max-height:49vh;overflow:auto}
+#walk button,#walk select{padding:5px 12px;font-size:14px}
+#walk .walktop,#walk .actions{display:flex;align-items:center;gap:8px;justify-content:space-between}
+#walk .speech{padding:7px 0;font-size:15px}#walk p{margin:1px 0;color:#233f37}
+#walk .speech strong{color:#196149}#walk small{font-size:12px;display:block;margin-top:6px}
+#walk button{background:#fffdf6;color:#234335;border:1px solid #bec9c2;border-radius:20px}#walk button:disabled{opacity:.45}
+#walk [data-act="next"]{background:#ffcc42;color:#193b31;font-weight:bold;border-color:#ffcc42}
+#walkAvatar{position:fixed;pointer-events:none;z-index:290;width:64px;text-align:center;transition:top .38s,left .38s}
+#walkAvatar i{display:block;background:url(tsugi.webp) 0 0/768px 192px;width:64px;height:64px;animation:kobitostep .8s steps(8) infinite;filter:drop-shadow(1px 3px 1px #2223)}
+#walkAvatar.gen i{background-image:url(gen.webp)}
+#walkAvatar b{display:block;line-height:11px;color:#ffba20;text-shadow:0 1px 2px #503d10}
+@keyframes kobitostep{to{background-position:-512px 0}}
+.guideTarget{outline:4px solid #ffc93f!important;outline-offset:4px;box-shadow:0 0 0 6px #28382436!important}
+@media(max-width:650px){#walk .walktop>b{display:none}#walk{bottom:4px;padding:10px}#walk .speech{font-size:13px}#walk small{font-size:11px}#walk button,#walk select{font-size:12px;padding:4px 8px}#walk select{max-width:69%}#startWalk{margin-left:0;font-size:13px}#overlay{font-size:13px}}
+@media(prefers-reduced-motion:reduce){#walkAvatar i{animation:none}#walkAvatar{transition:none}}
+
+#uses{margin:-5px 0 13px}#uses summary{font-weight:600;color:#1f5c47;padding:3px 0;border:0;background:none;font-size:14px;display:list-item}
+#uses>div{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px;margin:7px 0 20px}
+#uses button{text-align:left;border:1px solid #dfdfce;background:#fffdf6;color:#1f5c47;padding:14px;border-radius:12px}
+#uses button:hover{border-color:#1f5c47}#uses small{display:block;margin-top:4px;font-size:13px}
+body.guiding .buddy{visibility:hidden}
+#walkAvatar i{transform:scale(1.3);transform-origin:50% 100%}
