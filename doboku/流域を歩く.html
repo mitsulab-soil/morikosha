@@ -1,38 +1,35 @@
 <!doctype html><html lang="ja"><meta charset="utf-8"><meta name="referrer" content="no-referrer"><link rel="icon" href="/favicon.svg"><meta name="viewport" content="width=device-width,initial-scale=1"><title>秩父の流域を歩く｜自治体の土木実務ガイド</title>
-<link rel="stylesheet" href="素材/style.css">
-<link rel="stylesheet" href="素材/杜工舎.css"><link rel="stylesheet" href="素材/本棚.css"><link rel="stylesheet" href="素材/工房.css"><link rel="stylesheet" href="素材/表紙.css"><body class="mori kobo"><header class="studio-head"><a class="sig" href="/"><img src="素材/杜工舎.svg" alt="" width="38" height="46"><span>杜工舎<small>MORIKOSHA</small></span></a><span class="devLabel">開発中</span><nav id="pages"><a href="index.html#map">現場を探す</a><a href="index.html#law">関連法令</a><a href="index.html#ref">工事基準</a><a href="index.html#study">実務教材</a><a href="実務ノート.html">実務ノート</a><a href="流域を歩く.html">秩父の実地形</a></nav><button id="navToggle" aria-expanded="false" aria-controls="pages">メニュー</button></header>
+<link rel="stylesheet" href="素材/style.css?v=20261227a">
+<link rel="stylesheet" href="素材/杜工舎.css?v=20261227a"><link rel="stylesheet" href="素材/本棚.css?v=20261227a"><link rel="stylesheet" href="素材/工房.css?v=20261227a"><link rel="stylesheet" href="素材/表紙.css?v=20261227a"><link rel="stylesheet" href="素材/ふたつの現場.css?v=20261227a"><link rel="stylesheet" href="素材/枠のこびと.css?v=20261227a"><body class="mori kobo"><header class="studio-head"><a class="sig" href="index.html#map"><span class="guideName"><span class="nameLine"><span class="prefix">自治体の</span><b><span class="kanji">土木<svg aria-hidden="true" viewBox="0 0 86 42" fill="currentColor"><path d="M17.5 1H24v12h14l-2 6H24v14h17l-2 6H0l2-6h15.5V19H4l2-6h11.5Z"/><path d="M61 1h6.5v10h17l-2 6H71c3 6 8 11 15 15l-4 5c-6.4-4.4-11.2-10-14.5-16v20H61V21c-3 6.5-8 12-14.2 16.2L43 32c7-4 12-10 14.8-15H44l2-6h15Z"/></svg></span>実務</b><span class="suffix">ガイド</span></span><small>現場と、数千ページの基準書をつなぐ。</small></span></a><span class="devLabel">開発中</span><nav id="pages"><a href="index.html#map">現場を探す</a><a href="index.html#law">関連法令</a><a href="index.html#ref">工事基準</a><a href="index.html#study">実務教材</a><a href="実務ノート.html">実務ノート</a><a href="流域を歩く.html">秩父の実地形</a></nav><button id="navToggle" aria-expanded="false" aria-controls="pages">メニュー</button></header>
 <main><aside class="terms" style="background:#fff4d8;color:#493815;border-left:5px solid #b5781a;margin:0 0 15px;padding:10px 16px;font-size:14px;line-height:1.65"><strong>ご利用前に　｜　現場と基準書を結ぶ学習用の入口です。</strong>　実際の設計・積算・工事・点検では、必ず所属自治体の規程、契約図書、リンク先の国の基準・技術指針の原本を確認し、適用する版と現場条件に基づき権限のある担当者が判断してください。教材や添付の写しだけで施工・合否判定をしないでください。誤記や改訂の可能性があります。本サービスの利用に伴う施工不良、契約不履行、手戻り、再施工、費用負担その他の損害について、責任を負いかねます。</aside><style>.terrain{display:grid;grid-template-columns:1.3fr 1fr;gap:26px;align-items:start}#relief{width:100%;aspect-ratio:1.25;touch-action:pan-y;background:#deebdf;border-radius:24px}article{padding:18px;margin-bottom:12px}article p{margin-bottom:8px}article a{font-size:14px}#valleyIntro{display:flex;flex-wrap:wrap;align-items:center}#valleyIntro h1{margin:0}input[type=range]{width:135px;vertical-align:middle}@media(max-width:850px){.terrain{display:block}}</style>
 <div id="valleyIntro"><h1>秩父盆地と、荒川の上流へ。</h1></div>
-<p>尾根に囲まれた谷をたどると、川の両側に平地が広がります。道や市街地の形と重ねてみましょう。</p>
-<div class="terrain"><div><canvas id="relief" aria-label="秩父周辺の立体地形"></canvas>
-<div class="chips"><button id="layer" aria-pressed="false">地図を重ねる</button><button id="flat">真上から</button><button id="tilt">斜めから</button><label>高さ <input type="range" id="rise" min="1" max="6" value="3"><output id="mult">3倍</output></label></div>
-<p>色は標高の目安です。低地は淡い緑、山地は深緑から茶色、高い尾根は白。上が北。横幅は約32 km。標高欠測部は高さ0で表示。全景の海岸は架空の地形です。</p>
-<small>国土地理院「<a href="https://maps.gsi.go.jp/development/demtile.html">標高タイル</a>」「<a href="https://maps.gsi.go.jp/#11/36.03/139.043/">標準地図</a>」を加工して作成。ズーム11、列1814〜1815、行803〜804。地形の読み取り用で、設計や避難判断には使えません。</small></div>
-<div><article class="card"><h2>秩父のまちを探そう</h2><p>まず「真上から」を押して、山に囲まれた平らなところを探そう。「地図を重ねる」と、秩父市の市街地、荒川、道路の位置を見比べられます。</p><p><b>ゲン</b>　荒川を目でたどろう。川を渡る橋はどこにあるかな？</p><a href="https://maps.gsi.go.jp/#14/35.991/139.085/">秩父市街地を地理院地図で見る ↗</a></article><article class="card"><h2>浦山川と浦山ダム</h2><p>雨で川の水が増えたとき、一部をためて下流へ一度に流れる量を減らします。水道に使う水を確保する役割もあります。</p><p><b>ツギ</b>　洪水への備えと、毎日使う水。両方に関わるんだね。</p><small>水資源機構『浦山ダム』1. 施設諸元・PDF 1頁　<a href="https://www.water.go.jp/honsya/honsya/torikumi/kankyo/suisitu/pdf/2024/2/2024_05_ura.pdf#page=1">原本 ↗</a>　</small></article><article class="card"><h2>中津川と滝沢ダム</h2><p>こちらも荒川水系のダムです。洪水による下流の被害を軽くすることや、川が普段の働きを保てるよう水を補うことが目的に含まれます。</p><p><b>ツギ</b>　同じ水系でも、二つのダムがある川の名前は違うね。</p><small>水資源機構『滝沢ダム』1. 施設諸元・PDF 1頁　<a href="https://www.water.go.jp/honsya/honsya/torikumi/kankyo/suisitu/pdf/2024/2/2024_06_taki.pdf#page=1">原本 ↗</a>　</small></article><a href="静岡比較版.html">静岡の地形と比べる</a></div></div></main>
-<script src="素材/three.min.js"></script><script src="素材/秩父.js"></script><script src="素材/案内役.js"></script>
-<script>
-const T=THREE,stage=new T.Scene(),cam=new T.OrthographicCamera(-21,21,17,-17,.1,300),R=new T.WebGLRenderer({canvas:relief,antialias:true,alpha:true})
-const geo=new T.PlaneGeometry(32,32,511,511),atlas=document.createElement('canvas')
-atlas.width=atlas.height=512
-const tex=new T.CanvasTexture(atlas)
-maps.forEach((source,i)=>{const im=new Image();im.onload=()=>{atlas.getContext('2d').drawImage(im,i%2*256,Math.floor(i/2)*256);tex.needsUpdate=true;render()};im.src=source})
-tex.colorSpace=T.SRGBColorSpace
-const mesh=new T.Mesh(geo,new T.MeshStandardMaterial({map:tex,roughness:1}))
-const colors=[],ramp=[[0,0xcde1a4],[260,0x81b67a],[610,0x3a8063],[1050,0x888659],[1450,0xba9f81],[3100,0xfffcf1]]
-for(const h of heights){
- const i=Math.max(1,ramp.findIndex(([z])=>z>=h)),[z,a]=ramp[i-1],[zz,b]=ramp[i]
- const color=h==null?new T.Color(0x5798ae):new T.Color(a).lerp(new T.Color(b),(h-z)/(zz-z))
- colors.push(color.r,color.g,color.b)
-}
-geo.setAttribute('color',new T.Float32BufferAttribute(colors,3))
-const plain=new T.MeshStandardMaterial({vertexColors:true}),mapped=mesh.material
-mesh.material=plain
-layer.onclick=()=>{const show=mesh.material===plain;mesh.material=show?mapped:plain;layer.setAttribute('aria-pressed',show);layer.textContent=show?'地形だけ見る':'地図を重ねる';render()}
-stage.add(mesh,new T.AmbientLight(0xffffff,1.75))
-const sun=new T.DirectionalLight(0xfff7e5,2);sun.position.set(-55,50,55);stage.add(sun)
-function render(){R.setSize(relief.clientWidth*1.6,relief.clientHeight*1.6,false);R.render(stage,cam)}
-function shape(){heights.forEach((h,i)=>geo.attributes.position.setZ(i,(h||0)*rise.value/1000));geo.attributes.position.needsUpdate=true;geo.computeVertexNormals();mult.value=rise.value+'倍';render()}
-flat.onclick=()=>{cam.position.set(0,0,100);cam.lookAt(0,0,0);render()}
-tilt.onclick=()=>{cam.position.set(0,-84,68);cam.lookAt(0,0,1);render()}
-rise.oninput=shape;tilt.click();shape();window.onresize=render
-</script><script src="素材/工種.js"></script><script src="素材/意見.js"></script><script src="素材/表紙.js"></script><link rel="stylesheet" href="素材/資料.css"><script src="素材/資料台帳.js"></script><script src="素材/資料台帳_法令.js"></script><script src="素材/資料台帳_保全.js"></script><script src="根拠資料/copies.js"></script><script src="根拠資料/版索引.js"></script><script src="根拠資料/法令抜粋.js"></script><script src="素材/資料.js"></script></html>
+<p>町の名前を選ぶか、地形をタップしてください。印を通る東西の断面と、国土地理院の標高タイルの値を見比べられます。</p>
+<div class="terrain"><div>
+<nav class="mapPlaces" aria-label="地図上の地点例"><button>秩父付近</button><button>皆野付近</button><button>長瀞付近</button></nav>
+<div id="geoBox" data-guide-frame><canvas id="relief" aria-label="秩父周辺の立体地形。下のスライダーでも地点を選べます。"></canvas><span id="atLabel"></span><small id="north">北 ↑</small><i id="point" hidden></i><button id="showFromAbove">山の陰です　真上から見る</button></div>
+<div class="chips"><button id="layer" aria-pressed="false">地図を重ねる</button><button id="flat" aria-pressed="false">真上から</button><button id="tilt" aria-pressed="true">斜めから</button><label>高さ <input type="range" id="rise" min="1" max="6" value="3"><output id="mult">3倍</output></label></div>
+<small><span id="colorKey">地形だけの表示では、標高が上がると淡い緑から深緑、茶色へと変わります。高さの倍率は見た目だけに反映します。</span>海岸を含む教材の町は架空です。</small>
+<div class="cross">
+<h2>西から東へ　地形の断面</h2>
+<canvas id="profile" role="img"></canvas>
+<div class="sample"><label>西 → 東<input type="range" id="east" min="0" max="511" value="317"></label><label>北 → 南<input type="range" id="south" min="0" max="511" value="327"></label></div>
+<output id="gridPoint"></output>
+<p>近い格子点の標高です。断面の縦横は異なる縮尺です。地図の印は施設の標高や水位を表しません。設計・施工・避難の判断には使えません。</p>
+<button class="leaf" id="demProof">標高の原データ</button> <button class="leaf" id="mapProof">地図の該当箇所</button>
+</div>
+<small>出典　国土地理院「地理院タイル（標高タイル、標準地図）」を杜工舎が加工。2026年12月26日取得。ズーム11、列1814〜1815、行803〜804。<a data-direct href="https://maps.gsi.go.jp/development/demtile.html">標高タイルの仕様</a>　<a data-direct href="https://www.gsi.go.jp/kikakuchousei/kikakuchousei40182.html">利用規約</a></small>
+</div>
+<div>
+<article class="card"><h2>山とまちを見比べる</h2><p>「真上から」と「地図を重ねる」を選ぶと、地名や道路と地形の位置を重ねて見られます。地形の細い線と下の断面図は同じ東西の並びを表します。</p>
+<details class="localQuiz" id="localQuestion"><summary></summary><p></p></details>
+<a data-direct href="https://maps.gsi.go.jp/#11/36.03/139.043/">地理院地図で全体を見る</a></article>
+<article class="card"><h2>二つのダムはどの川にある？</h2><p>どちらも荒川水系です。施設諸元の「河川名」と「目的」を一緒に見ましょう。</p>
+<h3>浦山川と浦山ダム</h3><p>洪水調節を行い、上流の他のダム群とともに下流の高水流量を減らします。水道用水の確保も目的の一つです。</p>
+<button class="leaf" data-dam="05_urayama">浦山ダム　施設諸元 ／ PDF 1頁</button>
+<p><a href="浦山ダム.html#reserve">浦山ダムの水位を3Dで比べる →</a></p>
+<h3>中津川と滝沢ダム</h3><p>洪水調節によって下流域の被害の軽減を図ります。流水の正常な機能を維持することも目的です。</p>
+<button class="leaf" data-dam="06_takizawa">滝沢ダム　施設諸元 ／ PDF 1頁</button>
+<small>水資源機構『2025年 水質年報』各施設の「1. 施設諸元」。<a data-direct href="https://www.water.go.jp/honsya/honsya/torikumi/kankyo/suisitu/index.html">掲載元</a>　<a data-direct href="https://www.water.go.jp/honsya/honsya/policy/copyright/">利用条件</a></small>
+<details><summary>以前の資料　2024年 水質年報</summary><small><button class="leaf" data-dam="05_ura">浦山ダム　PDF 1頁</button> <button class="leaf" data-dam="06_taki">滝沢ダム　PDF 1頁</button></small></details>
+</article><a href="静岡比較版.html">静岡の地形と比べる</a></div></div></main>
+<script src="素材/three.min.js?v=20261227a"></script><script src="素材/秩父.js?v=20261227a"></script><script src="素材/原文の窓.js?v=20261227a"></script><script src="素材/流域の断面.js?v=20261227a"></script><script src="素材/枠のこびと.js?v=20261227a" data-section="流域"></script><script src="素材/工種.js?v=20261227a"></script><script src="素材/意見.js?v=20261227a"></script><script src="素材/表紙.js?v=20261227a"></script><link rel="stylesheet" href="素材/資料.css?v=20261227a"><script src="素材/資料台帳.js?v=20261227a"></script><script src="素材/資料台帳_法令.js?v=20261227a"></script><script src="素材/資料台帳_保全.js?v=20261227a"></script><script src="根拠資料/copies.js?v=20261227a"></script><script src="根拠資料/版索引.js?v=20261227a"></script><script src="根拠資料/法令抜粋.js?v=20261227a"></script><script src="素材/資料.js?v=20261227a"></script></html><link rel="stylesheet" href="素材/現場から原文へ.css?v=20261227a"><script src="素材/現場から原文へ.js?v=20261227a"></script>

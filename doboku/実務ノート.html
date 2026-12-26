@@ -6,7 +6,7 @@
 <meta name="referrer" content="no-referrer">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self' 'unsafe-inline' file:; script-src 'self' file: 'unsafe-inline'; img-src 'self' file: data:; frame-src https://www.mlit.go.jp https://www.ktr.mlit.go.jp; connect-src 'none'; form-action 'none'; object-src 'none'; base-uri 'none'">
 <title>実務ノート｜自治体の土木実務ガイド</title>
-<link rel="stylesheet" href="素材/style.css">
+<link rel="stylesheet" href="素材/style.css?v=20261227a">
 <style>
 [hidden]{display:none!important}main{max-width:1290px}h1{margin:0}h2{line-height:1.5}h3{font-size:17px;margin:8px 0}
 .warning{border-left:4px solid #ca8a29;background:#fff4d8;padding:12px 16px;border-radius:5px;color:#533c17}
@@ -38,12 +38,37 @@ li{margin-bottom:6px}ol{padding-left:1.4em}.badge{color:#256151;background:#e4f1
  .links a{font-size:9pt;text-decoration:none;break-inside:avoid;margin:4px 0}.links a::after{content:"  " attr(href);display:block;font:8pt/1.3 monospace;color:#333}
  .links p{font-size:9pt}.row{margin-bottom:5px}.quiet{font-size:9pt}
 }
+#caseNav{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:12px 0}
+#caseNav button{border:1px solid #b3bfb2;border-radius:12px;background:#fffdfa;font-size:14px;color:#184838;font-weight:bold;padding:9px 2px}
+#caseNav button[aria-pressed=true]{background:#164638;color:#fff}#casePlan{width:100%;display:block;max-width:530px;border-radius:12px}
+#caseKey,#openCase{display:block;margin:10px 0}#caseSpec{font-size:14px;margin:6px 0}#openCase{font-weight:bold;text-decoration:underline}
+#caseWarning{font-size:14px;color:#8c2510;background:#ffefe2;padding:9px 12px;border-radius:8px}
+.memoRef{margin:10px 0;overflow-wrap:anywhere;font-size:14px}.memoRef summary{color:#15503c;cursor:pointer;font-weight:bold}.memoRef>div{overflow:auto;padding:3px}
+.memoRef img{width:100%;display:block}.memoRef>div>div{position:relative;width:100%}.memoRef>div>div.large{width:950px}
+.memoRef code{display:block;font-size:12px;margin:8px 0;user-select:all;white-space:normal}
+@media print{
+ html,body,body.kobo main{height:auto!important;min-height:0!important;padding:0!important;margin:0!important;background:white!important}
+ body[data-case-sheet] .warning,body[data-case-sheet] .work aside .card>em{display:none!important}
+ body[data-case-sheet] .terms{font-size:9pt!important;line-height:1.42!important;padding:6px!important;margin:0 0 7px!important}
+ body[data-case-sheet] .card{padding:0!important;margin:5px 0!important;box-shadow:none!important;border:0!important}
+ body[data-case-sheet] .row{margin:0!important}
+ body[data-case-sheet] h1{font-size:15pt!important}
+ body[data-case-sheet] h2{font-size:12pt!important;margin:4px 0!important}
+ body[data-case-sheet] .memoPrint{white-space:pre-line;font-size:8.5pt}
+ body[data-case-sheet] #advice{margin-top:5px;padding:6px}
+ body[data-case-sheet] dl>div{padding-block:3px}
+ body[data-unmatched] #preview,body[data-unmatched] #mapForPrint{display:none!important}body[data-unmatched] #advice{font-weight:700;color:#782a12}.memoRef{display:none}.memoPrint{font-size:9pt;overflow-wrap:anywhere}}
+@media screen{.memoPrint{display:none}}
+.paveActions{display:flex;gap:6px;flex-wrap:wrap}
+.paveActions a{background:#eff4e9;border:1px solid #baccba;border-radius:12px;padding:6px 10px;font-size:14px;text-decoration:none}
+.paveActions a:first-child{color:#fff;background:#175041}
+@media print{#citations .paveRef{display:none!important}body[data-takeoff] #citations span a:last-child:not(:only-child){display:none!important}body[data-takeoff] #mapForPrint{width:315px!important}}
 </style>
-</head>
+<link rel="stylesheet" href="素材/舗装原本.css?v=20261227a"><style>#paperList td:first-child{width:41%}#paperList .paveRef{margin:0}#documents .paveRef{overflow-wrap:anywhere}@media(max-width:520px){#paperList .paveRef{font-size:12px;padding:6px 5px}}</style><link rel="stylesheet" href="素材/枠のこびと.css?v=20261227a"></head>
 <body>
-<link rel="stylesheet" href="素材/杜工舎.css"><link rel="stylesheet" href="素材/本棚.css"><link rel="stylesheet" href="素材/工房.css"><link rel="stylesheet" href="素材/表紙.css"><body class="mori kobo"><header class="studio-head"><a class="sig" href="/"><img src="素材/杜工舎.svg" alt="" width="38" height="46"><span>杜工舎<small>MORIKOSHA</small></span></a><span class="devLabel">開発中</span><nav id="pages"><a href="index.html#map">← 町に戻る</a><a href="index.html#law">関連法令</a><a href="index.html#ref">工事基準</a><a href="流域を歩く.html">秩父の実地形</a></nav><strong>研修専用</strong></header>
+<link rel="stylesheet" href="素材/杜工舎.css?v=20261227a"><link rel="stylesheet" href="素材/本棚.css?v=20261227a"><link rel="stylesheet" href="素材/工房.css?v=20261227a"><link rel="stylesheet" href="素材/表紙.css?v=20261227a"><body class="mori kobo"><header class="studio-head"><a class="sig" href="index.html#map"><span class="guideName"><span class="nameLine"><span class="prefix">自治体の</span><b><span class="kanji">土木<svg aria-hidden="true" viewBox="0 0 86 42" fill="currentColor"><path d="M17.5 1H24v12h14l-2 6H24v14h17l-2 6H0l2-6h15.5V19H4l2-6h11.5Z"/><path d="M61 1h6.5v10h17l-2 6H71c3 6 8 11 15 15l-4 5c-6.4-4.4-11.2-10-14.5-16v20H61V21c-3 6.5-8 12-14.2 16.2L43 32c7-4 12-10 14.8-15H44l2-6h15Z"/></svg></span>実務</b><span class="suffix">ガイド</span></span><small>現場と、数千ページの基準書をつなぐ。</small></span></a><span class="devLabel">開発中</span><nav id="pages"><a href="index.html#map">← 町に戻る</a><a href="index.html#law">関連法令</a><a href="index.html#ref">工事基準</a><a href="流域を歩く.html">秩父の実地形</a></nav><button id="navToggle" aria-expanded="false" aria-controls="pages">メニュー</button></header>
 <main><aside class="terms" style="background:#fff4d8;color:#493815;border-left:5px solid #b5781a;margin:0 0 15px;padding:10px 16px;font-size:14px;line-height:1.65"><strong>ご利用前に　｜　現場と基準書を結ぶ学習用の入口です。</strong>　実際の設計・積算・工事・点検では、必ず所属自治体の規程、契約図書、リンク先の国の基準・技術指針の原本を確認し、適用する版と現場条件に基づき権限のある担当者が判断してください。教材や添付の写しだけで施工・合否判定をしないでください。誤記や改訂の可能性があります。本サービスの利用に伴う施工不良、契約不履行、手戻り、再施工、費用負担その他の損害について、責任を負いかねます。</aside>
- <div class="row"><h1>実務ノート</h1><span class="badge">架空の事例・非公式の練習用様式</span></div>
+ <div class="row"><h1>実務ノート</h1><span class="badge">研修専用　架空の事例・非公式の練習用様式</span></div>
  <p class="warning">一般的な解説です。実際の運用は所属自治体の取り決めに従ってください。国の資料は適用範囲と版を確認し、契約図書・自治体の基準と照合してください。このノートは通報・申請・決裁には使えません。</p>
  <nav class="tabs" aria-label="実務ノートの項目">
   <a class="btn" href="#patrol">01　巡回メモ</a><a class="btn" href="#disaster">02　災害記録</a><a class="btn" href="#design">03　設計・数量</a><a class="btn" href="#documents">04　工事書類</a>
@@ -54,29 +79,49 @@ li{margin-bottom:6px}ol{padding-left:1.4em}.badge{color:#256151;background:#e4f1
     <em>01　道路巡回</em><h2>確認した範囲を伝えよう</h2>
     <p>国管理の国道では通常巡回で道路の異状と利用状況を、定期巡回で道路施設の状況などを確認します。豪雨や地震後の異常時巡回では被災状況や通行の可否などを把握します。</p>
     <p class="quiet">以下は架空の町道の記録練習です。国道の巡回体制や頻度を町道に一律に適用するものではありません。</p>
+    <p><a href="道路巡回.html">通常巡回の3D解説</a>　<a href="道路巡回.html#rain">大雨後の3D解説</a></p>
     <div class="fields" id="patrolFields"></div>
     <div class="example"><b>ツギの問い</b>　途中までしか見えないとき、その先の記録も「異状なし」にできる？<details><summary>ゲンの解説を読む</summary>判断できた範囲を区分します。演習では「確認区間」と「未確認区間」を別々に残します。「異状を確認しなかった」と「確認できなかった」は異なる情報です。</details></div>
    </article>
    <article class="card" id="disaster" hidden>
     <em>02　被災箇所の整理</em><h2>位置図・写真・応急対応をつなぐ</h2>
     <p>国交省の市町村向けガイドラインでは、TEC-FORCEによる被災状況の調査結果を、被害把握や査定資料にも活用できるとしています。</p>
-    <p class="quiet">架空の箇所番号で位置と写真を対応させます。現場へ立ち入っての撮影や計測を指示するものではありません。未確認の範囲は空欄のままにせず、区別してみましょう。</p>
-    <div class="fields" id="disasterFields"></div>
+    <p class="quiet">箇所番号と記録は杜工舎の架空の例です。現場への立入り・撮影・飛行・計測の指示ではありません。各箇所の練習内容はこのページを離れると消えます。</p>
+    <p><a data-assessment href="災害報告と査定準備.html#design">町道の例　災害報告と国庫負担申請の書類を区別する</a></p>
+    <p><a href="護岸の応急復旧.html#record">護岸の例　応急工事で隠れる前の記録</a></p>
+    <div id="caseNav" role="group" aria-label="被災箇所"><button>災-01<br>町道</button><button>災-02<br>護岸</button><button>災-03<br>未確認</button></div>
+    <canvas id="casePlan"></canvas><b id="caseKey"></b><p id="caseSpec"></p><a id="openCase"></a>
+    <div class="fields" id="disasterFields"></div><div role="alert" id="caseWarning" hidden></div>
+    <details class="example"><summary>ゲンの問い　災-01 に位置図 02 を選んだら？</summary>練習用の位置図 02 は護岸の記録です。町道の記録 01-A に対応するのは位置図 01 です。番号の付け方はこの教材だけの例です。</details>
    </article>
    <article class="card" id="design" hidden>
-    <em>03　設計書作成の演習</em><h2>図面から数量と金額の根拠をたどる</h2>
-    <p>品確法第7条は発注者の責務を定めています。以下の作業順は練習用です。国交省直轄の積算基準を使う場合も、対象工事と適用時点を確認します。</p>
-    <ol><li><b>設計条件を整理する。</b> 工事の範囲、施工条件、施工管理、安全施工の条件を設計書や図面と対応させます。</li><li><b>数量を計算する。</b> 工種、図面番号、寸法、単位、控除、算式を対応させます。端数処理や計上単位は適用要領で確認します。</li><li><b>単価を照合する。</b> 歩掛、数量の単位、価格の地区と時点、施工実態を確認します。</li><li><b>工事費の構成を照査する。</b> 一般的な土木請負工事では直接工事費に共通仮設費と現場管理費を合わせて工事原価とし、一般管理費等を加えて工事価格とします。請負工事費はこれに消費税等相当額を含みます。</li></ol>
-    <h3>計算例　幅と厚さが一定の舗装区間</h3>
-    <p class="quiet">仮想図面 A-01。長方形から全厚にわたる控除面積を引く単純な幾何計算です。仮単価は実勢価格ではありません。数字は半角、最大で小数第3位まで入力できます。</p>
-    <div class="fields" id="designFields"></div><p class="quiet">例題の初期値　20 m × 3 m × 5 cm。単価を円/m²から円/m³に切り替えると、掛け合わせる数量が変わります。単位を変更した後は数値も確認してください。</p>
-    <p class="quiet">換算　1 cm ＝ 0.01 m、1 mm ＝ 0.001 m。長さ・幅・厚さは正の数で入力します。画面では計算例を小数第6位まで表示します。中間値は丸めません。</p>
+    <em>03　設計書作成の演習</em><h2>図面・数量・金額を照合する</h2>
+    <p>品確法第7条は発注者の責務を定めています。以下は数量と金額を照合する練習です。国交省直轄の積算基準を使う場合も、対象工事と適用時点を確認します。</p>
+    <p class="paveActions"><a href="道路の掘削土量.html#distance" data-earthwork>土量を試算する　延長と二つの断面を確認</a>　<a href="道路の掘削土量.html#round">土量の計算と設計表示の数位</a>　<a data-costGuide href="請負工事費の構成.html#material">材料の設計単価と請負工事費の構成</a></p>
+    <p class="paveActions"><a href="舗装の数量.html" data-paving>舗装の数量を3Dで見る</a>　<a href="舗装の数量.html#deduct">控除の考え方</a>　<a href="舗装の数量.html#cost">費用の構成</a></p>
+    <p class="paveActions"><a data-ground href="地盤の照査.html">地盤と設計図を3Dで比べる</a>　<a href="地盤の照査.html#survey">調査と通知</a>　<a href="地盤の照査.html#scope">照査の範囲</a></p>
+    <h3>表層の面積から、明細の1行を作る</h3>
+    <p class="quiet">架空の A-01 は、長さ20 m、幅3 m、厚さ5 cm の区間です。3D教材の建造物1か所（0.60 m²）は控除しない設定で、差引面積は 0 m² です。実際の取扱いは原本と契約条件を確認してください。</p>
+    <canvas id="measurePlan" style="display:block;width:100%;max-width:530px;height:auto;border-radius:12px"></canvas>
+    <p id="liveTakeoff" aria-live="polite" class="example" style="overflow-wrap:anywhere"></p>
+    <div class="fields" id="designFields"></div>
+    <p class="quiet">円/m³ は体積の計算を試す別の練習です。数量算出要領のアスファルト舗装工では、表層の単位は m² です。仮単価は実勢価格ではありません。寸法・差引面積は小数第3位まで入力できます。</p>
+    <div id="designRefs"></div>
+    <details class="example"><summary>国直轄の請負工事費の構成を見る</summary>直接工事費と共通仮設費を合わせた純工事費に、現場管理費を加えると工事原価です。さらに一般管理費等を加えると工事価格、消費税等相当額を加えると請負工事費です。<div id="costRefs"></div></details>
     <div class="example"><b>ツギの問い</b>　厚さだけを2倍にすると、面積と体積はどうなる？<details><summary>ゲンの解説を読む</summary>長さ、幅、控除面積が同じなら面積は変わらず、体積は2倍です。単価の単位が㎡か㎥かによって積算の算式が変わります。</details></div>
    </article>
    <article class="card" id="documents" hidden>
     <em>04　書類の扱い</em><h2>提出・提示・協議を区別する</h2>
-    <p>国土交通省関東地方整備局の令和8年3月改定版共通仕様書を採用した例です。提出は資料を説明して相手に渡すこと、提示は示して説明すること。協議では契約図書に定める事項を当事者が書面で話し合い、結論を得ます。</p>
-    <div class="fields" id="documentsFields"></div>
+    <p>国土交通省関東地方整備局の令和8年3月改定版共通仕様書を採用した例です。提出は資料を説明して相手に渡すこと、提示は示して説明すること。協議では契約図書の協議事項について、発注者または監督職員と受注者が対等な立場で書面により話し合い、結論を得ます。</p>
+    <nav class="docNav" aria-label="工事書類に関わる三つの3D教材"><a data-papers href="工事書類と現場.html"><img loading="lazy" width="432" height="246" src="素材/ノート_papers.webp" alt=""><span><small>01　3D現場</small>施工計画と打合せ</span></a><a data-stage href="段階確認と工事写真.html#report"><img loading="lazy" width="432" height="246" src="素材/ノート_stage.webp" alt=""><span><small>02　3D現場</small>段階確認と写真</span></a><a data-handover href="完成検査と引継ぎ.html#ready"><img loading="lazy" width="432" height="246" src="素材/ノート_handover.webp" alt=""><span><small>03　3D現場</small>完成検査と引継ぎ</span></a></nav>
+    <section id="docFind" aria-label="書類と3D現場を探す">
+     <label for="docSearch">書類と3D現場を探す</label>
+     <div class="docBar"><input id="docSearch" type="search" autocomplete="off" placeholder="例　完成通知、写真の省略、3-1-1-7"><button type="button" data-reset hidden>消去</button></div>
+     <div class="docTerms"><button data-term="施工計画書">施工計画書</button><button data-term="臨場">臨場</button><button data-term="修補">修補</button><button data-term="引渡し">引渡し</button><button data-all>全て表示</button></div>
+     <output aria-live="polite" for="docSearch"></output> <small>検索は演習の回答や保存内容に影響しません。</small>
+     <div class="docHits" hidden></div>
+    </section>
+    <details class="example" id="termsQuestion"><summary>提出と提示、どちらにも必要なことは？</summary>この仕様書を採用した例では、どちらも資料を相手に説明します。資料を渡す提出と、示す提示の違いは下の原文で比べられます。</details><div id="termsRefs"></div><div class="fields" id="documentsFields"></div>
     <div id="exercise" aria-live="polite"></div>
     <h3>書類ごとの扱いを比べる</h3>
     <table><thead><tr><th>書類・資料</th><th>確認の時点・区分</th></tr></thead><tbody id="paperList"></tbody></table>
@@ -86,7 +131,7 @@ li{margin-bottom:6px}ol{padding-left:1.4em}.badge{color:#256151;background:#e4f1
   <aside>
    <div class="card">
     <em>記録のプレビュー</em><h2 id="heading"></h2>
-    <dl id="preview"></dl><div class="hint" id="advice" aria-live="polite"></div>
+    <canvas class="memoPrint" id="mapForPrint" style="width:250px;height:auto" hidden></canvas><dl id="preview"></dl><div class="hint" id="advice" aria-live="polite"></div>
     <div class="chips"><button class="action" id="csv">CSVを保存</button><button id="print">印刷する</button><button id="reset">演習例に戻す</button></div>
     <div class="status" role="status" id="notice"></div>
     <p class="quiet screen">印刷・保存は表示中の項目だけが対象です。欄は架空の選択肢と数値に限定しています。個人情報・実案件の情報は入力しないでください。入力を外部送信・自動保存する機能はありません。再読込で初期値に戻ります。</p>
@@ -96,7 +141,7 @@ li{margin-bottom:6px}ol{padding-left:1.4em}.badge{color:#256151;background:#e4f1
  </div>
  <footer>自治体の土木実務ガイド　　リンク先の閲覧にはインターネット接続が必要です。外部リンクには入力値を含めません。　<a href="NOTICE.txt">出典・利用条件</a></footer>
 </main>
-<script src="根拠資料/copies.js"></script><script>
+<link rel="stylesheet" href="素材/書類検索.css?v=20261227a"><script src="根拠資料/ページ/書類原文.js?v=20261227a"></script><script src="素材/書類原本.js?v=20261227a"></script><script src="根拠資料/ページ/舗装原文.js?v=20261227a"></script><script src="素材/舗装原本.js?v=20261227a"></script><script src="素材/設計明細.js?v=20261227a"></script><script src="素材/箇所図.js?v=20261227a"></script><script src="根拠資料/ページ/記録原文.js?v=20261227a"></script><script src="素材/被災メモ.js?v=20261227a"></script><script src="根拠資料/copies.js?v=20261227a"></script><script>
 'use strict'
 const $=id=>document.getElementById(id)
 const chapter=(f,p)=>'https://www.ktr.mlit.go.jp/ktr_content/content/000941'+f+'.pdf#page='+p
@@ -105,8 +150,8 @@ const papers=[
  ['施工計画書','工事の着手前又は施工方法が確定した時期に、受注者から監督職員へ。','提出','第1編 1-1-1-6 第1項',508,7],
  ['変更施工計画書','内容に重要な変更があった場合は、その都度、該当する工事に着手する前に監督職員へ。工期・数量等の軽微な変更を除く。','提出','第1編 1-1-1-6 第2項',508,8],
  ['立会依頼書','設計図書で監督職員の立会が必要な場合、あらかじめ所定の様式で監督職員へ。','提出','第3編 3-1-1-4 第1項',510,2],
- ['材料の品質規格証明書（提出指定なし）','受注者が整備・保管。監督職員又は検査職員からの請求時に速やかに示す。JISマーク表示品に関する扱いも原典を確認。','提示','第2編 第1章 第2節 第1項',509,1],
- ['材料の品質規格証明書（提出指定あり）','設計図書で提出が定められたものを監督職員へ渡す。','提出','第2編 第1章 第2節 第1項',509,1],
+ ['提出指定なし｜品質規格証明書','受注者が整備・保管。監督職員又は検査職員からの請求時に速やかに示す。JISマーク表示品に関する扱いも原典を確認。','提示','第2編 第1章 第2節 第1項',509,1],
+ ['提出指定あり｜品質規格証明書','設計図書で提出が定められたものを監督職員へ渡す。','提出','第2編 第1章 第2節 第1項',509,1],
  ['安全教育・訓練の実施記録','受注者が資料を整備・保管。監督職員から請求された際に直ちに示す。','提示','第1編 1-1-1-31 第13項',508,23],
  ['設計勾配での側溝施工が困難な場合','受注者は、現地の状況で設計図書の水路勾配により難い場合に監督職員と話し合う。','協議','第10編 10-1-10-3 第1項',515,7],
  ['工事完成通知書','受注者から監督職員を通じて発注者へ。検査の要件は同条第2項で確認。','提出','第1編 1-1-1-24 第1項',508,17]
@@ -122,23 +167,23 @@ const pages={
  ['観察結果',['路面に水がある','路肩に段差がある','側溝の流入口にごみがある','路面に穴がある','確認範囲では異状を認めず','未確認']],['通行への影響',['未確認','歩行者の通行に支障','車両の通行に支障','確認範囲で支障を認めず']],
  ['引継ぎ',['連絡先の確認待ち','道路管理担当へ連絡済み（演習）','追加確認を依頼済み（演習）','対応結果を確認済み（演習）']],['関連資料',['写真 A-01','写真 B-01','位置図 C-01','資料なし']]
  ]},
- disaster:{name:'被災箇所メモ',scope:'市町村向けの支援資料と査定写真の例です。申請の可否、期限、様式、費用負担は判定しません。',links:[
- ['国土交通省｜市町村の災害復旧ガイドライン 第2稿 PDF16頁','https://www.mlit.go.jp/river/bousai/hukkyu/pdf/saigaihukkyu_guideline.pdf#page=16'],
- ['国土交通省｜市町村の円滑な災害復旧に向けた支援','https://www.mlit.go.jp/river/bousai/hukkyu/hukkyu_shien.html']
+ disaster:{name:'被災箇所メモ',scope:'市町村向けの支援資料と架空の記録例です。申請の可否、期限、様式、費用負担は判定しません。',links:[
+ ['国土交通省｜市町村の災害復旧ガイドライン 第2稿　公共土木施設の被災状況の調査　冊子15・PDF16頁','https://www.mlit.go.jp/river/bousai/hukkyu/pdf/saigaihukkyu_guideline.pdf#page=16'],
+ ['国土交通省｜同 第2稿　事例① ドローン空撮写真や測量結果の査定資料への利用　冊子29・PDF30頁','https://www.mlit.go.jp/river/bousai/hukkyu/pdf/saigaihukkyu_guideline.pdf#page=30']
  ],fields:[
  ['箇所番号',['災-01','災-02','災-03']],['対象施設',['町道・路肩','河川・護岸','公園・園路','橋梁・取付部']],
  ['災害の種類',['豪雨','地震','台風','未確定']],['情報の出所',['現地調査の記録','支援機関の調査結果','通報情報・現地未確認']],
  ['被災状況',['一部が欠損','土砂が堆積','段差が発生','災害前との差を調査中']],['位置図',['位置図 01','位置図 02','位置図 03','未整理']],
- ['撮影方向',['起点から終点へ','終点から起点へ','対岸から','未確認']],['起終点の表示',['写真上に追記','現地表示あり','未確認']],
+ ['撮影方向',['起点から終点へ','終点から起点へ','対岸から','未確認']],['起終点の表示',['3D上の目印（演習）','写真上に追記','現地表示あり','未確認']],
  ['範囲の把握',['未確認','概算（未測量）','測量資料あり']],['被災前の資料',['施設台帳','過年度の点検写真','完成図','資料を調査中']],
- ['応急対応の記録',['着手前の写真のみ','着手前・施工中・完了後の記録あり','対応後の記録のみ','未実施・未確認']],['資料整理の進捗',['被害状況を照合中','復旧方針を確認中','制度・対象範囲を確認中','査定資料を整理中']]
+ ['応急対応の記録',['着手前の写真のみ','着手前・施工中・完了後の記録あり','対応後の記録のみ','未実施・未確認']],['資料整理の進捗',['被害状況を照合中','復旧方針を確認中','制度・対象範囲を確認中','査定資料を整理中']],['比較する記録',['記録 01-A','記録 02-A','記録なし・未確認']]
  ]},
  design:{name:'設計数量の計算メモ',scope:'国交省直轄の土木請負工事に関する資料と数量計算例です。契約数量、予定価格、諸経費率、税額の算定は行いません。',links:[
  ['e-Gov｜品確法 第7条 発注者等の責務','https://laws.e-gov.go.jp/law/417AC1000000018#Mp-At_7'],
  ['国土交通省｜土木工事工事費積算要領及び基準 第2 請負工事費の構成（令和8年）','https://www.mlit.go.jp/tec/content/001984592.pdf#page=2'],
  ['中国地方整備局｜土木工事数量算出要領 第1章 基本事項（令和8年4月版）','https://www.cgr.mlit.go.jp/techserv/documents/03/R8_sansyutsuyouryou.pdf#page=11']
  ],fields:[
- ['延長（m）',20],['幅（m）',3],['厚さの数値',5],['厚さの単位',['cm','mm','m']],['控除面積（m²）',0],['仮単価（円・整数）',2000],['仮単価の単位',['円/m²','円/m³']],['適用条件の確認',['単価の地域・年月は未照合','地域・年月を照合済み（演習）']]
+ ['延長（m）',20],['幅（m）',3],['厚さの数値',5],['厚さの単位',['cm','mm','m']],['手入力の差引面積（m²）',0],['仮単価（円・整数）',2000],['仮単価の単位',['円/m²','円/m³']],['適用条件の確認',['単価の地域・年月は未照合','地域・年月を照合済み（演習）']]
  ]},
  documents:{name:'工事書類の区分',scope:'関東地方整備局 土木工事共通仕様書（令和8年3月改定）の演習。提出義務や期限は実際の契約に適用する書類一覧と原典で再確認します。',links:[
  ['第1編 1-1-1-2 第17〜19項｜協議・提出・提示',chapter(508,3)],
@@ -152,7 +197,7 @@ const chapter=u.match(/000941(5[01]\d)\.pdf/),file=chapter?chapter[1]+'.pdf':win
 const fragment=document.createElement('span'),page=u.match(/#page=(\d+)/)?.[1]
 function pushLink(label,uri){let a=create('a',label);a.href=uri;a.target='_self';a.rel='noopener noreferrer';fragment.append(a)}
 fragment.style.display='block';pushLink(t,u)
-
+if(file){fragment.append('　');pushLink(page?'写し PDF '+page+'頁':'写し（頁なし）','根拠資料/'+file+(page?'#page='+page:''))}
 return fragment}
 function field(k,i){return $(k+'-'+i)}
 for(const [key,pg] of Object.entries(pages)){
@@ -162,15 +207,23 @@ for(const [key,pg] of Object.entries(pages)){
   if(pick){for(const t of opts)x.add(new Option(t,t))}
   else{x.type='number';x.step=i===5?'1':'0.001';x.min=i>=4?'0':'0.001';x.max=i===5?'100000000':'1000000';x.value=opts;x.required=true}
   x.addEventListener(pick?'change':'input',()=>{
+   if(key==='disaster')binder.changed(i)
    if(key==='documents'&&i===0)field(key,1).selectedIndex=0
    $('notice').textContent='';refresh()
   })
   l.append(x);$(key+'Fields').append(l)
  })
 }
-for(const [name,info,kind,sec,f,p] of papers){
+binder.init(refresh)
+$('designRefs').append(...[2,3,5].map(pavingCitation))
+$('costRefs').append(...[7,8].map(pavingCitation))
+const docIndex=[0,4,19,6,6,20,21,22]
+$('termsRefs').append(...[5,18,10].map(papersCitation))
+for(const [j,[name,info,kind,sec,f,p]] of papers.entries()){
  const row=create('tr'),a=create('td'),b=create('td')
- a.append(link(name,chapter(f,p)));b.append(create('b',kind+'　'),info)
+ const btn=papersCitation(docIndex[j]),ref=papersSources[docIndex[j]]
+ btn.textContent=name+'　'+ref.printed+'・PDF '+ref.page+'頁'
+ a.append(btn);b.append(create('b',kind+'　'),info)
  row.append(a,b);$('paperList').append(row)
 }
 function refresh(){
@@ -187,42 +240,57 @@ function refresh(){
   feedback=partial===2?'対象区間を確認した設定です。観察した事実と、通行に関する判断を分けて読み直しましょう。':'未確認の部分があります。確認済みの範囲から、区間全体の安全や通行可否を推定しないでください。'
   if(partial===3&&(vals[6]!=='未確認'||vals[7]!=='未確認')){valid=false;feedback='全区間が未確認です。観察結果・通行への影響を「未確認」にするか、確認できた範囲を見直しましょう。'}
  }else if(active==='disaster'){
-  add('仮の写真管理番号',vals[0]+'-写真A')
+  const warnings=binder.check()
   feedback='被災前の状態・被災状況・応急対応を分けて、同じ箇所に対応づける練習です。'
   if(vals[8].includes('概算'))feedback+=' ここでの規模は概算です。実測値と区別してください。'
-  if(vals[5]==='未整理'||vals[7]==='未確認')feedback+=' 位置や起終点を特定できる資料が不足しています。'
+  if(vals[5]==='未整理'||vals[7]==='未確認')feedback+=' 位置または起終点に未確認の項目があります。'
+  if(warnings.length){valid=false;feedback='この演習の記録と一致しません。'+warnings.join(' ')}
+  $('caseWarning').hidden=valid;$('caseWarning').textContent=valid?'':feedback
+  add('照合対象',vals[0]+' ／ '+vals[5]+' ／ '+vals[12])
  }else if(active==='design'){
-  const [l,w,t,,ded,price]=vals.map(Number)
-  const factor={m:1,cm:.01,mm:.001}[vals[3]]
-  const h=t*factor,gross=l*w,area=gross-ded,v=area*h,qty=vals[6]==='円/m²'?area:v
-  for(const x of fields)x.removeAttribute('aria-invalid')
-  const bad=fields.filter(x=>x.type==='number'&&(!x.checkValidity()||!Number.isFinite(x.valueAsNumber)))
-  if(bad.length){valid=false;feedback='未入力、負の数、桁数、単価の整数指定を確認してください。寸法は0より大きい値を入力します。';bad.forEach(x=>x.setAttribute('aria-invalid','true'))}
-  else if(ded>=gross-Number.EPSILON*Math.max(gross,ded)){valid=false;feedback='この演習では控除面積を全体面積より小さく設定してください。';fields[4].setAttribute('aria-invalid','true')}
-  else if(qty*price>Number.MAX_SAFE_INTEGER){valid=false;feedback='演習の計算範囲を超えています。数量か金額を小さくしてください。'}
-  else{
-   const fmt=x=>x>0&&x<.0000005?x.toExponential(5):n(x)
-   add('図面・条件','仮想 A-01／一定幅・一定厚')
-   add('厚さの換算',n(t)+' '+vals[3]+' × '+n(factor)+' → '+fmt(h)+' m')
-   add('面積',n(l)+' × '+n(w)+' − '+n(ded)+' ＝ '+fmt(area)+' m²')
-   add('体積',fmt(area)+' × '+fmt(h)+' ＝ '+fmt(v)+' m³')
-   add('仮の金額',fmt(qty)+' '+vals[6].slice(2)+' × '+n(price)+' '+vals[6]+' ＝ '+fmt(qty*price)+' 円')
-   feedback='この金額は単一の数量に練習用の単価を掛けた値です。工事全体の金額とは異なります。表示上の端数処理は正式な計上ルールではありません。'
-  }
+  const result=practicePrice(vals,fields,add)
+  valid=result.valid;feedback=result.feedback
+  links=[links[0],...pavingSources.map(x=>[x.title+' '+x.heading+' '+x.printed+'・PDF '+x.page+'頁',x.url])]
  }else{
   const [name,info,kind,sec,f,p]=papers[fields[0].selectedIndex]
   const solved=vals[1]!=='未回答'
-  $('exercise').textContent=solved?(kind===vals[1]?'正解です。':'区分を見直しましょう。')+'　'+kind+'　'+info:'「あなたの判断」で区分を選んでください。'
+  $('exercise').textContent=(solved?(kind===vals[1]?'原文と一致します。':'原文の区分を確認しましょう。'):'区分の確認は任意です。')+'　'+kind+'　'+info
+  $('exercise').prepend(create('strong',name),document.createElement('br'))
+  $('exercise').append(document.createElement('br'),papersCitation(docIndex[fields[0].selectedIndex]))
   links.unshift([sec+'｜'+name,chapter(f,p)])
-  add('根拠',sec);add('区分',solved?kind:'未回答')
-  feedback=solved?info:'提出は相手に渡すこと、提示は見せること、協議は結論を得るための話し合いです。'
+  add('根拠',sec);add('原文の区分',kind)
+  feedback=info
  }
+ document.body.toggleAttribute('data-case-sheet',active==='disaster'||active==='design')
+ document.body.toggleAttribute('data-unmatched',(active==='disaster'||active==='design')&&!valid)
+ document.body.toggleAttribute('data-takeoff',active==='design')
+ const printPlan=$('mapForPrint')
+ if(active==='design'&&valid){
+  const plan=$('measurePlan')
+  printPlan.width=plan.width;printPlan.height=plan.height
+  printPlan.getContext('2d').drawImage(plan,0,0)
+  printPlan.setAttribute('aria-label',plan.getAttribute('aria-label'))
+  printPlan.hidden=false
+ }else if(active==='disaster'&&field('disaster',0).selectedIndex!==2){
+  recordMap(printPlan,field('disaster',0).selectedIndex+1)
+  printPlan.hidden=false
+ }else printPlan.hidden=true
  $('csv').disabled=$('print').disabled=!valid
  $('heading').textContent=pg.name+'　／　訓練用'
  $('scope').textContent=pg.scope
  $('advice').textContent=feedback
  $('preview').replaceChildren(...record.map(([k,v])=>{const d=create('div');d.append(create('dt',k),create('dd',v));return d}))
- $('citations').replaceChildren(...links.map(([k,u])=>link(k,u)))
+ if(active==='disaster'){
+  const printed=create('div',links.map(([k,u])=>k+'\n'+u).join('\n'));printed.className='memoPrint'
+  $('citations').replaceChildren(...links.map((_,i)=>binder.reference(i)),printed)
+ }else if(active==='design'){
+  const printed=create('div','土木工事数量算出要領 令和8年4月　PDF 11・12・14・20・313・314頁　'+pavingSources[0].url.split('#')[0]+'　国交省 土木工事工事費積算要領及び基準 令和8年4月1日適用　別紙 PDF 2頁　'+pavingSources[7].url)
+  printed.className='memoPrint'
+  $('citations').replaceChildren(link(...links[0]),...pavingSources.map((_,i)=>pavingCitation(i)),printed)
+ }else if(active==='documents'){
+  const printed=create('div',links.map(([k,u])=>k+'\n'+u).join('\n'));printed.className='memoPrint'
+  $('citations').replaceChildren(...[docIndex[field('documents',0).selectedIndex],5,18,23].map(papersCitation),link(...standard),printed)
+ }else $('citations').replaceChildren(...links.map(([k,u])=>link(k,u)))
 }
 function route(){
  const h=location.hash.slice(1)
@@ -246,8 +314,9 @@ $('csv').onclick=()=>{
 }
 $('print').onclick=()=>{refresh();if(valid)window.print()}
 $('reset').onclick=()=>{
- pages[active].fields.forEach(([,v],i)=>{field(active,i).value=Array.isArray(v)?v[0]:v})
- refresh();$('notice').textContent='この項目を演習の初期値に戻しました。'
+ if(active==='disaster')binder.reset()
+ else pages[active].fields.forEach(([,v],i)=>{field(active,i).value=Array.isArray(v)?v[0]:v})
+ refresh();$('notice').textContent=active==='disaster'?'表示中の箇所を演習の初期値に戻しました。':'この項目を演習の初期値に戻しました。'
 }
 document.querySelectorAll('.tabs a').forEach(a=>a.addEventListener('click',e=>{
  e.preventDefault()
@@ -255,5 +324,5 @@ document.querySelectorAll('.tabs a').forEach(a=>a.addEventListener('click',e=>{
 }))
 window.addEventListener('hashchange',route);route()
 </script>
-</body>
-<script src="素材/案内役.js"></script><script src="素材/工種.js"></script><script src="素材/意見.js"></script><script src="素材/表紙.js"></script><link rel="stylesheet" href="素材/資料.css"><script src="素材/資料台帳.js"></script><script src="素材/資料台帳_法令.js"></script><script src="素材/資料台帳_保全.js"></script><script src="根拠資料/版索引.js"></script><script src="根拠資料/法令抜粋.js"></script><script src="素材/資料.js"></script></html>
+
+<script src="根拠資料/ページ/段階原文.js?v=20261227a"></script><script src="根拠資料/ページ/完成原文.js?v=20261227a"></script><script src="素材/書類検索データ.js?v=20261227a"></script><script src="素材/書類検索.js?v=20261227a"></script><script src="素材/工種.js?v=20261227a"></script><script src="素材/意見.js?v=20261227a"></script><script src="素材/表紙.js?v=20261227a"></script><link rel="stylesheet" href="素材/資料.css?v=20261227a"><script src="素材/資料台帳.js?v=20261227a"></script><script src="素材/資料台帳_法令.js?v=20261227a"></script><script src="素材/資料台帳_保全.js?v=20261227a"></script><script src="根拠資料/版索引.js?v=20261227a"></script><script src="根拠資料/法令抜粋.js?v=20261227a"></script><script src="素材/資料.js?v=20261227a"></script><script src="素材/枠のこびと.js?v=20261227a" data-section="ノート"></script><link rel="stylesheet" href="素材/現場から原文へ.css?v=20261227a"><script src="素材/現場から原文へ.js?v=20261227a"></script></body></html>

@@ -1,0 +1,27 @@
+#docFind{margin:14px 0 12px;background:#edf2e9;padding:14px;border:1px solid #d2ded0;border-radius:15px;color:#173f34}
+#docFind label{display:block;font-size:16px;font-weight:700;margin:0 0 8px}
+#docFind input{width:100%;min-width:0;background:#fffefa;padding:10px 12px;border:1px solid #8ea396;border-radius:9px;font-size:16px}
+#docFind .docBar,#docFind .docTerms{display:flex;gap:6px}
+#docFind .docTerms{flex-wrap:wrap;margin:8px 0}
+#docFind button:not(.paveRef){white-space:nowrap;font-size:13px;min-height:38px;padding:5px 10px;border:1px solid #a3b5a8;border-radius:9px;background:#fff;color:#174835}
+#docFind output{font-size:13px}
+#docFind [hidden]{display:none!important}
+#docFind .docHit{border-top:1px solid #bbcfc2;margin-top:8px;padding-top:8px}
+#docFind .docHit a{display:block;line-height:1.6;font-weight:700;text-decoration:underline;text-underline-offset:3px;color:#164835}
+#docFind .docHit small{display:block;font-size:12px;font-weight:400;margin-top:4px}
+#docFind details{margin:4px 0 0;padding:0;background:transparent;border:0}
+#docFind summary{font-size:14px;min-height:38px;padding:6px 0;cursor:pointer}
+#docFind .paveRef{max-width:100%;height:auto;white-space:normal}
+#documents .docNav{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}
+#documents .docNav a{display:flex;flex-direction:column;overflow:hidden;border:1px solid #b7c9bc;line-height:1.4;background:#fffdf7;color:#13483b;border-radius:12px;font-size:14px;font-weight:700;text-decoration:none}
+#documents .docNav a:hover,#documents .docNav a:focus-visible{background:#e9f3eb;border-color:#145341}
+#documents .docNav img{display:block;width:100%;height:auto;aspect-ratio:432/246;object-fit:cover;background:#e1ebde}
+#documents .docNav span{padding:9px;overflow-wrap:anywhere}
+#documents .docNav small{display:block;color:#526558;font-size:12px;font-weight:500;margin-bottom:3px}
+@media(max-width:650px){
+ #documents .docNav{grid-template-columns:1fr;gap:6px}
+ #documents .docNav a{display:grid;grid-template-columns:32% 1fr;align-items:center}
+ #documents .docNav img{height:100%;min-height:58px}
+ #documents .docNav span{padding:5px 10px}
+}
+@media print{#docFind,.docNav{display:none!important}}

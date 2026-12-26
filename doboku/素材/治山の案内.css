@@ -1,0 +1,53 @@
+#field.forestVisit #siteButtons .frsStart{border:1px solid #b59649;color:#273823;background:#f8d169;border-radius:24px;padding:8px 15px;min-height:44px;font-weight:650}
+#field.forestVisit .hillPins .frsOption{right:12px;left:auto;top:91%;min-width:93px;transform:translateY(-50%);color:#fffdf7;background:#234636;border-color:#fffdf7}
+#field.forestVisit .hillPins .frsOption:nth-last-child(2){right:112px}
+#field.forestVisit .hillPins .frsOption:after{content:" ›"}
+#field.forestVisit .hillPins .frsOption:hover{background:#366a52}
+#field.forestVisit .frsHead{display:flex;align-items:center;gap:5px}
+#field.forestVisit .frsHead strong{margin-right:auto;font-size:16px}
+#field.forestVisit .frsRoute{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:5px;margin:7px 0}
+#field.forestVisit :is(.frsHead,.frsRoute) button{font-size:14px;min-height:44px;min-width:44px;background:#f8faf8;color:#1f493f;border:1px solid #b4c5b9;border-radius:10px;padding:6px;font-weight:bold}
+#field.forestVisit .frsRoute button[aria-current],#field.forestVisit button.frsNext{color:white;background:#164c40}
+#field.forestVisit .frsHead button:disabled{opacity:.43}
+#field.forestVisit .frsAnswer{margin:8px 0;border-radius:13px;background:#fff0cb}
+#field.forestVisit .frsAnswer summary{cursor:pointer;padding:12px;min-height:44px;font-size:15px;font-weight:bold;color:#513f17}
+#field.forestVisit .frsAnswer p{margin:0}
+#field.forestVisit .hillBrief .hillSource{background:#e7f2e6;border-color:#b4c9b1;color:#1f493f}
+#field.forestVisit .mtnBody .mtnActions .mtnLink{background:#dcebd8;color:#154735}
+@media(max-width:810px){
+ #field.forestVisit .frsRoute{grid-template-columns:repeat(4,minmax(0,1fr))}
+ #field.forestVisit .frsRoute button:last-child{grid-column:span 2}
+}
+@media(max-width:610px){
+ #field.forestVisit #siteButtons{flex:1 1 100%;justify-content:space-between;gap:3px}
+ #field.forestVisit #siteButtons :is(.frsStart,#replay){font-size:13px;min-height:44px;padding-inline:9px}
+ #field.forestVisit #siteButtons #siteZoom summary{font-size:13px;min-height:44px;padding-inline:2px}
+ #field.forestVisit #siteButtons #closeup{display:none}
+ #field.forestVisit .hillPins .frsOption{min-width:72px;right:6px;font-size:13px}
+ #field.forestVisit .hillPins .frsOption:nth-last-child(2){right:84px}
+ #field.forestVisit .mtnGuide .mtnTabs,#field.forestVisit .mtnGuide .mtnSections:not([hidden]){grid-template-columns:repeat(2,1fr)}
+ #field.forestVisit .frsHead strong{font-size:14px}
+ #field.forestVisit :is(.frsHead,.frsRoute) button{font-size:13px;padding-inline:1px}
+ #field.forestVisit .frsHead button{padding-inline:6px}
+ #field.forestVisit .frsAnswer summary{font-size:14px}
+}
+
+#field.forestVisit #siteScene+.hillBrief .hillSelect:has(.frsMaterial){display:grid;grid-template-columns:repeat(3,1fr) minmax(58px,.46fr);gap:5px}
+#field.forestVisit #siteScene+.hillBrief:has(.mtnWalk) .hillSelect{display:none}
+#field.forestVisit .hillSelect .frsMaterial{grid-row:1;min-height:46px}
+#field.forestVisit #siteScene+.hillBrief .hillSelect .hillBack{position:static;grid-row:1/3;grid-column:4;width:100%;height:100%}
+#field.forestVisit .hillSelect .frsMaterial img,#field.forestVisit .mtnSections img{display:block;object-fit:cover;object-position:center;border-radius:6px}
+#field.forestVisit .hillSelect button.frsMaterial{display:flex;align-items:center;justify-content:center;gap:10px;padding:5px}
+#field.forestVisit .hillSelect .frsMaterial img{width:79px;height:41px}
+#field.forestVisit .mtnGuide .mtnSections:has(.frsMaterial){display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+#field.forestVisit .mtnGuide .mtnSections:has(.frsMaterial) button:last-child{grid-column:1/-1}
+#field.forestVisit .mtnSections .frsMaterial{display:flex;flex-direction:column;gap:5px;align-items:center;font-size:15px}
+#field.forestVisit .mtnSections .frsMaterial img{width:100%;height:clamp(54px,11vw,105px)}
+@media(max-width:630px){
+ #field.forestVisit #siteScene+.hillBrief .hillSelect:has(.frsMaterial){padding:0;gap:4px;grid-template-columns:repeat(3,minmax(0,1fr)) 53px}
+ #field.forestVisit #siteScene+.hillBrief .hillSelect .frsMaterial{padding:3px;display:flex;flex-direction:column;gap:2px}
+ #field.forestVisit #siteScene+.hillBrief .hillSelect .frsMaterial img{width:100%;height:31px}
+ #field.forestVisit .hillSelect button:not(.hillBack){font-size:12px}
+ #field.forestVisit .mtnGuide .mtnSections .frsMaterial{padding:3px}
+}
+

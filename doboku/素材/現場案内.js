@@ -1,6 +1,7 @@
 (()=>{
 const $=id=>document.getElementById(id),site=id=>sites.find(s=>s.id===id)
 const tips={
+ forest:['山腹の段と苗木を追う','石の山側にある土は何のため？','石筋工では、積んだ石の背後に土を埋めて苗木を植える場所をつくるよ。'],
  mountain:['斜面の下の柵をたどる','支柱の足元とロープ、同じ見方でいいかな？','支柱の基礎は地盤と定着、ワイヤロープは初期張力を与えた後の緩みに注目しよう。'],
  sabo:['堰堤の底をのぞく','コンクリートで隠れる面には、何が残っている？','打込み前の基礎岩盤面が主役。清掃の後、溜水や砂が残っていないか、原文の順に追おう。'],
  river:['護岸の下のシート','止水材が重なるところ。一般部と端の取付部を見分けよう。','遮水シートAの規定だよ。重ね幅は場所ごとに原本で読み分けよう。'],
@@ -26,8 +27,9 @@ const tips={
  drone:['空域と飛ばし方','飛ぶ場所を変えたとき、手続も変わるかな？','空域と飛行方法の両方を確認。特定飛行の手続や例外は最新の航空局の案内を見よう。'],
  coast:['被覆ブロック','ブロックそのものと、並んでいる位置を見比べてみよう。','ブロック自体の破損と、位置のずれや沈下は別の点検項目だよ。']
 }
+window.fieldTalk=id=>tips[id]?.slice()
 const card=(who,t)=>'<div class="speak"><i aria-hidden="true"></i><div><b>'+who+'</b><div>'+t+'</div></div></div>'
-const url=s=>'<a rel="noopener noreferrer" href="'+s.url+'">原本を表示</a>'
+const url=s=>s.id==='forest'?'<a href="'+s.extra[1].url+'">埋め土の原文（211頁）</a>':s.id==='mountain'?'<a href="'+s.url+'">基礎（9頁）</a> <a href="'+s.extra[0].url+'">金網（10頁）</a>':'<a rel="noopener noreferrer" href="'+s.url+'">原本を表示</a>'
 const panel=document.createElement('section');panel.id='zoneMenu';panel.hidden=true
 $('town').before(panel);$('town').after($('riverGuide'))
 const short=document.createElement('div');short.id='lens';$('answer').parentElement.before(short)
@@ -51,7 +53,7 @@ function stop(v){document.body.classList.toggle('calm',v);still.setAttribute('ar
 stop(matchMedia('(prefers-reduced-motion:reduce)').matches);still.onclick=()=>stop(!document.body.classList.contains('calm'))
 const rows=document.createElement('div');rows.className='routes'
 walk.before(rows)
-for(const [title,ids] of [['山地の防災','mountain sabo disaster'],['水の流れ','dam river coast'],['道と橋の一生','design bridge inspect']]){
+for(const [title,ids] of [['山地の防災','mountain sabo forest disaster'],['水の流れ','dam river coast'],['道と橋の一生','design bridge inspect']]){
  let a=document.createElement('article');a.innerHTML='<b>'+title+'</b>'+ids.split(' ').map(k=>'<a href="#field/'+k+'">'+tips[k][0]+' ›</a>').join('');rows.append(a)
 }
 const summary=document.createElement('aside');summary.id='digest';$('answer').after(summary)
@@ -62,6 +64,24 @@ function refresh(){
  const s=site(key)||sites[0],t=tips[s.id]
  short.innerHTML=card('ツギと観察　｜　'+t[0],t[1])+'<div class="mini"><button>寄って見る</button><button>根拠を読む</button>'+url(s)+'</div>'
  short.querySelectorAll('button').forEach((b,i)=>b.onclick=()=>{if(!i)$('closeup').click();$(i?'basis':'canvasBox').scrollIntoView({block:'center'})})
+ if(['mountain','land','forest','sabo','road'].includes(s.id)) short.insertAdjacentHTML('beforeend','<div class="mini"><a href="法面対策の手引き.html">切土・盛土と選定</a><a href="法面対策の手引き.html#construction">吹付工の工程を見る</a></div>')
+ if(['patrol','road'].includes(s.id))short.insertAdjacentHTML('beforeend','<div class="mini"><a data-drainage href="側溝と集水ます.html">側溝と集水ますの施工</a><a href="側溝と集水ます.html#soil">土砂の堆積と清掃</a></div>')
+ if(s.id==='patrol'||s.id==='road')short.insertAdjacentHTML('beforeend','<div class="mini"><a data-patrol href="道路巡回.html">通常巡回を3Dで見る</a><a href="道路巡回.html#rain">大雨後の落石と排水路</a></div>')
+ if(s.id==='disaster')short.insertAdjacentHTML('beforeend','<div class="mini"><a data-assessment href="災害報告と査定準備.html">町道の災害報告と査定準備</a><a href="災害報告と査定準備.html#section">平面と横断の照合</a></div>')
+ if(['disaster','river','rivercare'].includes(s.id))short.insertAdjacentHTML('beforeend','<div class="mini"><a data-recovery href="護岸の応急復旧.html">護岸の被災と応急復旧を3Dで見る</a><a href="護岸の応急復旧.html#record">施工前の被災記録</a></div>')
+ if(['disaster','road','patrol','river'].includes(s.id))short.insertAdjacentHTML('beforeend','<div class="mini"><a data-case-study href="被災箇所の照合.html">町道と護岸の被災前後を比べる</a><a href="実務ノート.html#disaster">箇所別の記録</a></div>')
+ if(s.id==='design')short.insertAdjacentHTML('beforeend','<div class="mini"><a data-costGuide href="請負工事費の構成.html">請負工事費の構成を3Dで見る</a><a href="請負工事費の構成.html#material">材料の設計単価</a></div>')
+ if(s.id==='safety')short.insertAdjacentHTML('beforeend','<div class="mini"><a href="請負工事費の構成.html#facility">安全施設と安全訓練の費目を比べる</a></div>')
+ if(['design','road','newroad','mountain','survey'].includes(s.id))short.insertAdjacentHTML('beforeend','<div class="mini"><a data-earthwork href="道路の掘削土量.html">横断図から掘削土量を求める</a><a href="道路の掘削土量.html#design">計算値と設計表示の違い</a></div>')
+ if(['design','road','newroad'].includes(s.id))short.insertAdjacentHTML('beforeend','<div class="mini"><a data-paving href="舗装の数量.html">舗装範囲から明細へ　3Dで見る</a><a href="実務ノート.html#design">数量と金額を試算</a></div>')
+ if(['design','mountain','newroad','documents'].includes(s.id))short.insertAdjacentHTML('beforeend','<div class="mini"><a data-ground href="地盤の照査.html">地盤が図面と違ったら　3Dで見る</a></div>')
+ if(['bridge','inspect'].includes(s.id))short.insertAdjacentHTML('beforeend','<div class="mini"><a data-periodic href="道路橋の定期点検.html">道路橋の定期点検を3Dで見る</a><a href="道路橋の定期点検.html#bearing">支承部の位置と要領の写真</a></div>')
+ if(['documents','bridge'].includes(s.id))short.insertAdjacentHTML('beforeend','<div class="mini"><a data-handover href="完成検査と引継ぎ.html">完成検査と引継ぎを3Dで見る</a><a href="完成検査と引継ぎ.html#drawing">完成図と管理台帳</a></div>')
+ if(['documents','bridge'].includes(s.id))short.insertAdjacentHTML('beforeend','<div class="mini"><a data-stage href="段階確認と工事写真.html">橋脚の段階確認と工事写真を3Dで見る</a><a href="段階確認と工事写真.html#onsite">臨場時に省略する写真</a></div>')
+ if(s.id==='documents')short.insertAdjacentHTML('beforeend','<div class="mini"><a data-papers href="工事書類と現場.html">施工計画書と現場を3Dで見る</a><a href="工事書類と現場.html#show">提出と提示</a><a href="工事書類と現場.html#issue">打合せ簿の読み方</a></div>')
+ if(s.id==='bridge')short.insertAdjacentHTML('beforeend','<div class="mini"><a data-bridge-film href="鋼橋の工程.html">鋼橋の8工程を3Dで見る</a><a href="鋼橋の工程.html#splice">高力ボルトの現場継手</a></div>')
+ if(s.id==='dam')short.insertAdjacentHTML('beforeend','<div class="mini"><a data-dam-tour href="浦山ダム.html">浦山ダムを5つの視点で見る</a><a data-dam-level href="浦山ダム.html#reserve">天端と水位を比べる</a><a href="浦山ダム.html#regular">常用と非常用の洪水吐</a></div><details><summary>実物と見比べる　秩父・浦山ダム</summary><p>町は架空の流域です。水資源機構の施設紹介と、国交省の浦山ダム観測所付近を指定したGoogleマップで見比べられます。画像の有無・地点はGoogle側の収録状況により変わります。</p><a data-direct="true" href="https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=35.952222,139.054167">ストリートビューで周辺を探す</a>　<a data-direct="true" href="https://www.water.go.jp/kanto/arakawa/urayama/shogen.html">管理者のダム諸元</a>　<a data-direct="true" href="https://www1.river.go.jp/cgi-bin/SiteInfo.exe?ID=1368030446220">観測所の位置</a><small>　外部サイトへ移動。2026年12月26日参照</small></details>')
+ short.insertAdjacentHTML('beforeend','<div class="mini"><a href="工事の流れ.html">工事全体の流れを見る</a></div>')
  if(!window.copies?.[s.url]){short.replaceChildren();summary.hidden=true;root.hidden=true;return}
  const el=$('field').querySelector('.buddy span')
  if(el)el.textContent='ゲン　'+t[0]+'を見てみよう。'

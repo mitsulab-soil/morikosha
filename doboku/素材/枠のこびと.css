@@ -1,0 +1,64 @@
+/* 現場に重ねず、額縁の下の細い余白だけに配置する。 */
+.framePals{--size:clamp(50px,8.1vw,62px);--leaf:#265646;position:relative;isolation:isolate;display:grid;grid-template-columns:minmax(var(--size),1fr) auto minmax(var(--size),1fr) 31px;align-items:end;gap:2px;min-height:calc(var(--size) + 6px);border-radius:0 0 18px 18px;background:linear-gradient(180deg,#fcf9ee 8%,#f5f1da 100%);box-shadow:inset 0 -3px #e1e4bf;margin:0 0 9px;padding:0 5px 3px;max-width:100%;color:#224638}
+.framePals[hidden]{display:none!important}
+.framePals::before{content:'';position:absolute;inset:auto 10px 5px;height:7px;z-index:-1;background:radial-gradient(ellipse at 3px 50%,#a4b28a 0 1.9px,transparent 2.5px) left center/24px 5px repeat-x;opacity:.52}
+#look:has(+.framePals),#shot:has(+.framePals),#canvasBox:has(+.framePals){border-bottom-left-radius:7px;border-bottom-right-radius:7px}
+.framePals .pal,.framePals .quiet,.framePals .whisper{appearance:none;position:relative;display:block;padding:0;margin:0;min-width:0;max-width:none;border:none;border-radius:14px;cursor:pointer;font-family:inherit;box-shadow:none;background:transparent;color:inherit;line-height:1.35;text-align:center}
+.framePals .pal{height:var(--size);width:100%;overflow:hidden;touch-action:manipulation}
+.framePals .pal i,.framePals .pal i:before{display:block;position:absolute;inset:auto auto 0 0;aspect-ratio:1;height:var(--size);width:var(--size);margin:0}
+.framePals .pal i{left:calc(50% - var(--size)/2);animation:palStroll 15s ease-in-out infinite}
+.framePals .pal i:before{content:'';background:url(ツギとゲンの足どり.webp) 72.72727% 0/1200% 200% no-repeat;animation:palStep 15s steps(1,end) infinite}
+.framePals .pal i:after{content:'';position:absolute;inset:auto 22% 3%;background:#615f3936;height:7%;border-radius:50%;z-index:-1}
+.framePals .gen{transform:scaleX(-1)}
+.framePals .gen i,.framePals .gen i:before{animation-delay:-6.8s}
+.framePals .gen i:before{background-position-y:100%}
+.framePals .whisper{align-self:center;width:fit-content;justify-self:center;max-width:min(30em,100%);font-size:clamp(13px,1.25vw,15px);font-weight:600;color:#21483b;padding:8px 15px;background:#fffefa;border:1px solid #dddbc2;box-shadow:0 2px 0 #e6deba71;border-radius:17px;line-height:1.5;letter-spacing:.015em;text-wrap:pretty;word-break:auto-phrase;overflow-wrap:anywhere;cursor:pointer}
+.framePals .whisper:before{content:'';position:absolute;width:10px;height:10px;background:inherit;border:solid #dddbc2;border-width:0 0 1px 1px;top:calc(50% - 5px);left:-6px;transform:rotate(45deg)}
+.framePals[data-who="1"] .whisper:before{left:auto;right:-6px;transform:rotate(225deg)}
+.framePals .quiet{width:29px;height:34px;align-self:center;display:grid;place-items:center;color:#486653}
+.framePals .quiet:after{content:'';height:12px;width:8px;border-left:3px solid currentColor;border-right:3px solid currentColor;box-sizing:border-box}
+.framePals[data-still] .quiet:after{width:0;height:0;border:6px solid transparent;border-left:9px solid currentColor;border-right:0}
+.framePals button:focus-visible{outline:3px solid #b56824;outline-offset:-2px}
+.framePals button:hover{filter:brightness(.96)}
+.framePals[data-still] .pal i,.framePals[data-still] .pal i:before{animation:none}
+.framePals[data-still] .gen i:before{background-position:72.72727% 100%}
+.framePals[data-asleep] .pal i,.framePals[data-asleep] .pal i:before{animation-play-state:paused}
+@keyframes palStroll{
+ 0%{left:5%}12%,65.9999%{left:calc(90% - var(--size)*.9);transform:scaleX(1)}
+ 66%{left:calc(90% - var(--size)*.9);transform:scaleX(-1)}
+ 78%,79.9999%{left:5%;transform:scaleX(-1)}80%,100%{left:5%;transform:scaleX(1)}
+}
+@keyframes palStep{
+ 0%,6%,66%,72%{background-position-x:0}
+ .75%,6.75%,66.75%,72.75%{background-position-x:9.0909%}
+ 1.5%,7.5%,67.5%,73.5%{background-position-x:18.1818%}
+ 2.25%,8.25%,68.25%,74.25%{background-position-x:27.2727%}
+ 3%,9%,69%,75%{background-position-x:36.3636%}
+ 3.75%,9.75%,69.75%,75.75%{background-position-x:45.4545%}
+ 4.5%,10.5%,70.5%,76.5%{background-position-x:54.54545%}
+ 5.25%,11.25%,71.25%,77.25%{background-position-x:63.63636%}
+ 12%,28%,42%,63%,78%,84%,95%{background-position-x:72.72727%}
+ 14%,40%,82%,93%{background-position-x:81.81818%}
+ 16%,90%{background-position-x:100%}
+ 22%,25%{background-position-x:90.90909%}
+ 23%,26%{background-position-x:81.81818%}
+}
+@media(max-width:660px){
+ .framePals{grid-template-columns:52px 1fr 52px 25px;gap:0;padding:1px 2px 4px;--size:47px;min-height:58px}
+ .framePals .whisper{padding:6px 8px;font-size:12.5px;line-height:1.42;border-radius:13px}
+ .framePals .quiet{width:25px;height:42px}
+}
+@media(max-width:360px){.framePals{--size:41px;grid-template-columns:43px 1fr 43px 24px}.framePals .whisper{font-size:12px;padding:5px 6px}}
+@media print{.framePals{display:none!important}}
+/* 鳥瞰の既存ボタンは位置とクリック領域を維持。 */
+#map #atlas #town #friends>button>i{background-image:url(ツギとゲンの足どり.webp);background-size:1200% 200%;background-position:72.72727% 0;animation:palStep 19s steps(1,end) infinite}
+#map #atlas #town #friends>button:last-child>i{background-position-y:100%;animation-delay:-7s;transform:scaleX(-1)}
+@media(prefers-reduced-motion:reduce){#map #atlas #town #friends>button>i{animation:none}}
+#route+.framePals{max-width:850px;margin:8px auto 14px}
+/* 画面をスクロールしても既存の固定表示で吹き出しを覆わない。 */
+#field #canvasBox:has(+.framePals){position:relative;top:auto;scroll-margin-top:80px}
+.framePals .pal i:after{z-index:-1}
+.framePals .pal::after{content:'';position:absolute;bottom:3px;left:4%;height:14px;width:22px;pointer-events:none;background:radial-gradient(ellipse 5px 3px at 6px 10px,#8da672 90%,transparent),radial-gradient(ellipse 3px 6px at 12px 7px,#9db77a 90%,transparent),radial-gradient(ellipse 5px 3px at 17px 10px,#64875e 90%,transparent);opacity:.72;z-index:-1}
+.framePals[data-who="0"] .tsugi::before,.framePals[data-who="1"] .gen::before{content:'';position:absolute;right:2%;top:7px;width:12px;height:17px;background:linear-gradient(112deg,transparent 27%,#cd8833 29% 38%,transparent 41%) left top/9px 10px no-repeat,linear-gradient(150deg,transparent 33%,#cd8833 36% 50%,transparent 54%) right bottom/8px 10px no-repeat;pointer-events:none}
+@media(max-width:680px){.framePals .pal::after{display:none}.framePals[data-who] .pal::before{top:1px;right:0;transform:scale(.72)}}
+@media(prefers-reduced-motion:reduce){.framePals .pal i,.framePals .pal i:before{transition:none}}

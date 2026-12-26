@@ -1,0 +1,39 @@
+<!doctype html><html lang="ja"><meta charset="utf-8"><meta name="referrer" content="no-referrer"><link rel="icon" href="/favicon.svg"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>基準の関係図とお知らせ｜自治体の土木実務ガイド</title>
+<link rel="stylesheet" href="素材/資料.css?v=20261227a"><link rel="stylesheet" href="素材/現場の窓.css?v=20261227a"><link rel="stylesheet" href="素材/現場から原文へ.css?v=20261227a"><link rel="stylesheet" href="素材/関係図.css?v=20261227a">
+<body><header><div class="wrap"><a href="index.html#map">自治体の <strong>土木実務</strong> ガイド</a><a href="index.html#books">資料集と版の履歴へ</a></div></header>
+<main class="wrap"><details class="notice"><summary>ご利用前に　原本の確認と免責事項</summary><aside class="terms" style="background:#fff4d8;color:#493815;border-left:5px solid #b5781a;margin:0 0 15px;padding:10px 16px;font-size:14px;line-height:1.65"><strong>ご利用前に　｜　現場と基準書を結ぶ学習用の入口です。</strong>　実際の設計・積算・工事・点検では、必ず所属自治体の規程、契約図書、リンク先の国の基準・技術指針の原本を確認し、適用する版と現場条件に基づき権限のある担当者が判断してください。教材や添付の写しだけで施工・合否判定をしないでください。誤記や改訂の可能性があります。本サービスの利用に伴う施工不良、契約不履行、手戻り、再施工、費用負担その他の損害について、責任を負いかねます。</aside></details>
+<nav aria-label="資料をたどる"><a href="#map">基準の関係図</a><a href="#volume">何ページ？</a><a href="#news">国のお知らせ</a></nav>
+<section id="panel-map" hidden><h1>現場から、根拠をたどる。</h1>
+<div class="choose"><label>分野<select id="zone"></select></label><label>現場<select id="site"></select></label></div>
+<div id="tree"></div><p class="muted">線は調べる手がかりを示します。法的な上下関係や、この工事に一律に適用されることを示すものではありません。</p>
+<details><summary>法案・法令・通知・仕様書はどう読み分ける？</summary>
+<p>審議中の法案は施行中の法令と区別します。<a data-direct href="https://www.shugiin.go.jp/internet/itdb_gian.nsf/html/gian/menu.htm">衆議院の議案情報</a>と、<a data-direct href="https://laws.e-gov.go.jp/">e-Govの法令検索</a>で成立の状況と施行日を確認してください。</p><p>法律と関連する政令・省令は、対象施設、管理者、委任先の条項を照合します。通知では発出先・対象・適用時期を、技術基準や要領では適用範囲を確認します。仕様書・管理基準では、発注者と契約で指定した版を照合してください。個別の発表と一般的な手引きも分けて読みます。</p></details></section>
+<section id="panel-volume" hidden><h1>数千ページを、数えてみる。</h1>
+<p>この教材の調査で保存した国の資料のうち、PDF 26冊と法令25件を集計しました。全国の総ページ数や、教材で解説した分量を示す数字ではありません。</p>
+<div class="sheet"><div class="estimate"><div><small>手元の資料の合計</small><div id="total" aria-live="polite"></div></div><label>法令の1ページあたりの文字数<select id="density"><option value="1000">1,000字</option><option value="1400" selected>1,400字</option><option value="1600">1,600字</option></select></label></div>
+<div id="scale"></div><div id="legend"></div><p id="sum"></p></div>
+<h2>数え方と限界</h2><p>2026年12月26日集計。PDFは表紙・目次・別表を含む実ページ数です。同一ファイル、一括版に含まれる分冊、判別できた旧版、説明会資料などを除きました。別文書の類似記載は残ります。</p>
+<p>法律19件、政令3件、省令3件の本則は計4,172条（削除枠を除く）、1,405,484字。法令ごとに文字数を割り、端数を切り上げました。1,000〜1,600字で換算すると、PDFと合わせて7,044〜7,568ページ相当です。法案や通知の全件、自治体独自の規程は含めていません。</p>
+<details><summary>集計した資料とページ数を確認する</summary><div id="titles"></div></details></section>
+<section id="panel-news" hidden><h1>国のお知らせ</h1><p>まず、発出日と施行日、宛先を確認しましょう。国の掲載先で見つかった変更は、原文と適用範囲を確認してから教材に反映します。</p>
+<div id="monitor"></div><h2>現場から読む通知・改定資料</h2><div class="choose searchNotices"><label>分野<select id="category"></select></label><label>検索<input id="findNotice" type="search" placeholder="例　下水道、原形復旧、協議"></label><a data-direct href="https://www.mlit.go.jp/notice/index.html">国交省の告示・通達一覧へ</a></div>
+<div id="matches" role="status"></div><div id="bulletins"></div></section>
+<footer>実務での判断は、必ず所属自治体の規程・契約図書と、発行元の原本でご確認ください。　<a href="NOTICE.txt">出典・利用条件</a></footer>
+</main><script src="根拠資料/copies.js?v=20261227a"></script>
+<script src="根拠資料/山の出典.js?v=20261227a"></script>
+<script src="根拠資料/現場の原頁/条文と見出し.js?v=20261227a"></script>
+<script src="sites.js?v=20261227a"></script>
+<script src="素材/資料台帳.js?v=20261227a"></script>
+<script src="素材/資料台帳_法令.js?v=20261227a"></script>
+<script src="素材/資料台帳_保全.js?v=20261227a"></script>
+<script src="根拠資料/版索引.js?v=20261227a"></script>
+<script src="根拠資料/法令抜粋.js?v=20261227a"></script>
+<script src="根拠資料/現場の原頁/原頁.js?v=20261227a"></script>
+<script src="素材/現場の原頁.js?v=20261227a"></script>
+<script src="素材/更新照会.js?v=20261227a"></script><script src="素材/資料.js?v=20261227a"></script>
+<script src="素材/現場から原文へ.js?v=20261227a"></script>
+<script src="素材/関係図データ.js?v=20261227a"></script>
+
+<script src="素材/関係図.js?v=20261227a"></script>
+</body></html>

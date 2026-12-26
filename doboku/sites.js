@@ -2,22 +2,42 @@
 // updated は資料の版、latest は公表機関で改訂の有無を確かめるための掲載先。
 window.sites=[
   {
-    "id": "mountain",
-    "name": "山・落石防護",
-    "law": "道路法 第42条（道路の維持・修繕）",
-    "lawUrl": "https://laws.e-gov.go.jp/law/327AC1000000180#Mp-At_42",
-    "source": "国土交通省 関東地方整備局『土木工事共通仕様書』",
-    "url": "https://www.ktr.mlit.go.jp/ktr_content/content/000941513.pdf#page=17",
-    "section":"第8編 8-3-5-8 第1・2項｜落石防護工",
-    "fact":"支柱の基礎は周囲の地盤を緩めず、滑動を防ぐように定着させます。",
-    "point":"支柱基礎の定着と、初期張力を与えたワイヤロープの緩みを分けて確認します。",
-    "q":"金網を設けるとき、ワイヤロープのどこに注目する？",
-    "choices":["初期張力を与えた後の緩み","表面の色だけ"],
-    "explain":"第1項は支柱基礎、第2項はロープと金網の設置に関する規定です。映像は構成を示す模式図で、張力の測定結果を示していません。",
-    "updated": "令和8年3月改定・契約で採用した場合に適用",
-    "latest": "https://www.ktr.mlit.go.jp/gijyutu/gijyutu00000035.html",
-    "extra": []
-  },
+  "id": "mountain",
+  "name": "山道・落石防護柵",
+  "law": "道路法 第42条（道路の維持・修繕）",
+  "lawUrl": "https://laws.e-gov.go.jp/law/327AC1000000180#Mp-At_42",
+  "source": "国土交通省 関東地方整備局『土木工事共通仕様書』",
+  "url": "https://www.ktr.mlit.go.jp/ktr_content/content/000941515.pdf#page=9",
+  "section": "第10編 道路改良　10-1-11-5 落石防護柵工 第1・2項",
+  "fact": "支柱の基礎は周囲の地盤を緩めず、滑動を防ぐように定着させます。",
+  "point": "支柱基礎の定着と、初期張力を与えたワイヤロープの緩みを分けて確認します。",
+  "q": "金網を設けるとき、ワイヤロープのどこに注目する？",
+  "choices": [
+    "初期張力を与えた後の緩み",
+    "表面の色だけ"
+  ],
+  "explain": "第1項は支柱基礎、第2項はロープと金網の設置に関する規定です。映像は構成を示す模式図で、張力の測定結果を示していません。",
+  "updated": "令和8年3月改定・契約で採用した場合に適用",
+  "latest": "https://www.ktr.mlit.go.jp/gijyutu/gijyutu00000035.html",
+  "extra": [
+    {
+      "name": "第2項 ワイヤロープと金網・第3項 Ｈ鋼式の緩衝材（冊子10-10）",
+      "url": "https://www.ktr.mlit.go.jp/ktr_content/content/000941515.pdf#page=10"
+    },
+    {
+      "name": "別工種　10-1-11-4 落石防止網工の協議（冊子10-9）",
+      "url": "https://www.ktr.mlit.go.jp/ktr_content/content/000941515.pdf#page=9"
+    },
+    {
+      "name": "道路修繕　10-16-18-5 落石防護柵工の準用先（冊子10-132）",
+      "url": "https://www.ktr.mlit.go.jp/ktr_content/content/000941515.pdf#page=132"
+    },
+    {
+      "name": "砂防の斜面対策　8-3-5-8 落石防護工（冊子8-17）",
+      "url": "https://www.ktr.mlit.go.jp/ktr_content/content/000941513.pdf#page=17"
+    }
+  ]
+},
   {
     "id": "river",
     "name": "河川・護岸",
@@ -45,7 +65,7 @@ window.sites=[
     "lawUrl": "https://laws.e-gov.go.jp/law/339AC0000000167",
     "source": "国土交通省 関東地方整備局『土木工事共通仕様書』",
     "url": "https://www.ktr.mlit.go.jp/ktr_content/content/000941514.pdf#page=6",
-    "section": "第9編 9-1-4-8 第2項｜コンクリートダムの打継目",
+    "section": "第9編 9-1-4-8 第1・2項｜コンクリートダムの打継目",
     "fact": "コンクリートダムの打込み前に、受注者は打継目の処理と清掃、型枠、鉄筋、埋設物の設置について監督職員の確認を受ける。",
     "point": "次の打込みで覆われる打継目、鉄筋と埋設物の位置。",
     "q": "埋設物の設置はどの時点で監督職員の確認を受ける？",
@@ -53,7 +73,7 @@ window.sites=[
       "コンクリートの打込みに先立って",
       "次の層を打ち終えた後にまとめて"
     ],
-    "explain": "確認の時点も仕様に含まれる。工程計画の記載と打込み前の現物確認は別の事項。",
+    "explain": "受注者は、打込みブロックの工程計画を事前に作成して施工計画書に記載する。打込み前には第2項の各事項について監督職員の確認を受ける。",
     "updated": "令和8年3月改定・契約で採用した場合に適用",
     "latest": "https://www.ktr.mlit.go.jp/gijyutu/gijyutu00000035.html",
     "extra": []
@@ -170,7 +190,7 @@ window.sites=[
       "速やかに提示し、工事完成時にも提出する",
       "完成時の提出だけでよい"
     ],
-    "explain": "請求時の提示と工事完成時の提出がともに規定される。全ての杭工法への一律の要求ではない。",
+    "explain": "受注者は確認資料を整備・保管し、監督職員から請求されたら速やかに提示する。工事完成時には監督職員に提出する。全ての杭工法への一律の要求ではない。",
     "updated": "令和8年3月改定・契約で採用した場合に適用",
     "latest": "https://www.ktr.mlit.go.jp/gijyutu/gijyutu00000035.html",
     "extra": [
@@ -254,13 +274,13 @@ window.sites=[
     "url": "https://www.ktr.mlit.go.jp/ktr_content/content/000941515.pdf#page=61",
     "section": "第10編 10-6-3-2 第1・2項｜トンネル（NATM）の掘削工",
     "fact": "地山のゆるみを防ぎ、設計断面を超えて掘る余掘を少なくする。余掘が生じたときは適切な処理が必要。",
-    "point": "設計断面と掘削面の違い。発破後の掘削面のゆるみや浮石には、別に除去の規定がある。",
+    "point": "設計断面と掘削面の違い。爆破後の掘削面のゆるみや浮石には、別に除去の規定がある。",
     "q": "掘削断面が計画より大きければ、余掘部分はそのままでよい？",
     "choices": [
       "余掘が生じた部分には適切な処理が必要",
       "広いほどよいので処理は不要"
     ],
-    "explain": "設計断面を確保することと、余掘を抑え、発生時に処理することは別の確認事項。",
+    "explain": "第1項では余掘を少なくし、余掘が生じた場合は適切に処理することが求められる。",
     "updated": "令和8年3月改定・契約で採用した場合に適用",
     "latest": "https://www.ktr.mlit.go.jp/gijyutu/gijyutu00000035.html",
     "extra": []
@@ -454,16 +474,71 @@ window.sites.push(
 {id:'drone',name:'ドローン測量',law:'航空法',lawUrl:'https://laws.e-gov.go.jp/law/327AC0000000231',source:'国土交通省 航空局「無人航空機の飛行許可・承認手続」',url:'https://www.mlit.go.jp/koku/koku_fr10_000042.html',section:'飛行許可・承認制度の概要',latest:'https://www.mlit.go.jp/koku/koku_fr10_000042.html',updated:'航空局公式掲載ページ',fact:'飛行する空域と方法によって、特定飛行に該当するかが変わります。特定飛行は原則として許可・承認の手続が必要です。',point:'関東地方整備局は、ドローンや地上レーザースキャナーで広い範囲の地形を取得する3次元起工測量を省人化の例に挙げています。',q:'公共工事の測量なら、場所や飛ばし方を確認せずに飛行できる？',choices:['飛行する空域と方法を照合し、必要な手続を確認する','公共工事なら条件の確認は不要'],explain:'測量の目的だけで飛行の可否は決まりません。機体・操縦者や立入管理措置等に応じた例外は航空局の手続で確認し、公共測量の成果に関する条件は別に確認します。図は飛行許可や飛行経路の例を示すものではありません。',extra:[{name:'関東地方整備局｜ICT施工の活用効果③・3次元起工測量',url:'https://www.ktr.mlit.go.jp/ktr_content/content/000941821.pdf#page=35'},{name:'国土地理院｜作業規程の準則',url:'https://www.gsi.go.jp/gijyutukanri/gijyutukanri41018'},{name:'測量法',url:'https://laws.e-gov.go.jp/law/324AC0000000188'}]},
 {id:'coast',name:'河口・海岸',law:'海岸法',lawUrl:'https://laws.e-gov.go.jp/law/331AC0000000101',source:'国土交通省ほか 海岸保全施設維持管理マニュアル',url:'https://www.mlit.go.jp/kowan/content/001991595.pdf#page=50',section:'表4.6 突堤・ヘッドランド（被覆ブロック型）の一次点検項目',latest:'https://www.mlit.go.jp/kowan/kowan_fr7_000130.html',updated:'令和8年3月一部変更',fact:'被覆材の移動・沈下・散乱と、ブロック自体の破損は異なる点検項目です。',point:'石やブロックの位置の変化と、ひび割れや損傷の有無を分けて観察します。',q:'被覆ブロックが割れていない。これで移動の有無も分かる？',choices:['割れとは別に、移動や散乱がないかを見る','割れがなければ移動もないと判断する'],explain:'破損と配置の変化は別に確認します。海岸の全施設に同じ点検項目を適用せず、対象施設の表を確認してください。'})
 
-window.sites.push({id:'sabo',law:'砂防法',lawUrl:'https://laws.e-gov.go.jp/law/130AC0000000029',source:'国土交通省 関東地方整備局『土木工事共通仕様書』',updated:'令和8年3月改定・契約で採用した場合に適用',latest:'https://www.ktr.mlit.go.jp/gijyutu/gijyutu00000035.html',name:'砂防堰堤',url:'https://www.ktr.mlit.go.jp/ktr_content/content/000941513.pdf#page=5',section:'第8編 8-1-8-4 第1項｜コンクリート堰堤本体工',fact:'コンクリート打込み前に、受注者は基礎岩盤面の浮石や堆積物、油、岩片等を取り除き、圧力水等で清掃して溜水や砂等を除去します。',point:'手前の岩盤のくぼみに注目。完成形を示す奥の堰堤と、打込み前の岩盤を並べた模式図です。',q:'清掃後、岩盤のくぼみに水と砂が残っています。第1項に照らして確認することは？',choices:['溜水と砂等の除去まで行ったか','圧力水を使用したかだけ'],explain:'清掃方法だけでは確認が足りません。第1項は清掃後に溜水や砂等を取り除くことまで定めています。契約で採用した仕様書を確認してください。',extra:[]})
+window.sites.push({id:'sabo',law:'砂防法',lawUrl:'https://laws.e-gov.go.jp/law/130AC0000000029',source:'国土交通省 関東地方整備局『土木工事共通仕様書』',updated:'令和8年3月改定・契約で採用した場合に適用',latest:'https://www.ktr.mlit.go.jp/gijyutu/gijyutu00000035.html',name:'砂防・堰堤本体工',url:'https://www.ktr.mlit.go.jp/ktr_content/content/000941513.pdf#page=5',section:'第8編 8-1-8-4 第1項｜コンクリート堰堤本体工',fact:'コンクリート打込み前に、受注者は基礎岩盤面の浮石や堆積物、油、岩片等を取り除き、圧力水等で清掃して溜水や砂等を除去します。',point:'手前の岩盤のくぼみに注目。完成形を示す奥の堰堤と、打込み前の岩盤を並べた模式図です。',q:'清掃後、岩盤のくぼみに水と砂が残っています。第1項に照らして確認することは？',choices:['溜水と砂等の除去まで行ったか','圧力水を使用したかだけ'],explain:'清掃方法だけでは確認が足りません。第1項は清掃後に溜水や砂等を取り除くことまで定めています。契約で採用した仕様書を確認してください。',extra:[]})
 
 ;(()=>{
  const s=sites.find(s=>s.id==='sewer')
  const next='https://www.mlit.go.jp/report/press/mizukokudo13_hh_000773.html'
- s.updated+='　令和9年1月12日に関係政令の改正施行。適用日を確認してください。'
- s.extra=[...(s.extra||[]),{url:next,name:'国土交通省 改正政令の施行期日（ウェブ・頁なし）'}]
+ s.updated+='　改正法の一部を除く施行予定日は令和9年1月12日。既に施行された規定もあるので適用日を確認してください。'
+ s.extra=[...(s.extra||[]),{url:next,name:'国土交通省 改正法の施行期日と例外（12月4日発表・頁なし）'}]
  if(Date.now()>=Date.parse('2027-01-12T00:00:00+09:00')){delete window.copies[s.url];s.section='改正後の条文を再照合中。原本の施行日を確認してください。';s.fact=s.point=s.explain=s.q='';s.choices=[]}
 })()
 
 ;(()=>{const s=sites.find(s=>s.id==='patrol')
 s.extra=[{url:s.url,name:s.source+'　国管理の国道'}]
-Object.assign(s,{source:'国土交通省「国が管理する一般国道及び高速自動車国道の維持管理基準（案）」',section:'第3章 3.1（1）1）〜4）道路巡回',updated:'令和6年6月・直轄国道の例',url:'https://www.mlit.go.jp/road/ir/ir-council/pdf/iji1_1.pdf#page=2',latest:'https://www.mlit.go.jp/road/sisaku/ijikanri/ijikanri.html'})})()
+Object.assign(s,{source:'国土交通省「国が管理する一般国道及び高速自動車国道の維持管理基準（案）」',section:'第3章 3.1（1）1）〜4）道路巡回',updated:'令和8年12月・直轄国道の例',url:'https://www.mlit.go.jp/road/sisaku/ijikanri/pdf/iji_kijun202612.pdf#page=2',latest:'https://www.mlit.go.jp/road/sisaku/ijikanri/ijikanri.html'})})()
+
+;window.sites.push({
+  "id": "forest",
+  "name": "治山・山腹の緑化",
+  "law": "森林法 第10条の15 第4項第4号（協定における治山事業の定義）",
+  "lawUrl": "https://laws.e-gov.go.jp/law/326AC1000000249#Mp-At_10_15",
+  "source": "林野庁『治山技術基準（総則・山地治山編）』",
+  "url": "https://www.rinya.maff.go.jp/j/sekou/kizyun/attach/pdf/gijutu_kijun-47.pdf#page=210",
+  "section": "第2編 第5章 4-2-3 筋工の目的・種別",
+  "updated": "令和5年5月1日改訂｜山地治山事業。令和8年2月20日正誤表の対象は別項の落石防護工。",
+  "latest": "https://www.rinya.maff.go.jp/j/sekou/kizyun/gijutu_kijun.html",
+  "fact": "筋工は、斜面に水平な段を設けて雨水を分散し、地表が削られるのを防ぎ、植物が育ちやすい環境を整える工法です。",
+  "point": "石筋工の例では、積んだ石の山側に土を埋め、苗木の植え場所をつくります（冊子201頁）。段の寸法・本数は模式例です。",
+  "q": "植生調査で、崩壊地の中だけを調べればよい？",
+  "choices": [
+    "周辺部の植生も調べる",
+    "崩壊地の中だけ調べる"
+  ],
+  "explain": "第2章 8-4-5（冊子60頁）では、崩壊地内と周辺部の草本・木本の種類や生育状況などを調査します。崩壊地内では、侵入した植生の面積率も求めます。自然復旧の可能性や導入する植生を検討するための調査です。",
+  "extra": [
+    {
+      "name": "設問の根拠　第2章 8-4-5 植生調査（冊子60頁）",
+      "url": "https://www.rinya.maff.go.jp/j/sekou/kizyun/attach/pdf/gijutu_kijun-47.pdf#page=70"
+    },
+    {
+      "name": "第5章 4-2-3-2 石筋工と埋め土（冊子201頁）",
+      "url": "https://www.rinya.maff.go.jp/j/sekou/kizyun/attach/pdf/gijutu_kijun-47.pdf#page=211"
+    },
+    {
+      "name": "第5章 4-3-3-1 植栽工の目的（冊子212頁）",
+      "url": "https://www.rinya.maff.go.jp/j/sekou/kizyun/attach/pdf/gijutu_kijun-47.pdf#page=222"
+    }
+  ]
+})
+
+// 現行条文・改訂当時の引用・発表を別の入口にする。
+;(()=>{
+ const by=id=>sites.find(v=>v.id===id)
+ const water=by('water')
+ const historical=water.url
+ water.url='https://laws.e-gov.go.jp/law/332M50000100045#Mp-At_17_2'
+ water.latest='https://laws.e-gov.go.jp/law/332M50000100045'
+ water.source='水道法施行規則（e-Gov法令検索）'
+ water.updated='令和8年9月17日施行版　令和8年12月26日照合'
+ water.section='第17条の2 第1項第2・3号｜点検方法と対象施設'
+ water.fact='水道施設の状況を勘案し、適切な時期に目視又は同等以上の方法など適切な方法で点検します。道路・河川・鉄道等を架空横断する管路等のうち、異状が生じると水の供給又は横断先に大きな支障を及ぼすおそれがあるものは、おおむね5年に1回以上の適切な頻度で点検します。'
+ water.extra=[{name:'水道法 第22条の2 第1項　水道事業者の維持・修繕',url:'https://laws.e-gov.go.jp/law/332AC0000000177#Mp-At_22_2'},{name:'改訂当時の参考　令和5年3月版ガイドライン 表1.1.1（冊子3頁、PDF7頁）。省令名等は当時の表記',url:historical}]
+ ;(by('city').extra??=[]).push({name:'都市計画法 第11条第1項第1〜3号　交通施設・公共空地・供給処理施設',url:'https://laws.e-gov.go.jp/law/343AC0000000100#Mp-At_11'})
+ by('coast').section='表-4.6　突堤・ヘッドランド（被覆ブロック型）の天端・法面被覆工　冊子41頁・PDF50頁'
+ by('coast').fact='突堤・ヘッドランド（被覆ブロック型）の天端・法面被覆工では、移動・沈下・散乱とブロック破損を別の点検項目として示しています。'
+ by('park').section='③安全点検の重要性　冊子13〜14頁・PDF19〜20頁'
+ by('disaster').section='公共土木施設の被災状況の調査　冊子15頁・PDF16頁'
+ by('machines').point='事業者は、作業計画に示した運行経路と作業方法を関係労働者に周知します。'
+ by('machines').explain='第2項に示すのは使用する機械の種類と能力、運行経路、作業方法です。第3項で周知を求めているのはそのうち第2号と第3号です。'
+})()

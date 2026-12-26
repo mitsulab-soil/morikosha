@@ -1,0 +1,46 @@
+.openStage [hidden],.openStage #stageSteps[hidden],.openStage #steps[hidden],.openStage #expand{display:none!important}
+body .openStage :is(.view,.show),body #construction.openStage.wide .show{display:block;max-width:none;width:100%;margin:0;grid-template-columns:none}
+.openStage :is(.view,.show)>div:first-child,#construction.openStage.wide .show>div:first-child{position:relative;top:auto;margin:0;max-width:none;width:100%}
+.openStage :is(.view,.show)>div:last-child,.openStage :is(.controls,.framePals,.how,.compare){max-width:940px;margin:10px auto}
+.openStage :is(.view,.show)>div:last-child{width:100%;padding:14px 0}
+.openStage #look,.openStage #shot{position:relative;width:var(--scene-width,100vw);height:clamp(340px,min(67svh,64vw),1020px);aspect-ratio:auto;margin:0 0 0 calc((100% - var(--scene-width,100vw))/2);border-radius:0;scroll-margin-top:70px}
+.openStage .stageBar{display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;align-items:center;margin:8px 0}
+.openStage .stagePicker{background:#f6f5e8;color:#164b3b;font:600 16px/1.4 system-ui;border:1px solid #bdcfc4;border-radius:13px;padding:8px 15px;max-width:100%;min-height:44px;cursor:pointer}
+.openStage .controls{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:6px}
+.openStage .controls button{min-width:44px;min-height:44px;border-radius:25px;padding:6px 12px;box-shadow:none}
+.openStage .controls :is(#prev,#next,#prevStage,#nextStage){font:600 24px/1.1 system-ui;color:#194639;border:1px solid #bccfc4;background:#fffdf7}
+.openStage .controls #cursor{flex:1 1 160px;accent-color:#195444;min-width:80px}
+.openStage .controls #play{color:white;background:#1e5141;border:1px solid #1e5141}
+.openStage .stageFold{border:0;border-block:1px solid #cdd9cb;margin:8px 0;box-shadow:none;background:none;color:#204b3f;padding:0;border-radius:0}
+.openStage .stageFold>summary{cursor:pointer;line-height:1.55;font-size:15px;font-weight:bold;padding:11px 3px}
+.openStage .stageBar .stageFold{margin:0;border:0}
+.openStage .stageFold.single summary{display:none}
+.openStage .stageFold.single #links{padding:2px 0}
+.openStage :is(#links,#focusCard) :is(a.ref,button){line-height:1.65;text-align:left;box-shadow:none}
+.openStage .framePals{margin:0 auto 8px}
+.openStage .framePals[data-voice]{height:0;min-height:0;padding:0;margin:0;overflow:hidden;visibility:hidden}
+.openStage .onSiteLine{position:absolute;display:block;z-index:3;text-align:left;line-height:1.55;font-weight:600;font-size:clamp(14px,1.18vw,17px);border-radius:14px;background:#fffdf4f5;padding:9px 14px;max-width:min(22em,85%);color:#183e35;border:1px solid #fff9e8;box-shadow:0 4px 18px #1c342b52;transform:none}
+.openStage .onSiteLine:after{content:'';position:absolute;top:100%;left:calc(var(--point) - 10px);border:10px solid transparent;border-top-color:#fffdf4f5}
+@media(max-width:700px){
+ .openStage #look,.openStage #shot{height:clamp(244px,78vw,56svh)}
+ .openStage .controls #cursor{flex:1 0 100%;order:-1}
+ .openStage .stagePicker{font-size:14px;max-width:100%;padding:6px 8px}
+ .openStage .stageBar summary{font-size:13px}
+ .openStage .onSiteLine{font-size:13px;padding:7px 10px}
+}
+@media(orientation:landscape) and (max-height:540px){.openStage #look,.openStage #shot{height:78svh}}
+
+.openStage .stagePicker{scroll-margin-top:100px}
+.openStage .stageMode{min-height:42px;max-width:100%;padding:5px 10px;background:#fffef9;border:1px solid #b9cabd;border-radius:12px;color:#204b3d;font-weight:600;font-size:14px}
+.openStage .compare:has(.stageMode){display:flex;gap:10px;justify-content:flex-start;flex-wrap:wrap;align-items:center}
+.openStage .compare:has(.stageMode) #openPage{margin:0;flex:none}
+.openStage .stageFold:has(#compareStage){max-width:940px;margin:10px auto}
+.openStage .stageFold:has(#compareStage)>summary{font-size:14px;padding:9px 5px}
+.openStage .onSiteLine:before{content:'';position:absolute;top:calc(100% + 10px);left:calc(var(--point) - 1.5px);height:var(--length);width:3px;background:radial-gradient(#fffef6 1.4px,transparent 1.6px) 0 0/3px 7px}
+.openStage :is(.view,.show)>div:first-child:has(.framePals[data-voice]) .controls{margin-top:78px;position:relative}
+.openStage :is(.view,.show)>div:first-child:has(.framePals[data-voice]) .controls:before{content:'こびとのひとことを押すと、問いと解説を開けます。';position:absolute;bottom:calc(100% + 17px);left:0;width:100%;font-size:13px;line-height:1.5;color:#445e51;text-align:center}
+@media(max-width:700px){
+ .openStage .stagePicker{scroll-margin-top:84px}
+ .openStage :is(.view,.show)>div:first-child:has(.framePals[data-voice]) .controls{margin-top:68px}
+ .openStage :is(.view,.show)>div:first-child:has(.framePals[data-voice]) .controls:before{font-size:12px}
+}

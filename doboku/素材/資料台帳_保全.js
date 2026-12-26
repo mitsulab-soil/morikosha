@@ -481,11 +481,18 @@ window.bookList.push(
   "index": "https://www.mlit.go.jp/road/sisaku/ijikanri/ijikanri.html",
   "versions": [
     {
+      "date": "令和8年12月",
+      "url": "https://www.mlit.go.jp/road/sisaku/ijikanri/pdf/iji_kijun202612.pdf#page=2",
+      "page": "冊子・PDF 2〜3頁　3.1 道路巡回・3.2 清掃",
+      "note": "直轄国道の巡回区分と清掃を確認。第3章は3.19まで。対象は1.2を参照。",
+      "current": true
+    },
+    {
       "date": "令和6年6月",
       "url": "https://www.mlit.go.jp/road/ir/ir-council/pdf/iji1_1.pdf#page=2",
       "page": "PDF p.2　3.1 道路巡回",
       "note": "通常巡回・定期巡回・異常時巡回の目的や内容を区分している。",
-      "current": true
+      "current": false
     },
     {
       "date": "平成25年4月",

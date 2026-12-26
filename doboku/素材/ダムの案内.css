@@ -1,0 +1,70 @@
+#field.pourVisit #siteButtons .pourStart{display:inline-flex;align-items:center;border:1px solid #cfb163;background:#ffe7a2;color:#2f3723;font-size:14px;min-height:44px;padding:8px 13px;border-radius:23px;text-decoration:none;font-weight:700;white-space:nowrap}
+#field.pourVisit .pourCompare{display:flex;gap:6px;max-width:660px}
+#field.pourVisit .pourCompare button{background:#fffefa;min-height:44px;color:#1f443e;flex:1;min-width:0;padding:5px;border:1px solid #c0cec7;border-radius:10px;font-weight:bold;font-size:14px}
+#field.pourVisit .pourCompare button[aria-pressed=true]{background:#20493f;color:white}
+#field.pourVisit .pourAsk{border-radius:10px;background:#ffefc3;margin:7px 0}
+#field.pourVisit .pourAsk summary{padding:12px;cursor:pointer;font-weight:bold;min-height:44px;font-size:15px}
+#field.pourVisit .pourAsk p{margin:0}
+#field.pourVisit .pourAsk .hillSource{margin-top:0}
+@media(max-width:680px){
+ #field.pourVisit .hillSelect{display:grid;grid-template-columns:repeat(3,minmax(0,1fr)) minmax(52px,.8fr);gap:4px}
+ #field.pourVisit .hillSelect button{font-size:13px;padding:4px;white-space:normal}
+ #field.pourVisit .hillSelect .hillBack{grid-area:1/4/3/5;height:100%;margin:0}
+ #field.pourVisit .pourCompare{gap:3px}
+ #field.pourVisit .pourCompare button{font-size:13px;padding:4px}
+ #field.pourVisit .mtnTabs{grid-template-columns:repeat(2,minmax(0,1fr))}
+ #field.pourVisit .mtnSections:not([hidden]){grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+#field.pourVisit:has(.hillBrief:not([hidden])) .pourStart{display:none}
+#field.pourVisit .pourHead,#field.pourVisit .pourFurther{display:flex;align-items:center;gap:5px}
+#field.pourVisit .pourHead strong{font-size:16px;margin-right:auto;line-height:1.35}
+#field.pourVisit .pourFurther .hillSource{flex:1}
+#field.pourVisit .pourStages{display:grid;gap:5px;grid-template-columns:repeat(8,minmax(0,1fr))}
+#field.pourVisit :is(.pourHead,.pourStages) button{min-height:44px;min-width:44px;border-radius:10px;border:1px solid #b6c7bd;background:#fffefb;font-size:14px;color:#26483e;font-weight:bold;padding:5px}
+#field.pourVisit .pourStages button[aria-current],#field.pourVisit .pourHead .pourNext{background:#194f43;color:white}
+#field.pourVisit .pourHead button:disabled{opacity:.47}
+#field.pourVisit .pourTrack{appearance:none;-webkit-appearance:none;cursor:pointer;border:0;min-height:44px;background:transparent;width:100%;margin:2px 0;padding:0 4px;box-sizing:border-box;touch-action:pan-y;display:block}
+.pourTrack::-webkit-slider-runnable-track{height:7px;background:linear-gradient(to right,#225b51 var(--played),#dee4d8 var(--played));border-radius:6px}
+.pourTrack::-moz-range-track{height:7px;background:#dee4d8;border-radius:6px}
+.pourTrack::-moz-range-progress{height:7px;background:#225b51;border-radius:6px}
+.pourTrack::-webkit-slider-thumb{appearance:none;-webkit-appearance:none;width:43px;height:40px;margin-top:-17px;border:0;background:transparent url(時間のヘルメット.svg) center/contain no-repeat}
+.pourTrack::-moz-range-thumb{width:43px;height:40px;border:0;background:transparent url(時間のヘルメット.svg) center/contain no-repeat}
+@media(max-width:840px){
+ #field.pourVisit .pourStages{grid-template-columns:repeat(4,minmax(0,1fr));gap:4px}
+ #field.pourVisit .pourStages button{font-size:13px;padding:4px;line-height:1.3}
+ #field.pourVisit .pourHead strong{font-size:14px}
+}
+@media(forced-colors:active){#field.pourVisit .pourTrack{appearance:auto}}
+
+@media(max-width:365px){
+ #field.pourVisit .pourStages button{font-size:12.5px;padding:3px 2px;text-wrap:balance}
+}
+#field.pourVisit .hillPins button{min-width:44px}
+#field.pourVisit .pourProfiles{width:100%;max-width:520px;box-sizing:border-box;margin:10px 0 12px;padding:9px;background:#f9f6ec;border-radius:14px;grid-column:1/-1}
+#field.pourVisit .pourProfiles .pourCross{width:100%;max-width:412px;margin:8px auto}
+#field.pourVisit .pourCross svg{width:100%;display:block;border-radius:8px;background:#e9f4f4}
+#field.pourVisit .pourProfiles small{color:#5d4d38;font-size:13px;display:block;line-height:1.5}
+#field.pourVisit .pourProfiles p{margin:6px 0 0;font-size:15px;line-height:1.6}
+@media(max-width:740px){
+}
+#field.pourVisit .pourFurther{flex-wrap:wrap;margin-top:12px}
+#field.pourVisit .pourFurther .hillSource{flex:1 1 240px;margin-top:0}
+@media(max-width:660px){
+ #field.pourVisit .pourFurther{display:grid;grid-template-columns:minmax(0,1fr)}
+ #field.pourVisit .pourFurther .hillSource{width:100%;min-height:44px}
+}
+#field.pourVisit .hillPins .pourOption{font-size:14px;right:12px;left:auto;top:89%;transform:translateY(-50%);color:white;background:#194c42;border-color:white;white-space:nowrap}
+#field.pourVisit .hillPins .pourOption:before{content:"打込み前";display:block;color:#ffe3a0;font-size:12px;margin-bottom:3px}
+#field.pourVisit .hillPins .pourOption:first-of-type{right:138px}
+#field.pourVisit .pourCompare button{white-space:normal;text-wrap:balance}
+#field.pourVisit .pourScope{display:block;margin:7px 0;font-size:14px;line-height:1.55;color:#604929}
+@media(max-width:680px){
+ #field.pourVisit .hillPins .pourOption{right:6px;font-size:13px;padding:5px 7px}
+ #field.pourVisit .hillPins .pourOption:first-of-type{right:104px}
+ #field.pourVisit .pourCompare button{font-size:13px;padding:3px;line-height:1.4}
+}
+
+#field.pourVisit .pourHint{display:block;font-size:13px;line-height:1.5;color:#4a5148;margin:4px 0 9px}
+#field.pourVisit .pourShow[aria-pressed=true]{background:#dcefeb;border-color:#5e8c79}
+#field.pourVisit .pourHead strong{min-width:0}
+#field.pourVisit .pourHead button{flex-shrink:0}

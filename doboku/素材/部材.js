@@ -76,14 +76,19 @@ window.drawParts=(el,s)=>{
  const url=types?'https://www.mlit.go.jp/road/sisaku/yobohozen/tenken/yobo7_23.pdf#page=19':bridge?'https://www.mlit.go.jp/road/sisaku/yobohozen/tenken/yobo7_23.pdf#page=24':s.url
  const title=types?'国交省 運用の手引き 表4.4／19頁':bridge?'国交省 道路橋定期点検要領（令和6年3月）運用の手引き 令和7年4月版 表4.7／24頁':s.source+' '+s.section+'／PDF '+url.split('page=')[1]+'頁'
  el.className='card';el.innerHTML='<em>ゲンの立体図鑑　｜　'+(types?'上部構造の形式':bridge?'橋にかかる力の道すじ':'部位を見分ける')+'</em><div class="cutaway"></div><div class="switches"></div><p aria-live="polite"></p><small>橙色が選んだ部分。ドラッグ・左右キーで回転できます。形状・色・配置は模式例です。</small><a rel="noopener" href="'+url+'">'+title+' ↗</a>'
-
+ if(bridge&&!types&&!window.previewEdition)el.insertAdjacentHTML('beforeend','<a href="根拠資料/yobo7_23.pdf#page=24" rel="noopener">手引きの写し 24頁</a>')
  const box=el.querySelector('.cutaway'),row=el.querySelector('.switches')
  let current=0,r=-.44
  function render(){
  if(!group||!renderer)return
  group.rotation.y=r;group.children.forEach(o=>{o.visible=!types||o.userData.i<0||o.userData.i===current;o.material.color.set(o.userData.i===current?gold:o.userData.c)});renderer.render(scene,camera)
  }
- function pick(i){current=i;[...row.children].forEach((b,j)=>b.setAttribute('aria-pressed',i===j));el.querySelector('p').textContent=data[i].join('　');render()}
+ function pick(i){current=i;
+ if(s.id==='mountain'){
+  const a=el.querySelector('a');a.href=i?s.extra[0].url:s.url
+  a.textContent=s.source+' 10-1-11-5 '+(i?'第2項／PDF 10頁':'第1項／PDF 9頁')+' ↗'
+ }
+ [...row.children].forEach((b,j)=>b.setAttribute('aria-pressed',i===j));el.querySelector('p').textContent=data[i].join('　');render()}
  data.forEach(([n],i)=>{const b=document.createElement('button');b.textContent=n;b.onclick=()=>pick(i);row.append(b)})
  try{
  if(!renderer){

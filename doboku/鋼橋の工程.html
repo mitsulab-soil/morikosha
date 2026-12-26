@@ -1,0 +1,64 @@
+<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="referrer" content="no-referrer"><link rel="icon" href="/favicon.svg"><meta name="viewport" content="width=device-width,initial-scale=1"><title>鋼橋の架設と床版｜自治体の土木実務ガイド</title>
+<link rel="stylesheet" href="素材/本棚.css?v=20261227a"><link rel="stylesheet" href="素材/表紙.css?v=20261227a"><link rel="stylesheet" href="素材/資料.css?v=20261227a"><link rel="stylesheet" href="素材/分類.css?v=20261227a"><link rel="stylesheet" href="素材/法面.css?v=20261227a"><link rel="stylesheet" href="素材/枠のこびと.css?v=20261227a"></head>
+<body class="kobo taxonomy"><header class="studio-head"><a class="sig" href="index.html#map"><span class="guideName"><span class="nameLine"><span class="prefix">自治体の</span><b><span class="kanji">土木<svg aria-hidden="true" viewBox="0 0 86 42" fill="currentColor"><path d="M17.5 1H24v12h14l-2 6H24v14h17l-2 6H0l2-6h15.5V19H4l2-6h11.5Z"/><path d="M61 1h6.5v10h17l-2 6H71c3 6 8 11 15 15l-4 5c-6.4-4.4-11.2-10-14.5-16v20H61V21c-3 6.5-8 12-14.2 16.2L43 32c7-4 12-10 14.8-15H44l2-6h15Z"/></svg></span>実務</b><span class="suffix">ガイド</span></span><small>現場と、数千ページの基準書をつなぐ。</small></span></a><span class="devLabel">開発中</span><a class="back" href="index.html#map">全景に戻る</a></header>
+<main><div class="limits"><span>現場と原典を結ぶ学習用の索引です。実務では自治体の規程・契約図書と国の原本を必ず確認してください。</span><details class="notice"><summary>ご利用前に　原本の確認と免責事項</summary><aside class="terms" style="background:#fff4d8;color:#493815;border-left:5px solid #b5781a;margin:0 0 15px;padding:10px 16px;font-size:14px;line-height:1.65"><strong>ご利用前に　｜　現場と基準書を結ぶ学習用の入口です。</strong>　実際の設計・積算・工事・点検では、必ず所属自治体の規程、契約図書、リンク先の国の基準・技術指針の原本を確認し、適用する版と現場条件に基づき権限のある担当者が判断してください。教材や添付の写しだけで施工・合否判定をしないでください。誤記や改訂の可能性があります。本サービスの利用に伴う施工不良、契約不履行、手戻り、再施工、費用負担その他の損害について、責任を負いかねます。</aside></details></div>
+<style>
+#stageSteps{display:grid;grid-template-columns:repeat(4,1fr)}
+#shot{aspect-ratio:1.56;isolation:isolate}
+#shot canvas{position:absolute;inset:0;z-index:-1}
+#shot .label{position:absolute;bottom:0;left:0;right:0;color:white;padding:26px 10px 8px;font-size:12px;text-shadow:1px 1px 2px #111;background:linear-gradient(transparent,#0a211fe0);pointer-events:none}
+#shot #spot{position:absolute;margin:-14px;border-radius:50%;width:28px;height:28px;border:3px solid white;background:#faaf1c42;box-shadow:0 0 0 2px #be3824,0 0 14px #261a02;pointer-events:none}
+#phase{font-size:14px}
+#cursor{width:100%}
+#focusCard .ref{display:block;margin:5px 0}
+#focusCard h3{color:#153e35}
+#focusCard p{line-height:1.65}
+#focusCard summary{line-height:1.55}
+#focusCard .guide{line-height:1.55}
+#focusCard small{font-size:13px;color:#506357}
+#worknote{padding:9px 12px;border-left:3px solid #ce9d42;background:#fff4d5;margin:9px auto;font-size:14px}
+#timer{font:14px ui-monospace,monospace}
+#joint{margin:12px 0}
+#joint[aria-pressed=true]{background:#1a5344}
+@media(max-width:680px){#stageSteps button{font-size:12px;padding:7px 1px;min-height:43px}#shot{aspect-ratio:1.23}#shot .label{font-size:10px}#phase{font-size:12px}#construction{padding:9px}.controls #cursor{flex-basis:100%;order:-1}.controls button{font-size:13px}#timer{font-size:12px}.pivot{margin:6px 0}}
+#screening{margin:18px 0}#screening video{margin:10px 0;width:100%;background:#122925;aspect-ratio:16/9}
+.steelProof{font-size:14px}.steelProof .proofSheet{max-height:50vh;border:1px solid #b3beb6;background:#fff}
+.steelProof .proofSheet>div{width:100%;min-width:100%}.steelProof .proofSheet .big{width:1100px}
+.steelProof .proofSheet i{border-width:2px;box-sizing:border-box}
+.proofButtons{margin:8px 0}
+
+#lens[hidden]{display:none}#lens{display:flex;align-items:center;justify-content:space-between;gap:5px;margin-bottom:8px;flex-wrap:wrap;color:#153d34}
+#lens button{min-height:40px;padding:6px 12px;border:1px solid #a3b8ab;border-radius:12px;background:#f8fbf6;color:#153c34;font-size:14px;line-height:1.2}
+#lens button[aria-pressed=true]{background:#174939;color:#fff}
+#lens button:disabled{opacity:.48}
+#lens output{min-width:3.1em;text-align:center;font:600 14px system-ui}
+#lens .scale{display:flex;gap:4px;align-items:center}
+#lens .scale button{font-size:20px;min-width:40px}
+#shot.magnified{touch-action:none;cursor:grab}
+#shot.magnified:active{cursor:grabbing}
+#shot{scroll-margin-top:135px}
+#construction.wide .show{display:block}
+#construction.wide .show>div:first-child{max-width:min(100%,117vh);margin:auto}
+#construction.wide #focusCard{margin-top:14px}
+@media(max-width:840px){#expand{display:none}#lens button{padding:6px 9px;font-size:13px}}
+</style>
+<nav class="pivot"><a href="index.html#field/bridge">← 橋の仕事</a><a href="工事の流れ.html">工事全体の流れ</a><a href="index.html#field/inspect">橋梁点検</a></nav>
+<section id="construction">
+<div class="procHead"><h2>鋼橋が架かるまで</h2><small>鋼桁と鉄筋コンクリート床版の例　／　3D模式映像</small></div>
+<p id="worknote">関東地方整備局の共通仕様書を採用した場合の学習例です。工法・順序・仮設・安全設備は現場ごとに異なります。施工手順や機械の能力を決める図には使えません。</p>
+<div id="stageSteps" role="group" aria-label="工程を選ぶ"></div>
+<div class="show"><div>
+<div id="lens" role="group" aria-label="現場の拡大表示" hidden>
+<div class="scale"><button type="button" aria-label="縮小" id="less">−</button><output id="power">1倍</output><button type="button" aria-label="拡大" id="more">＋</button></div>
+<button type="button" id="resetLens">全体に戻す</button><button type="button" aria-pressed="false" id="expand">大きく表示</button>
+</div>
+<div id="shot"><div id="phase"></div><span id="spot" hidden></span><div class="label"></div></div>
+<div class="controls"><button id="prevStage">前へ</button><button id="play">通して再生</button><button id="nextStage">次へ</button><input type="range" id="cursor" aria-label="施工の再生位置（秒）" min="0" max="80" step=".1" value="0"><output id="timer"></output></div>
+<button id="joint" aria-pressed="false">別の例　高力ボルトの現場継手を拡大</button>
+</div><div id="focusCard"></div></div>
+<small>赤い輪は注目する箇所です。形状・寸法・数量は説明用です。施工計画や検査の合否は、所属自治体の規程、契約図書と原本でご確認ください。</small></section>
+<details id="screening"><summary>動画で通して見る　1分50秒・字幕解説・音声なし</summary><video controls playsinline preload="none" data-url="映像/鋼橋の架設と床版_質感改訂版.mp4" aria-label="鋼橋の8工程と現場継手3場面"></video></details>
+<footer><a data-direct="true" href="https://www.ktr.mlit.go.jp/gijyutu/gijyutu00000035.html">関東地方整備局の改定情報</a>　2026年12月26日照合　<a href="index.html#map">町に戻る</a>　<a href="NOTICE.txt">出典・利用条件</a></footer>
+</main>
+<script src="根拠資料/copies.js?v=20261227a"></script><script src="素材/資料.js?v=20261227a"></script>
+<script src="素材/three.min.js?v=20261227a"></script><script src="素材/山の景観.js?v=20261227a"></script><script src="素材/案内役3D.js?v=20261227a"></script><script src="素材/鋼橋工程.js?v=20261227a"></script><script src="素材/鋼橋の質感.js?v=20261227a"></script><script src="素材/鋼橋現場.js?v=20261227a"></script><script src="根拠資料/ページ/鋼橋原典.js?v=20261227a"></script><script src="素材/鋼橋原頁.js?v=20261227a"></script><script src="素材/枠のこびと.js?v=20261227a" data-section="鋼橋"></script><link rel="stylesheet" href="素材/工程の窓.css?v=20261227a"><script src="素材/工程の窓.js?v=20261227a"></script><link rel="stylesheet" href="素材/現場から原文へ.css?v=20261227a"><script src="素材/現場から原文へ.js?v=20261227a"></script></body></html>

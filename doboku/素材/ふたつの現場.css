@@ -1,0 +1,104 @@
+#util .group>div,.terrain>div{min-width:0}
+#util .card h2,.terrain .card h2{margin:0;font-size:clamp(19px,2vw,23px)}
+#util .pick a{display:grid;place-content:center;min-height:44px}
+#util .buttons button,.leaf,.docPane button,.docPane a,.terrain .chips button,.terrain .mapPlaces button{border:1px solid #99afa1;color:#164d41;background:#fffdf6;font-weight:600;line-height:1.5;white-space:normal;min-height:42px;cursor:pointer;border-radius:10px;padding:7px 10px;font-size:14px}
+#util .buttons button{padding:6px 11px}
+#util .buttons [aria-pressed=true],.terrain button[aria-pressed=true]{background:#194e40;color:white}
+#util .focus{z-index:2;font-weight:700}
+#utilityStage{border-radius:17px 17px 0 0;aspect-ratio:1.54;background:linear-gradient(160deg,#c9e3e7,#f7efdb)}
+#util .pick{gap:6px}
+#util .group .card,.terrain .card{background:#fffdf7;border:1px solid #dbdece;border-radius:18px;box-shadow:none}
+#util .card p,.terrain .card p{line-height:1.72;margin:8px 0}
+.leaf{background:#eff6ed;max-width:100%;text-align:left;font-size:14px;margin:4px 0}
+.leaf:before{content:'▤';margin-right:7px}
+.localQuiz{background:#f0f2df;padding:10px 12px;border-radius:11px;margin:10px 0;color:#174737}
+.localQuiz summary{cursor:pointer;font-weight:700;font-size:15px;line-height:1.65}
+.docPane{border:none;max-width:min(95%,850px);width:94%;padding:18px;background:#fffdf7;color:#143d33;border-radius:17px;max-height:95dvh;box-shadow:0 22px 90px #102c2888}
+.docPane::backdrop{background:#102e29a3}
+.docPane .edge{display:flex;gap:8px;align-items:center;justify-content:space-between}
+.docPane .edge button{flex:none}
+.docPane .edge a{margin-left:auto}
+.docPane .edge strong{font-size:16px;line-height:1.5}
+.docPane .docScroll{margin:12px 0;background:white;max-height:54dvh;overflow:auto;overscroll-behavior:contain;padding:4px}
+.docPane .docScroll>p,.docPane .docScroll>mark{display:block;padding:10px;margin:0 0 9px;line-height:1.8;font-size:16px;white-space:pre-wrap;color:#20362f;background:white}
+.docPane .docScroll>mark{border:2px solid #bd3429;border-radius:7px}
+.docPane .docScroll b,.docPane small,.docPane code{display:block;line-height:1.65;font-size:13px;margin-top:5px}
+.docPane code{overflow-wrap:anywhere;font-size:11px;white-space:normal}
+.docPane .scan{position:relative;margin:auto}
+.docPane .scan img{display:block;width:100%;height:auto}
+.docPane .large .scan{width:max(145%,1030px)}
+.docPane .scan mark{background:transparent;border:2px solid #be291f;border-radius:2px;position:absolute;box-sizing:border-box}
+.docPane [hidden]{display:none!important}
+@media(max-width:550px){
+ .docPane{padding:11px}
+ .docPane button,.docPane a{padding:6px 5px;font-size:12px}
+ .docPane .edge{gap:4px}
+ .docPane .edge strong{font-size:14px}
+ .docPane .scan mark{border-width:1.4px}
+ .docPane .large .scan mark{border-width:2.4px}
+ #util .pick{display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
+ #util .pick a{font-size:13px;padding:5px 1px}
+ #util .buttons{display:grid;grid-template-columns:repeat(4,1fr)}
+ #util .buttons button{padding:4px 2px;font-size:13px}
+ #isolate{grid-column:1/-1}
+ #utilityStage{aspect-ratio:1.23}
+}
+#valleyIntro h1{font-size:clamp(24px,3vw,38px)}
+.mapPlaces,.terrain .chips{display:flex;flex-wrap:wrap;gap:5px;margin:10px 0}
+.mapPlaces button{flex:1}
+#geoBox{position:relative;background:#ebf2ed;border-radius:16px 16px 0 0;overflow:hidden}
+#geoBox #relief{display:block;width:100%;height:auto;aspect-ratio:1.22;cursor:crosshair;border-radius:0;background:linear-gradient(#e5efeb,#f7f4e7)}
+#geoBox>span,#north{position:absolute;top:6px;background:#fffdf1eb;border-radius:12px;color:#193c33;font-size:13px;font-weight:bold;padding:4px 9px;pointer-events:none}
+#geoBox>span{left:6px}
+#north{right:6px}
+#point{position:absolute;width:15px;height:15px;border:3px solid white;box-sizing:border-box;border-radius:50%;background:#bc3c20;outline:2px solid #a5331c;transform:translate(-50%,-50%);pointer-events:none}
+#geoBox[data-covered] #point{display:none}
+.terrain .chips label{display:flex;align-items:center;gap:6px;font-size:14px;padding:5px 0}
+.terrain input[type=range]{accent-color:#215b48;min-height:30px;cursor:pointer}
+.terrain .cross{padding:14px;background:#f2f2e4;border:1px solid #d0dac6;border-radius:14px;margin:12px 0;font-size:14px;line-height:1.6}
+.terrain .cross h2{font-size:17px;margin:0 0 5px}
+.terrain h3{font-size:17px;font-weight:bold;margin:18px 0 0;color:#175444}
+.terrain small{font-size:13px;line-height:1.8;display:block;margin:5px 0}
+.terrain details .leaf{font-size:12px;color:#375249}
+.sample{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.terrain .sample input{width:100%;display:block;margin:0}
+#profile{width:100%;height:158px;display:block;cursor:crosshair;touch-action:pan-y}
+#gridPoint{font-weight:700}
+@media(max-width:560px){
+ #geoBox #relief{aspect-ratio:1}
+ .terrain .chips button,.terrain .mapPlaces button{font-size:13px;padding:5px}
+ .terrain .cross{padding:8px}
+ #geoBox>span,#north{font-size:12px}
+}
+
+#showFromAbove{display:none}
+#geoBox[data-covered] #showFromAbove{display:block;position:absolute;bottom:5px;left:50%;transform:translateX(-50%);font-size:13px;font-weight:bold;white-space:nowrap;padding:8px 12px;background:#18473c;color:white;cursor:pointer;border:1px solid #faf7dd;border-radius:20px}
+#util [hidden]{display:none!important}
+#utilMode,#fieldViews,.checkSteps{display:grid;gap:6px;margin:9px 0}
+#utilMode{grid-template-columns:1fr 1fr;max-width:540px}
+#fieldViews,.checkSteps{grid-template-columns:repeat(4,minmax(0,1fr))}
+#utilMode a,#fieldViews button,.checkSteps a{display:grid;place-content:center;background:#fffcf6;color:#23463c;border-radius:11px;padding:7px 3px;min-height:43px;line-height:1.55;text-align:center;font-weight:650;text-decoration:none;font-size:15px;border:1px solid #a1b7ab;cursor:pointer}
+.checkSteps a small{display:block;font-size:12px}
+#utilMode a[aria-current],#fieldViews button[aria-pressed=true],.checkSteps a[aria-current]{background:#154b3e;color:white}
+#siteLabel{position:absolute;bottom:9px;left:50%;transform:translateX(-50%);font-size:13px;background:#153831dd;color:white;font-weight:650;padding:4px 10px;border-radius:8px;white-space:nowrap;pointer-events:none}
+#reportTo{padding:9px 10px;background:#f2edd6;border-radius:8px;margin:9px 0;font-weight:bold}
+#fieldRefs{display:flex;flex-wrap:wrap;gap:6px}
+#actor{font-size:14px;font-weight:bold;color:#76582c}
+@media(max-width:620px){
+ .checkSteps a,#fieldViews button{font-size:12px;padding:6px 1px}
+ #utilMode a{font-size:14px}
+}
+
+#viewPlayback{grid-column:1/-1;display:grid;grid-template-columns:auto minmax(30px,1fr) auto;align-items:center;gap:9px}
+#viewPlayback input{min-width:0;width:100%;accent-color:#285a49;margin:0}
+#viewTime{font-size:13px;font-variant-numeric:tabular-nums}
+#fieldViews #playSection{font-size:14px;padding:5px 12px;color:white;background:#265441}
+#util .checkSteps a[aria-current] small{color:#fff4b9}
+#util .checkSteps a:not([aria-current]) small{color:#526456}
+@media(max-width:415px){#fieldViews #playSection{font-size:12px;padding:4px 7px}#viewPlayback{gap:5px}}
+
+#utilityStage[data-static]{height:auto;aspect-ratio:auto}
+#utilityStage[data-static] img{display:block;width:100%;height:auto}
+.stillNote{padding:8px 11px;font-size:14px;color:#204338}
+#geoBox[data-static]{background:white}
+#geoBox[data-static]>span{top:auto;bottom:5px}

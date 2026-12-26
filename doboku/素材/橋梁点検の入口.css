@@ -1,0 +1,79 @@
+/* 部材と点検の順にたどれるよう、工種の見出しは残す。 */
+#field.inspectionVisit .hillPins button{min-height:44px;white-space:nowrap}
+#field.inspectionVisit .hillSelect button{min-height:44px}
+#field.inspectionVisit .hillSelect .hillBack{background:#ebf3ee}
+#field .inspectionFlow{margin:10px auto 18px;padding:12px 16px 14px;background:#f2f6f2;border:1px solid #c9d9d1;border-radius:16px;scroll-margin:70px}
+#field .inspectionFlow h3{margin:0;font-size:17px}
+#field .inspectionHead,#field .inspectionLinks,#field .inspectionRefs{display:flex;flex-wrap:wrap;align-items:center;gap:7px;justify-content:space-between}
+#field .inspectionSteps{display:grid;grid-template-columns:repeat(4,1fr);gap:5px;counter-reset:step}
+#field .inspectionSteps button{min-height:44px;border-radius:9px;background:#fff;color:#254c42;border:1px solid #d0ddd7;counter-increment:step;font-size:15px;font-weight:650;padding:7px}
+#field .inspectionSteps button:before{content:counter(step,decimal-leading-zero);font-size:12px;margin-right:9px;opacity:.8}
+#field .inspectionSteps button[aria-pressed=true]{background:#164b40;color:#fff}
+#field .inspectionContent{padding:10px 0 0;display:grid;grid-template-columns:1fr auto;align-items:center;gap:5px 15px}
+#field .inspectionContent strong{font-size:15px}
+#field .inspectionContent p{margin:0;font-size:14px;line-height:1.6}
+#field .inspectionContent .inspectionLinks{grid-column:2;grid-row:1/3;justify-content:flex-end;max-width:590px}
+#field .inspectionLinks :is(a,button),#field .inspectionRef,#field .inspectionHead a,#bridgeGuide .backInspect{display:inline-flex;align-items:center;justify-content:center;gap:5px;min-height:44px;font-size:14px;line-height:1.5;font-weight:650;padding:8px 13px;border:1px solid #b9d8d3;color:#11483e;background:#fffdfa;border-radius:10px;text-decoration:none;margin:0}
+#field .inspectionLinks .hillSource,#field .inspectionRef{background:#e3f2f8;color:#174d68;border-color:#c8dfea}
+#field .inspectionHead a{background:transparent;border:none}
+#field .inspectionScope{margin-top:7px;border:none;background:none;padding:0}
+#field .inspectionScope summary{padding:8px 0;color:#355c4e;font-weight:650;cursor:pointer;font-size:14px}
+#field .inspectionRefs{justify-content:flex-start}
+#field .inspectionLinks>*{flex:1 1 auto}
+#field.inspectionVisit .inspectionLinks .hillSource:before{white-space:nowrap}
+#field.inspectionVisit .inspectionLinks .hillSource[data-periodic-index="2"]:before,#field.inspectionVisit .inspectionLinks .hillSource[data-periodic-index="3"]:before,#field.inspectionVisit .inspectionLinks .hillSource[data-periodic-index="4"]:before{content:'写真と解説'}
+#field.inspectionVisit :is(.inspectionLinks,.inspectionRefs,.inspectionSteps) :is(button,a):is(:hover,:focus-visible){background:#ffecaf;color:#264538}
+dialog.inspectPaper{color:#153e36;width:min(92vw,890px);max-width:96vw;max-height:94dvh;padding:16px 20px;border:1px solid #cfddd5;background:#fffdf6;border-radius:18px;font-size:14px;line-height:1.6;overflow:auto;overscroll-behavior:contain}
+dialog.inspectPaper::backdrop{background:#112a2ece}
+dialog.inspectPaper .ph,dialog.inspectPaper [data-pair]:not([hidden]){display:flex;align-items:center;justify-content:space-between;gap:7px;flex-wrap:wrap}
+dialog.inspectPaper strong{font-size:16px;flex:1;line-height:1.45}
+dialog.inspectPaper .ph:first-child{position:sticky;top:-16px;padding:10px 0;background:#fffdf6;z-index:3;border-bottom:2px solid #346981}
+dialog.inspectPaper p{margin:7px 0;font-size:13px}
+dialog.inspectPaper button,dialog.inspectPaper .ph a{min-height:44px;display:inline-flex;align-items:center;background:#e1eee9;border-radius:9px;border:none;color:#164b40;font-weight:650;padding:7px 12px;font-size:14px}
+dialog.inspectPaper .ph button[data-close],dialog.inspectPaper button[aria-pressed=true]{background:#164b40;color:#fff}
+dialog.inspectPaper .paperView{width:100%;height:45dvh;overflow:auto;overscroll-behavior:contain;background:#dae1db;border:1px solid #bacec1;position:relative;border-radius:10px;margin:8px 0 12px}
+dialog.inspectPaper .paperView>div{position:relative;width:100%;margin:auto}
+dialog.inspectPaper .paperView>div.large{width:max(154%,858px)}
+dialog.inspectPaper img{display:block;width:100%;height:auto}
+dialog.inspectPaper .paperView i{position:absolute;pointer-events:none;border:3px solid #d53228}
+dialog.inspectPaper code{display:block;overflow-wrap:anywhere;white-space:normal}
+dialog.inspectPaper .sourceAside{margin:7px 0}
+@media(max-width:980px){
+ #field .inspectionContent{display:block}
+ #field .inspectionContent .inspectionLinks{max-width:none;margin-top:8px}
+}
+@media(max-width:640px){
+ #field.inspectionVisit .hillSelect{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;padding-right:66px;position:relative}
+ #field.inspectionVisit .hillSelect button{min-width:0;padding:5px 1px;font-size:13px;white-space:nowrap}
+ #field.inspectionVisit .hillSelect .hillBack{position:absolute;right:0;top:0;width:62px;height:100%}
+ #field .inspectionFlow{padding:7px 9px}
+ #field .inspectionHead h3{font-size:15px}
+ #field .inspectionHead a{font-size:13px;padding:3px}
+ #field .inspectionSteps button{font-size:13px;padding:5px 1px}
+ #field .inspectionSteps button:before{display:none}
+ #field .inspectionLinks :is(a,button),#field .inspectionRef{width:100%;font-size:13px;padding:8px 4px}
+ #field .inspectionContent p{font-size:13px}
+ #field.inspectionVisit .hillBrief{margin-top:9px}
+ #field.inspectionVisit .hillBrief p{font-size:14px;padding:8px 10px;margin:6px 0}
+ dialog.inspectPaper{padding:9px;width:96vw}
+ dialog.inspectPaper .ph:first-child{top:-9px;padding:7px 0}
+ dialog.inspectPaper .ph strong{font-size:14px}
+ dialog.inspectPaper p{font-size:12px}
+ dialog.inspectPaper .ph a,dialog.inspectPaper button{padding:6px 8px;font-size:13px;justify-content:center}
+ dialog.inspectPaper .paperView{height:36dvh}
+ dialog.inspectPaper .paperView i{border-width:2px}
+ dialog.inspectPaper [data-pair] small{width:100%}
+ dialog.inspectPaper [data-pair] button{flex:1}
+}
+@media(max-width:359px){#field.inspectionVisit .hillSelect button{font-size:12px}}
+
+#field.inspectionVisit .hillBrief .inspectionLinks a.hillSource{display:flex;align-items:center;justify-content:center;gap:9px;min-height:44px;background:#e3f2f8;color:#174d68;border-color:#c8dfea;text-align:left}
+#field.inspectionVisit .hillBrief .inspectionLinks a.hillSource:before{border-right:1px solid #92bccf;padding-right:8px}
+#field.inspectionVisit #siteTalk{padding-block:6px}
+@media(max-width:640px){#field.inspectionVisit #siteTalk{font-size:12px;white-space:nowrap;line-height:1.45}}
+
+#field.inspectionVisit .hillBrief .inspectionRelated{display:flex;align-items:center;justify-content:flex-start;flex-wrap:wrap;gap:2px 14px;margin-top:6px;border-bottom:1px solid #dbe6e0}
+#field.inspectionVisit .inspectionRelated strong{font-size:13px;color:#586d68}
+#field.inspectionVisit .hillBrief .inspectionRelated a{display:inline-flex;align-items:center;width:auto;min-height:44px;padding:4px 0;background:transparent;border:none;font-size:14px;line-height:1.45;color:#145946;font-weight:650;text-decoration:underline;text-underline-offset:4px}
+#field.inspectionVisit .hillBrief .inspectionRelated a:is(:hover,:focus-visible){background:#ffecaf}
+@media(max-width:420px){#field.inspectionVisit .hillBrief .inspectionRelated{column-gap:10px}#field.inspectionVisit .hillBrief .inspectionRelated a{font-size:13px}}

@@ -1,0 +1,14 @@
+.pavProof{width:min(950px,94vw);max-width:96vw;max-height:94dvh;padding:15px;border:0;border-radius:16px;color:#153c34;background:#fffdf7}
+.pavProof::backdrop{background:#112e28aa}
+.pavProof .ph{display:flex;align-items:center;gap:7px;justify-content:space-between;flex-wrap:wrap}
+.pavProof button,.pavProof a,button.paveRef{font:600 14px/1.5 sans-serif;background:#fffef9;color:#114f42;border:1px solid #acc6ba;text-align:left;padding:9px 12px;border-radius:10px;cursor:pointer}
+button.paveRef{margin:5px 4px 2px 0;max-width:100%;white-space:normal}
+button.paveRef:hover,.pavProof button:hover{background:#eaf1e8}
+.pavProof p{font-size:13px;line-height:1.5;margin:8px 0;overflow-wrap:anywhere}
+.pavProof code{user-select:all;white-space:normal;font-size:12px}
+.pavProof .paperView{height:48dvh;overflow:auto;border:1px solid #a9b9af;margin:11px 0}
+.pavProof .paperView div{position:relative;min-width:100%}
+.pavProof .paperView div.large{width:1270px}
+.pavProof .paperView img{width:100%;display:block;height:auto}
+.pavProof .paperView i{position:absolute;outline:2px solid #d32222;background:#ffcd460e;pointer-events:none}
+@media(max-width:550px){.pavProof .paperView{height:39dvh}.pavProof button,.pavProof a,button.paveRef{font-size:13px;padding:8px}}

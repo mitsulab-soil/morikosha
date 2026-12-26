@@ -1,0 +1,123 @@
+#field.mountainVisit #siteTalk{padding-block:7px}
+#field.mountainVisit .hillPins button{min-height:44px;white-space:nowrap}
+#field.mountainVisit .hillSelect button{min-height:44px}
+#field.mountainVisit .hillSelect .hillBack{background:#e9f2ed}
+#field.mountainVisit .hillBrief .hillSource{display:flex;align-items:center;justify-content:center;gap:8px;min-height:44px;width:100%;background:#e5f3fa;color:#154d67;border:1px solid #b5d2dc;font-size:15px;font-weight:650}
+#field.mountainVisit .hillBrief .hillSource:before{white-space:nowrap;border-right:1px solid #b1c2c8;padding-right:6px}
+#field.mountainVisit .mtnGuide{margin:12px auto 16px;background:#f3f6f0;padding:12px 16px;border:1px solid #ccd9ce;border-radius:16px}
+#field.mountainVisit .mtnGuideHead{display:flex;align-items:baseline;gap:5px 18px;flex-wrap:wrap;margin:0 0 9px}
+#field.mountainVisit .mtnGuide h3{margin:0;font-size:17px}
+#field.mountainVisit .mtnTabs,#field.mountainVisit .mtnSections:not([hidden]){display:grid;gap:5px;grid-template-columns:repeat(4,minmax(0,1fr))}
+#field.mountainVisit .mtnSections:not([hidden]){grid-template-columns:repeat(auto-fit,minmax(120px,1fr));margin:8px 0}
+#field.mountainVisit .mtnRelated,#field.mountainVisit .mtnActions{display:flex;flex-wrap:wrap;gap:7px;margin:7px 0}
+#field.mountainVisit .mtnRelated a,#field.mountainVisit .mtnGuide :is(a.mtnLink,button){flex:1 1 auto;display:inline-flex;align-items:center;justify-content:center;gap:5px;min-height:44px;background:#fffefa;color:#184c42;font-size:14px;font-weight:640;line-height:1.45;border-radius:9px;border:1px solid #cad8d0;padding:6px 9px;text-decoration:none;margin:0}
+#field.mountainVisit .mtnRelated a{flex:1 1 46%;flex-direction:column;gap:1px}
+#field.mountainVisit :is(.mtnGuide,.mtnRelated) small{font-size:12px;line-height:1.5;color:#486557;font-weight:500}
+#field.mountainVisit .mtnTabs button{font-size:16px}
+#field.mountainVisit .mtnTabs button[aria-pressed=true]{background:#174c40;color:white}
+#field.mountainVisit .mtnSections button[aria-pressed=true]{background:#ffe9b2;border-color:#d3b064;color:#563911}
+#field.mountainVisit .mtnBody{display:grid;grid-template-columns:1fr minmax(300px,43%);gap:2px 15px;align-items:center;margin-top:8px}
+#field.mountainVisit .mtnBody strong{font-size:15px}
+#field.mountainVisit .mtnBody p{font-size:14px;line-height:1.65;margin:0}
+#field.mountainVisit .mtnActions{grid-column:2;grid-row:1/3}
+#field.mountainVisit .mtnActions .mtnLink{background:#e2f1f8;color:#154d68;flex-wrap:wrap}
+#field.mountainVisit .mtnGuide :is(a.mtnLink,button):is(:hover,:focus-visible),#field.mountainVisit .hillBrief a:is(:hover,:focus-visible){border-color:#4b8870;box-shadow:inset 0 0 0 1px #4b8870}
+#field.mountainVisit .mtnGuide [hidden]{display:none!important}
+@media(max-width:970px){
+ #field.mountainVisit .mtnBody{display:block}
+ #field.mountainVisit .mtnSections:not([hidden]){grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+@media(max-width:640px){
+ #field.mountainVisit #siteTalk{font-size:12px;white-space:nowrap;line-height:1.4}
+ #field.mountainVisit .hillPins button{font-size:13px;padding:5px 7px}
+ #field.mountainVisit .hillSelect{display:grid;position:relative;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;padding-right:60px}
+ #field.mountainVisit .hillSelect button{font-size:13px;min-width:0;padding:4px 1px}
+ #field.mountainVisit .hillSelect .hillBack{position:absolute;right:0;top:0;height:100%;width:56px}
+ #field.mountainVisit .hillBrief{margin-top:8px}
+ #field.mountainVisit .hillBrief p{margin:7px 0;padding:8px 10px;font-size:14px}
+ #field.mountainVisit .hillBrief .hillSource{font-size:13px;padding:7px}
+ #field.mountainVisit .mtnGuide{padding:10px}
+ #field.mountainVisit .mtnGuide h3{font-size:15px}
+ #field.mountainVisit .mtnTabs button,#field.mountainVisit .mtnGuide .mtnSections button{font-size:13px;padding:4px 2px}
+ #field.mountainVisit .mtnGuide .mtnTabs button{font-size:13px;padding:5px 2px}
+ #field.mountainVisit .mtnRelated a{font-size:13px;padding:4px 2px;text-align:center}
+ #field.mountainVisit .mtnActions .mtnLink{flex-basis:100%}
+}
+@media(max-width:359px){
+ #field.mountainVisit .hillPins button,#field.mountainVisit .hillSelect button{font-size:12px}
+ #field.mountainVisit .mtnTabs{grid-template-columns:repeat(2,1fr)}
+}
+
+#field.mountainVisit .netSwitch{display:block;min-height:44px;border:1px solid #b4d0c4;background:#fffdf4;border-radius:10px;color:#174c40;font-size:14px;font-weight:650;padding:6px 12px;margin-top:7px;width:100%;cursor:pointer}
+#field.mountainVisit .netSwitch[aria-pressed=true]{background:#174c40;color:#fff}
+@media(max-width:640px){
+ #field.mountainVisit #title{font-size:clamp(15px,4.94vw,24px);letter-spacing:0;line-height:1.52}
+ #field.mountainVisit>.row{gap:2px}
+ #field.mountainVisit>.row a.btn{font-size:12px;padding-inline:6px}
+ #field.mountainVisit .mtnRelated small{font-size:11.5px}
+}
+
+#field.mountainVisit .hillBrief:has(.mtnWalk) .hillSelect{display:none}
+#field.mountainVisit .mtnWalk{display:flex;gap:6px;align-items:center;flex-wrap:wrap;justify-content:flex-end}
+#field.mountainVisit .mtnWalk strong{margin-right:auto;font-size:16px}
+#field.mountainVisit .mtnWalk button{display:inline-flex;justify-content:center;align-items:center;min-width:56px;min-height:44px;font-size:14px;border:1px solid #b9d5c7;color:#174a40;font-weight:650;border-radius:10px;background:#f3f7ef;padding:5px 10px}
+#field.mountainVisit .mtnWalk .mtnNext{background:#174a40;color:white}
+#field.mountainVisit .mtnWalk button:disabled{opacity:.45}
+@media(max-width:680px){
+ #field.mountainVisit .mtnWalk strong{width:100%;font-size:15px}
+ #field.mountainVisit .mtnWalk button{flex:1;padding:4px}
+ #field.mountainVisit #siteButtons{gap:5px}
+ #field.mountainVisit #siteButtons>button{font-size:13px;padding-inline:9px}
+}
+@media(max-width:640px){
+ #field.mountainVisit>.row:first-child{display:flex;flex-wrap:nowrap;align-items:center;gap:4px}
+ #field.mountainVisit>.row:first-child h1#title{font-size:clamp(15px,4.94vw,24px)!important;line-height:1.42;white-space:nowrap;min-width:0}
+ #field.mountainVisit>.row:first-child a{min-width:0;white-space:nowrap;font-size:12px;padding-inline:4px}
+}
+
+#field.saboVisit .hillPins .preCast{top:91%;right:12px;left:auto;transform:translateY(-50%);color:#f9f5e7;background:#173e37;border:1px solid #eee8d7;min-width:85px}
+#field.saboVisit .hillPins .preCast:first-of-type{right:103px}
+#field.saboVisit .hillPins .preCast:hover{background:#306259}
+#field.saboVisit .hillPins .preCast:focus-visible{outline:3px solid #f7cd65}
+@media(max-width:580px){
+ #field.saboVisit .hillPins .preCast{min-width:74px;right:6px}
+ #field.saboVisit .hillPins .preCast:first-of-type{right:85px}
+ #field.saboVisit .mtnTabs{grid-template-columns:repeat(2,minmax(0,1fr))}
+ #field.saboVisit .mtnGuide .mtnSections{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+
+#field:not(.saboVisit) .saboStart,#field.saboVisit:has(.hillBrief:not([hidden])) .saboStart{display:none}
+#field.saboVisit #siteButtons .saboStart{background:#174c40;color:white;border:1px solid #174c40;border-radius:24px;padding:8px 13px;min-height:44px;font-weight:bold}
+#field.saboVisit .saboStepHead{display:flex;gap:5px;align-items:center;margin-bottom:6px}
+#field.saboVisit .saboStepHead strong{margin-right:auto;color:#174c40;font-size:16px}
+#field.saboVisit .saboPhase{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:4px;margin:7px 0}
+#field.saboVisit :is(.saboPhase,.saboStepHead) button{background:#fafbf7;color:#1b4b40;border:1px solid #a5baad;border-radius:10px;min-height:44px;font-weight:650;font-size:15px;padding:5px 10px}
+#field.saboVisit .saboPhase button[aria-current=step],#field.saboVisit .saboNext{background:#174c40;color:white}
+#field.saboVisit .saboAnswer{margin-block:8px;border-radius:12px;background:#f9ecd0;color:#493b1f}
+#field.saboVisit .saboAnswer summary{font-size:15px;padding:12px;cursor:pointer;font-weight:bold;min-height:44px}
+#field.saboVisit .saboAnswer p{margin:0}
+@media(max-width:610px){
+ #field.saboVisit .saboStepHead strong{font-size:14px}
+ #field.saboVisit .saboAnswer summary{font-size:14px}
+ #field.saboVisit :is(.saboPhase,.saboStepHead) button{font-size:13px;padding:3px}
+ #field.saboVisit .saboStepHead button{min-width:52px}
+ #field.saboVisit .saboPhase button{padding-inline:0}
+ #field.saboVisit #siteButtons{gap:5px}
+ #field.saboVisit #siteButtons :is(.saboStart,#closeup,#replay){padding-inline:8px;font-size:13px;min-height:44px}
+}
+@media(max-width:360px){
+ #field.saboVisit .saboPhase{grid-template-columns:repeat(3,1fr)}
+}
+
+
+#field.saboVisit #siteButtons .saboStart{background:#f7ce62;color:#233c30;border-color:#cfac52}
+#field.saboVisit .saboStart:focus-visible{outline:3px solid #174c40}
+#field.saboVisit .saboStepHead button.saboNext{background:#174c40;color:white}
+#field.saboVisit .hillBrief:has(.saboStepHead)~#siteBar{display:none}
+@media(max-width:610px){
+ #field.saboVisit #siteButtons{flex:1 1 100%;justify-content:space-between}
+ #field.saboVisit #siteButtons #siteZoom summary{font-size:13px;min-height:44px;padding-inline:1px}
+ #field.saboVisit #siteButtons #closeup{display:none}
+ #field.saboVisit #siteButtons .saboStart{padding-inline:10px}
+ #field.saboVisit .saboStepHead button{font-size:13px;padding-inline:5px}
+}

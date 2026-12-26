@@ -1,0 +1,232 @@
+#facilityAtlas{position:absolute;left:16px;top:14px;z-index:22;pointer-events:none;inset:14px auto auto 16px;font:600 14px/1.5 system-ui;color:#164b40}
+#facilityAtlas :is(button,a,#atlasList,#atlasPin){pointer-events:auto;touch-action:manipulation}
+#facilityAtlas [hidden],.atlasZoom :is(.kbt-lab,.kbt-hit){display:none!important}
+#atlasSwitch,#atlasList,#atlasPin{box-shadow:0 4px 20px #142c3140;border-radius:14px;border:1px solid #164b4026;background:#fffffc}
+#facilityAtlas #atlasSwitch{color:#fff;background:#164b40;border:1px solid #ffffff90;padding:9px 16px;min-height:41px;font-weight:700}
+#atlasList{margin-top:6px;display:grid;grid-template-columns:1fr 1fr;width:min(490px,100vw - 32px);padding:12px;gap:9px;max-height:calc(100svh - 274px);overflow:auto;overscroll-behavior:contain}
+#atlasList strong{display:block;padding:5px 9px;color:#49615b;font-size:12px;border-bottom:1px solid #cfdfda}
+#atlasList button{display:block;width:100%;font-size:14px;color:#164b40;border:0;background:none;padding:9px;text-align:left;border-radius:6px;line-height:1.35}
+#atlasList button:hover,#atlasList button:focus-visible{background:#e7f3ef}
+#atlasPin{position:absolute;text-align:center;transform:translate(calc(-50% - 16px),calc(-100% - 50px));white-space:nowrap;padding:10px 31px 10px 13px}
+#atlasPin b{display:block;font-size:16px}
+#atlasPin a{display:block;color:#14614d;text-decoration:underline;font-size:13px}
+#atlasPin button{position:absolute;right:1px;top:2px;color:#164b40;background:none;padding:3px 7px;border:0;font-size:18px}
+#atlasPin:after{content:"";position:absolute;left:50%;top:100%;width:2px;height:36px;background:white;box-shadow:1px 1px 3px #193226}
+#atlasPin:before{content:"";position:absolute;left:calc(50% - 6px);top:calc(100% + 31px);width:9px;height:9px;border-radius:100%;background:#176656;border:2px solid white}
+@media(max-width:700px){#facilityAtlas #atlasSwitch{font-size:12px;padding:6px 9px;min-height:35px}#atlasList{padding:6px;gap:4px;max-height:calc(100svh - 284px)}#atlasList button{font-size:13px;padding:10px 5px}}
+.readPaper .proofSheet{overflow:auto;max-height:59vh;overscroll-behavior:contain}
+.proofSheet div{position:relative}.proofSheet img{display:block}.proofSheet i{position:absolute;pointer-events:none;border:3px solid #be352a}
+#town #facilityAtlas{z-index:2000}
+#field.bridgeStart>.row{display:none!important}
+#bridgeGuide{color:#164b40;padding:0 0 14px}
+#bridgeGuide [hidden]{display:none!important}
+#bridgeGuide .bgHead{display:flex;align-items:center;justify-content:space-between;gap:6px;padding:9px 0}
+#bridgeGuide h1,#bridgeGuide h2{margin:0;line-height:1.5;color:#164b40}
+#bridgeGuide h1{font-size:clamp(22px,2.1vw,32px)}
+#bridgeGuide h1 small{font-size:14px;font-weight:500}
+.bgHead a{font-size:14px;color:#164b40}
+#bgScene{position:relative;width:var(--site-width,100%);margin-left:calc((100% - var(--site-width,100%))/2);height:clamp(345px,min(57svh,48vw),830px);overflow:hidden;background:#d0ded6}
+#bgView,#bgView canvas,#bgScene svg,#bgPins{position:absolute;inset:0;width:100%;height:100%;display:block}
+#bgScene svg,#bgPins{pointer-events:none}
+#bgScene svg{filter:drop-shadow(0 1px 2px #1f2b21)}
+#bgScene line,#bgScene circle{stroke:white;stroke-width:2;fill:#126457}
+#bgScene button,#bgHelp{position:absolute;pointer-events:auto;box-shadow:0 2px 10px #17241248;border-radius:12px;font-size:15px;line-height:1.3;font-weight:700;padding:10px 17px;background:#fffef8;color:#154438;border:1px solid #dfeae4}
+#bgScene button:hover{background:#ffeaac}
+#bgScene .bgPin{transform:translate(-50%,-50%)}
+#bgScene #bgReset,#bgHelp{left:50%;bottom:14px;transform:translateX(-50%);background:#0c342ff2;color:#fff;border:1px solid #ffffff73;white-space:nowrap}
+#bgHelp{font-size:13px;font-weight:500;pointer-events:none}
+#bgMenus section{display:flex;align-items:center;gap:10px;padding:13px 0;border-bottom:1px solid #cddcd6}
+#bgMenus h2{font-size:16px;min-width:123px}
+#bgMenus section>div{display:flex;flex:1;gap:7px;flex-wrap:wrap}
+#bgMenus section :is(a,button),#bgInfo button,#bgInfo>a,#bgInfo .ref{display:flex;align-items:center;justify-content:center;text-decoration:none;background:white;color:#174a40;border:1px solid #cddcd6;border-radius:10px;min-height:43px;font:600 15px/1.35 system-ui;padding:9px 16px}
+#bgMenus .bgWork>div>*,#bgMenus .bgFlow>div>*{flex:auto}
+#bgMenus section.bgWork button,#bgMenus section.bgWork a,#bgInfo>a{background:#164b40;color:white}
+#bgMenus section.bgFlow>div{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:5px}
+#bgMenus section.bgFlow>div>*{padding:8px 1px;font-size:14px;background:#e4efea;border:0}
+#bgMenus section :is(a,button):is(:hover,[aria-pressed=true]),#bgInfo a:hover{background:#ffe7a3;color:#163b32}
+#bgMenus p{font-size:13px;color:#586760}
+#bridgeGuide #bgPile{margin-top:32px;font-size:21px}
+#bgInfo,#bgPile,#bridgeGuide,.bridgeStart .siteFold{scroll-margin-top:80px}
+#bgInfo{display:grid;grid-template-columns:1fr auto;align-items:center;gap:9px;padding:13px 0;border-bottom:1px solid #cddcd6}
+#bgInfo h2{font-size:19px}
+#bgInfo>*:not(h2,a){grid-column:1/-1;margin:0}
+#bgInfo aside{color:#175042;background:#ecf4ef;padding:9px 13px;border-radius:10px;font-size:15px}
+#bgInfo .bgSources{display:flex;gap:7px;align-items:center;flex-wrap:wrap;font-size:13px}
+#bgInfo .ref{font-size:13px;padding:5px 8px;color:#285074;background:#eff7ff;min-height:38px}
+@media(max-width:1100px){#bgMenus section.bgFlow>div{grid-template-columns:repeat(6,minmax(0,1fr))}}
+@media(max-width:720px){
+ #bgScene{height:clamp(265px,79vw,400px)}
+ #bgScene button{padding:9px 12px;font-size:14px}
+ #bgHelp{bottom:6px;font-size:12px;padding:5px 10px}
+ #bgMenus section{display:block;padding:10px 0}
+ #bgMenus h2{font-size:15px;margin-bottom:6px}
+ #bgMenus section>div,#bgMenus section.bgFlow>div{gap:5px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
+ #bgMenus section.bgFlow>div{grid-template-columns:repeat(4,minmax(0,1fr))}
+ #bgMenus section.bgMore>div{display:flex}
+ #bgMenus section :is(a,button),#bgMenus section.bgFlow>div>*{font-size:13px;padding:7px 3px}
+ #bgMenus section.bgMore :is(a,button){padding:8px 11px}
+ #bgInfo{display:flex;flex-direction:column;align-items:stretch;font-size:14px}
+ #bgInfo h2{font-size:16px}
+ #bgInfo a{order:0}
+}
+#town.atlasBrowsing :is(.district,.pointers,#mobileTips,#mobileShortcuts){visibility:hidden!important}
+#field.bridgeStart{padding-top:0;margin-top:0}
+#bridgeGuide .bgHead h1{font-family:inherit;letter-spacing:.04em;font-weight:750}
+#bgInfo h2 span{font-weight:500}
+#bgMenus .bgFlow>div>*:before{content:counter(stage,decimal-leading-zero);font-size:10px;letter-spacing:.04em;opacity:.68;margin-right:.4em}
+#bgMenus .bgFlow>div{counter-reset:stage}
+#bgMenus .bgFlow>div>*{counter-increment:stage}
+@media(max-width:1360px){#bgMenus section.bgFlow>div{grid-template-columns:repeat(6,minmax(0,1fr))}}
+@media(max-width:720px){#bgMenus section.bgFlow>div{grid-template-columns:repeat(4,minmax(0,1fr))}#bgMenus .bgFlow>div>*:before{display:none}}
+#bgScene .bgPin{white-space:nowrap}
+#bgInfo .bgNext{display:flex;align-items:center;justify-content:space-between;color:#57706a;font-size:14px}
+#bgInfo .bgNext :is(button,a){min-width:98px;text-align:center;font-size:14px;color:#164b40;font-weight:600}
+#bgInfo .bgNext{padding-bottom:6px}
+@media(max-width:640px){#bgScene .bgPin{padding:9px 10px;font-size:13px}#bgScene #bgHelp{bottom:2px;padding:4px 8px;font-size:11px}}
+
+/* 施設一覧は地図の中でスクロールし、地図の下にある操作や案内と重ねない。 */
+#town.atlasChoosing :is(.kbt-nav,.kbt-lab,.kbt-hit,.kbt-action){visibility:hidden!important}
+#facilityAtlas #atlasList{box-sizing:border-box;width:min(596px,100vw - 32px);grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;padding:12px;scrollbar-gutter:stable;align-items:start}
+#atlasList .facilitySet{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:2px}
+#atlasList .facilitySet strong{background:#e8f1eb;color:#245947;letter-spacing:.04em;border:0;border-radius:6px;grid-column:1/-1;padding:7px 9px;font-size:13px}
+#atlasList .facilitySet button{min-height:44px;line-height:1.42;padding:7px 6px;font-size:13px;white-space:normal;font-weight:600;overflow-wrap:anywhere}
+#atlasList .facilitySet button:is(:hover,:focus-visible,[aria-pressed=true]){background:#ffedbb;color:#483915}
+#atlasPin a{min-height:33px;display:flex;align-items:center;justify-content:center}
+#atlasPin button{width:31px;height:35px}
+@media(max-width:630px){
+ #facilityAtlas #atlasList{grid-template-columns:minmax(0,1fr);gap:6px;padding:9px}
+ #facilityAtlas #atlasSwitch{min-height:40px}
+ #facilityAtlas #atlasPin b{font-size:14px}
+}
+
+/* 地図の施設名・部材名の絞り込み */
+#atlasList .atlasFind{position:sticky;top:-12px;z-index:1;grid-column:1/-1;display:flex;align-items:center;gap:9px;padding:10px 1px;background:#fffffc}
+#atlasList .atlasFind input{flex:1;min-width:0;font-size:16px;line-height:1.3;height:42px;border:1px solid #94b2a7;background:#f7fbf7;border-radius:9px;padding:6px 10px}
+#atlasList .atlasFind output{font-size:13px;white-space:nowrap}
+#atlasList [data-zone=bridge] strong{color:#713a2c;background:#f6e6dd}
+#atlasList .facilitySet button{scroll-margin-top:66px}
+#atlasPin a{min-height:41px}
+@media(max-width:630px){#atlasList .atlasFind{top:-9px}#atlasPin b{padding-right:16px}}
+
+
+/* 画面の主役は橋。工種と調べる項目を分け、選んだ列だけを開く。 */
+#bridgeGuide .bgHead{padding:8px 0 11px}
+#bridgeGuide .bgHead h1 small{color:#4b6a60;margin-left:7px;border-left:1px solid #9cb0a7;padding-left:12px}
+#bridgeGuide .bgHead a{padding:9px 0;white-space:nowrap}
+#bgScene .bgPin{min-height:44px;min-width:56px;cursor:pointer}
+#bgScene #bgReset{min-height:42px}
+#bgScene #bgView{cursor:pointer}
+#bgPick{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:3px;padding:4px;background:#e6ede6;border-radius:13px}
+#bgMenus #bgPick button{border:0;border-radius:10px;min-height:44px;background:transparent;color:#415c52;padding:7px 2px;line-height:1.3;font-size:15px;font-weight:650}
+#bgMenus #bgPick button:is(:hover,[aria-pressed=true]){background:#fffefa;color:#164b40;box-shadow:0 1px 5px #10281a21}
+#bgMenus #bgPick button[aria-pressed=true]:before{content:"";display:inline-block;background:#bf722d;border-radius:50%;width:7px;height:7px;margin-right:6px;vertical-align:2px}
+#bgMenus section.bgWork{border:none;padding:11px 0}
+#bgMenus section.bgWork :is(button,a),#bgMenus section.bgFlow>div>*,#bgMenus section.bgMore :is(a,button){min-height:44px}
+#bgMenus section[id^=bgChapter]{padding:10px 0 12px}
+#bgMenus section[id^=bgChapter]>h2{position:absolute;clip-path:inset(50%);height:1px;width:1px;overflow:hidden;min-width:0}
+#bgMenus section.bgMore>div>*,#bgMenus section.bgParts>div>*{flex-grow:1}
+#bgMenus section.bgFlow>div>*{background:#fffefa;border:1px solid #cbd9cf}
+#bgMenus section.bgFlow>div>*:is(:hover,[aria-pressed=true]){background:#ffe7a3}
+#bgMenus>p{margin:8px 0;line-height:1.6}
+#bgDesk>header{position:static;display:flex;justify-content:space-between;align-items:center;background:#e7f0e9;color:#164b40;box-shadow:none;font-size:17px;min-height:54px;padding:4px 15px 4px 7px;border-radius:14px}
+#bgDesk .bgTopic{margin:8px 0}
+#bgDesk #siteTopics>summary,#bgDesk #siteBook>summary,#bgDesk #bridgeTasks .btTabs,#bgDesk #workbook .lessonNav{display:none}
+#bgDesk #workbook{padding:14px 0 0}
+#bgDesk :is(#siteBook,#siteTopics){border:0}
+#bgDesk #bridgeTasks{margin:0}
+#bgDesk #btBody{margin:0}
+#bgDesk #btBody .btSource a{padding:8px 12px;margin:3px 0;background:#e8f2fc;border-radius:10px;text-decoration:none;color:#244a69;line-height:1.5}
+#bgDesk nav,#bgInfo .bgRel{display:flex;flex-wrap:wrap;gap:7px;align-items:center}
+#bgDesk :is(nav,header)>*,#bgInfo .bgRel :is(a,button){display:flex;align-items:center;justify-content:center;font-weight:650;text-decoration:none;color:#164b40;font-size:14px;padding:8px 14px;line-height:1.4;border:1px solid #bfd1c6;border-radius:10px;background:white;min-height:44px;margin:0}
+#bgDesk>header>strong{font-size:17px;background:none;border:none;padding:0}
+#bgDesk nav>*,#bgInfo .bgRel>*{flex:auto}
+#bgDesk nav>*:hover,#bgDesk>header>button:hover,#bgInfo .bgRel>*:hover{background:#ffecbe}
+#bridgeGuide :focus-visible{outline:3px solid #d97a21;outline-offset:2px}
+@media(max-width:720px){
+ #bridgeGuide .bgHead{padding:2px 0 6px}
+ #bridgeGuide .bgHead h1 small{font-size:12px}
+ #bgScene .bgPin{padding:7px 9px}
+ #bgMenus section.bgWork{padding:6px 0 10px}
+ #bgMenus section.bgWork h2{margin-bottom:3px;font-size:13px}
+ #bgMenus #bgPick{grid-template-columns:repeat(3,minmax(0,1fr));gap:2px}
+ #bgMenus #bgPick button{font-size:13px}
+ #bgMenus #bgPick button[aria-pressed=true]:before{width:6px;height:6px;margin-right:4px}
+ #bgMenus section.bgFlow>div>:before{display:inline-block;font-size:9px;opacity:.78}
+ #bgMenus section.bgFlow>div>*{padding:5px 1px}
+ #bgDesk #btBody{padding:10px}
+ #bgDesk #btBody .btText p{font-size:14px}
+ #bgDesk #bridgeTasks .btStage{height:clamp(172px,52vw,305px)}
+ #bgDesk #btBody .btText h2{font-size:17px}
+ #bgDesk :is(nav,header) :is(a,button),#bgInfo .bgRel :is(a,button){font-size:13px;padding:6px 7px}
+}
+@media(max-width:359px){#bgMenus section.bgFlow>div>:before{display:none}#bgMenus #bgPick button{font-size:12px}}
+
+#bgInfo nav.bgRel{order:0}
+#bridgeGuide #bgDesk>nav{order:0}
+#bgDesk.inspection>nav{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));margin:10px 0;gap:5px}
+#bgDesk.inspection>nav a{background:#f1f6f7;border-color:#c8dce1;color:#224a56;padding:5px 2px}
+#bgDesk.inspection>nav a:hover{background:#fff1be}
+#bridgeTasks .btRead summary{font-weight:650;padding:10px 4px;cursor:pointer;color:#17493f;font-size:14px}
+#bridgeTasks .btRead a{display:block;margin:3px 0}
+#bridgeGuide :is(.bgHead,#bgInfo) a{touch-action:manipulation}
+@media(max-width:950px){#bgDesk.inspection>nav{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(max-width:360px){#bgDesk.inspection>nav a{font-size:12px}}
+#reader .siteSheet>div.crossZoom{max-height:60svh;overflow:auto;overscroll-behavior:contain}
+#reader .crossZoom>div{position:relative;width:100%;overflow:hidden}
+#reader .crossZoom.isLarge>div{width:max(185%,850px)}
+#reader .siteSheet>.crossHead{flex-wrap:wrap}
+#reader .siteSheet>.crossHead strong{margin-right:auto}
+#reader .siteSheet>.crossHead button{font-size:13px;padding:6px 9px}
+/* 橋台の先端を名前の下に隠さない。 */
+@media(max-width:700px){#bgScene .bgPin:nth-child(4){left:11%!important;top:57%!important}}
+
+/* 施設名と検索欄の幅で索引が端末からはみ出さないようにする。 */
+#facilityAtlas #atlasList :is(.atlasFind,.facilitySet,.facilitySet button,.facilitySet button span){min-width:0;box-sizing:border-box;max-width:100%}
+#facilityAtlas #atlasList .atlasFind input{width:0;flex:1 1 0;box-sizing:border-box}
+#facilityAtlas #atlasList .facilitySet button span{white-space:normal;overflow-wrap:anywhere}
+#facilityAtlas #atlasList .facilitySet button{min-height:44px;white-space:normal}
+#facilityAtlas #atlasList [hidden]{display:none}
+#facilityAtlas #atlasList [data-zone=disaster] strong{background:#fae5d8;color:#753625}
+
+#facilityAtlas #atlasList.atlasSingle .facilitySet{grid-column:1/-1}
+#facilityAtlas #atlasList.atlasSingle .facilitySet[data-zone=disaster]{grid-template-columns:repeat(3,minmax(0,1fr))}
+@media(max-width:399px){#facilityAtlas #atlasList.atlasSingle .facilitySet[data-zone=disaster]{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+/* 地図で位置を確かめる／施設の形から入る */
+#facilityAtlas .atlasModes{display:inline-flex;align-items:stretch;gap:0;background:#fffefa;box-shadow:0 3px 16px #142c3152;pointer-events:auto;border:1px solid #164b403d;border-radius:13px;overflow:hidden}
+#facilityAtlas .atlasModes :is(#atlasSwitch,#atlasCards){box-sizing:border-box;display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:7px 14px;min-width:104px;margin:0;border:none;white-space:nowrap;color:#15453b;background:#fffefa;border-radius:0;box-shadow:none;font:700 14px/1.45 system-ui;cursor:pointer;letter-spacing:.02em}
+#facilityAtlas .atlasModes #atlasCards{color:white;background:#144e42}
+#facilityAtlas .atlasModes :is(#atlasSwitch,#atlasCards)[aria-expanded=true]{background:#ffdf90;color:#463b20}
+#facilityAtlas .atlasModes :is(button:hover,button:focus-visible){outline:3px solid #e9ac38;outline-offset:-4px}
+#facilityAtlas #atlasList.atlasVisual{display:block;padding-top:0}
+#facilityAtlas #atlasList.atlasVisual .atlasFind{top:0;border-bottom:1px solid #dce5df}
+#facilityAtlas .atlasGallery,#facilityAtlas .atlasGallery section{display:block;position:static;max-width:none;width:auto;padding:0;margin:0;overflow:visible;border:0;box-shadow:none;background:none}
+#facilityAtlas .atlasGallery section{display:grid;gap:10px;grid-template-columns:repeat(3,minmax(0,1fr));padding:8px 1px 14px}
+#facilityAtlas .atlasGallery h3{grid-column:1/-1;display:flex;align-items:center;gap:7px;margin:6px 0 0;padding:0;background:none;border:none;font:bold 15px/1.35 system-ui;color:#254c40}
+#facilityAtlas .atlasGallery h3:before{content:"";display:block;width:4px;height:15px;background:#c48151;border-radius:4px}
+#facilityAtlas .atlasGallery section:nth-child(2) h3:before{background:#588252}
+#facilityAtlas .atlasGallery section:nth-child(3) h3:before{background:#38738f}
+#facilityAtlas .atlasGallery section:nth-child(4) h3:before{background:#d2a13f}
+#facilityAtlas .atlasGallery section:nth-child(5) h3:before{background:#7772a0}
+#facilityAtlas .atlasGallery a{display:flex;flex-direction:column;box-sizing:border-box;margin:0;min-height:60px;min-width:0;gap:0;padding:0 0 8px;color:#174b41;border:1px solid #d9e4dd;background:#fff;text-decoration:none;white-space:normal;overflow-wrap:anywhere;border-radius:11px;overflow:hidden;scroll-margin-top:74px;scroll-margin-bottom:12px}
+#facilityAtlas .atlasGallery a:is(:hover,:focus-visible){background:#fffaeb;outline:3px solid #dfa437;outline-offset:0}
+#facilityAtlas .atlasGallery img{width:100%;height:auto;aspect-ratio:16/9;display:block;object-fit:cover;background:#e8f1ec}
+#facilityAtlas .atlasGallery b{display:flex;align-items:baseline;justify-content:space-between;font:700 14px/1.4 system-ui;padding:6px 9px 0}
+#facilityAtlas .atlasGallery b:after{content:"›";color:#547368}
+#facilityAtlas .atlasGallery small{font:500 12px/1.45 system-ui;color:#576d69;padding:2px 9px 0}
+#facilityAtlas .atlasEmpty{grid-column:1/-1;display:block;padding:8px;margin:0;font:500 14px/1.6 system-ui}
+@media(max-width:570px){
+ #facilityAtlas .atlasGallery section{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+ #facilityAtlas .atlasGallery b,#facilityAtlas .atlasGallery small{padding-left:6px;padding-right:5px}
+ #facilityAtlas .atlasModes :is(#atlasSwitch,#atlasCards){font-size:13px;min-width:88px;padding:6px 8px}
+}
+@media(max-width:359px){
+ #facilityAtlas .atlasGallery small{display:none}
+}
+/* 縦長の端末では検索操作の下に案内を一行だけ残す。 */
+#town[data-home="1"]:not(.tracing) #mobileTips:has(span){top:65px;line-height:1.4}
+#town #mobileTips b{display:none}
+
+/* 杭の模型とその個別資料は、基礎杭を選んだときに限って表示する。 */
+#field.bridgeStart:not(.pileOpen)>.cols,#field.bridgeStart:not(.pileOpen) #bgPile{display:none!important}
+#field.bridgeStart #bgPile .pileBack{display:inline-block;min-height:44px;margin:6px 8px;background:#e7f1eb;color:#164b40;border:1px solid #b7cec2;border-radius:12px;font-size:14px;padding:6px 12px}

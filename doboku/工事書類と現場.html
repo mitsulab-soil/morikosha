@@ -1,0 +1,65 @@
+<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="referrer" content="no-referrer"><link rel="icon" href="/favicon.svg"><meta name="viewport" content="width=device-width,initial-scale=1"><title>工事書類と現場｜自治体の土木実務ガイド</title>
+<link rel="stylesheet" href="素材/本棚.css?v=20261227a"><link rel="stylesheet" href="素材/表紙.css?v=20261227a"><link rel="stylesheet" href="素材/資料.css?v=20261227a"><link rel="stylesheet" href="素材/分類.css?v=20261227a"><link rel="stylesheet" href="素材/法面.css?v=20261227a"><link rel="stylesheet" href="素材/舗装原本.css?v=20261227a"><link rel="stylesheet" href="素材/枠のこびと.css?v=20261227a"></head>
+<body class="kobo taxonomy"><header class="studio-head"><a class="sig" href="index.html#map"><span class="guideName"><span class="nameLine"><span class="prefix">自治体の</span><b><span class="kanji">土木<svg aria-hidden="true" viewBox="0 0 86 42" fill="currentColor"><path d="M17.5 1H24v12h14l-2 6H24v14h17l-2 6H0l2-6h15.5V19H4l2-6h11.5Z"/><path d="M61 1h6.5v10h17l-2 6H71c3 6 8 11 15 15l-4 5c-6.4-4.4-11.2-10-14.5-16v20H61V21c-3 6.5-8 12-14.2 16.2L43 32c7-4 12-10 14.8-15H44l2-6h15Z"/></svg></span>実務</b><span class="suffix">ガイド</span></span><small>現場と、数千ページの基準書をつなぐ。</small></span></a><span class="devLabel">開発中</span><a class="back" href="index.html#map">全景に戻る</a></header>
+<main><div class="limits"><span>現場と原典を結ぶ学習用の索引です。実務では自治体の規程・契約図書と国の原本を必ず確認してください。</span><details class="notice"><summary>ご利用前に　原本の確認と免責事項</summary><aside class="terms" style="background:#fff4d8;color:#493815;border-left:5px solid #b5781a;margin:0 0 15px;padding:10px 16px;font-size:14px;line-height:1.65"><strong>ご利用前に　｜　現場と基準書を結ぶ学習用の入口です。</strong>　実際の設計・積算・工事・点検では、必ず所属自治体の規程、契約図書、リンク先の国の基準・技術指針の原本を確認し、適用する版と現場条件に基づき権限のある担当者が判断してください。教材や添付の写しだけで施工・合否判定をしないでください。誤記や改訂の可能性があります。本サービスの利用に伴う施工不良、契約不履行、手戻り、再施工、費用負担その他の損害について、責任を負いかねます。</aside></details></div>
+<style>
+#walkthrough{padding:clamp(10px,2vw,24px)}
+#steps{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:14px 0}
+#steps button{color:#164536;background:#f6f4ec;border:1px solid #c7cfc0;line-height:1.45;border-radius:13px;padding:11px 4px}
+#steps button[aria-pressed=true]{background:#154e40;color:white}
+#steps button span{display:block;font-size:11px;opacity:.85}
+.view{display:grid;grid-template-columns:1.78fr 1fr;gap:18px}
+.view>div{min-width:0}
+#look{position:relative;aspect-ratio:1.56;border-radius:17px;background:#153a34;overflow:hidden;color:white}
+#look canvas{width:100%;height:100%;display:block}
+#look span{position:absolute;left:10px;top:12px;background:#112e28de;font-size:13px;padding:6px 11px;border-radius:9px}
+#look small{position:absolute;bottom:0;left:0;right:0;background:linear-gradient(transparent,#11221ff2);padding:26px 12px 9px;font-size:12px;color:white}
+#pin,#pin2{position:absolute;width:28px;height:28px;border:3px solid white;box-shadow:0 0 0 3px #ae3924,0 2px 8px #27211b99;border-radius:50%;transform:translate(-50%,-50%);background:#ffc53926}
+#cursor{flex:1;min-width:95px;accent-color:#165747}
+#timer{font:14px ui-monospace,monospace}
+#walkthrough h2,#topic{margin:0}
+#topic{color:#153c34;font-size:21px}
+#message{margin-top:8px;line-height:1.7}
+#tip{line-height:1.6;background:#eff3df;padding:10px;border-radius:12px;display:flex;gap:9px;align-items:center;margin:12px 0}
+#tip i{display:block;flex:none;width:76px;height:76px;background-size:1200% 300%;background-position:0 0}
+.cite{display:block;width:100%;text-align:left;margin:6px 0;font-size:14px}
+#walkthrough details{margin:13px 0}
+#walkthrough summary{line-height:1.6}
+#manual,#walkthrough p{line-height:1.7}
+#manual{margin-top:16px;border-top:1px solid #ccc;padding-top:16px;font-size:14px}
+#manual .cite{width:auto;display:inline-block}
+html:has(#bankProof[open]){overflow:hidden}#screen video{width:100%;display:block;aspect-ratio:16/9;background:#153b32}
+@media(max-width:860px){.view{display:block}#steps{grid-template-columns:repeat(4,1fr)}#steps button{padding:8px 2px;font-size:13px}.controls{gap:4px}.controls button{font-size:13px}#cursor{flex-basis:100%;order:-1}#look{aspect-ratio:1.29}#look small{font-size:11px}#timer{font-size:12px}.pivot{gap:7px;font-size:13px}#sheet{max-height:40dvh}#bankProof button{font-size:13px}}
+.compare{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-top:9px}
+.compare button{font-size:14px;color:#174235;border:1px solid #94a99b;background:#fffefa;border-radius:9px;padding:6px 12px}
+.compare button[aria-pressed=true]{background:#164939;color:white}
+@media(max-width:520px){#steps button{font-size:12px;line-height:1.4;padding:6px 1px;min-height:57px}#steps{gap:4px}.compare button{padding:6px 9px;font-size:13px}.compare small{font-size:11px}#look small{font-size:10px}}
+.case{padding:12px 14px;background:#fff0c9;border-radius:12px;margin:10px 0}.case b{display:block;font-size:14px}.case a{text-decoration:underline;line-height:2.2}#sheet div.big{width:1250px}
+#look canvas[hidden]{display:none!important}#look .warn{color:#fff;position:absolute;top:40%;left:10%;width:80%}
+#sheet{padding:2px}#sheet i{outline:2px solid #c51520}
+#steps{grid-template-columns:repeat(8,1fr);scroll-margin-top:94px}
+#look canvas{touch-action:pan-y;cursor:grab}#look span,#look small,#look i{pointer-events:none}#pin,#pin2{width:clamp(14px,2vw,26px);height:clamp(14px,2vw,26px);border-width:2px;box-shadow:0 0 0 2px #ae3924,0 1px 5px #27211b99}
+.compare{margin:10px 0}.compare button{min-height:42px}.compare button:last-child{margin-left:auto}
+#scope{font-size:14px;line-height:1.75}
+@media(max-width:1020px){#steps{grid-template-columns:repeat(4,1fr)}#steps button{min-height:46px}}
+@media(max-width:480px){.compare{display:grid;grid-template-columns:1fr 1fr 1fr 1.42fr;gap:4px}.compare button{padding:5px 1px;font-size:12px;white-space:nowrap}.compare button:last-child{margin:0}#look span{font-size:11px;padding:5px 8px}#steps button{font-size:12px}}
+@media(max-width:360px){#steps button{font-size:11px;padding:4px 0;letter-spacing:-.04em}#steps{gap:3px}}
+</style>
+<nav class="pivot"><a href="index.html#field/documents">← 工事書類の現場</a><a href="実務ノート.html#documents">実務ノート</a><a href="工事の流れ.html">工事の流れ</a></nav>
+<section id="walkthrough">
+<div class="procHead"><h2>工事書類と現場</h2><small>F-01　／　3D模式映像</small></div>
+<p id="scope">施工計画書の「施工方法」と工事現場を見比べます。後半は提出と提示、工事打合せ簿の読み方です。関東地方整備局の例です。実務では採用する仕様書、契約と自治体の様式を確認してください。</p>
+<div id="steps" role="group" aria-label="場面の選択"></div>
+<div class="view"><div>
+<div id="look"><span id="caption"></span><i id="pin" hidden></i><i id="pin2" hidden></i><small id="credit"></small></div>
+<div class="controls"><button id="prev">前へ</button><button id="play">通して再生</button><button id="next">次へ</button><input id="cursor" type="range" min="0" max="64" step=".05" value="0" aria-label="秒数"><output id="timer"></output></div>
+<div class="compare" role="group" aria-label="現場と書類の切り替え"><button>自動</button><button>現場</button><button>書類</button><button id="openPage">原頁を拡大</button></div>
+<small>書類をタップすると原頁を拡大できます。左右のドラッグで現場を回転できます。書類は国の原本から抜粋し、杜工舎が赤枠を追加。3Dは架空の配置で、型枠など一部を省略しています。施工方法・安全設備の設計や合否判断には使えません。</small>
+</div>
+<div><h3 id="topic"></h3><p id="message"></p><div id="tip"><i aria-hidden="true"></i><span></span></div>
+<div class="case"><canvas role="img" aria-label="各場面に対応する書類の流れ・項目の比較" id="plan" style="width:100%;height:auto;border-radius:8px;display:block;margin-bottom:6px"></canvas><b id="match"></b><a id="notelink"></a></div><div id="links"></div><details id="question"><summary></summary><p></p></details>
+</div></div>
+<div id="manual">出典　国土交通省 関東地方整備局「土木工事共通仕様書」第1編・第2編・第3編・第10編（令和8年3月改定）、「土木工事電子書類作成マニュアル」（令和8年3月）。同マニュアルは土木工事共通仕様書の適用工事が対象で、港湾空港・営繕工事は対象外です。マニュアル内の仕様書番号は令和7年度版に基づきます。ここでは令和8年3月改定の仕様書本文も照合しています。<div id="all"></div></div>
+<details id="screen"><summary>動画を通して見る　64秒・字幕解説・音声なし</summary><video playsinline controls preload="none" data-src="映像/工事書類と現場.mp4"></video></details>
+</section></main>
+<script src="素材/three.min.js?v=20261227a"></script><script src="素材/山の景観.js?v=20261227a"></script><script src="素材/案内役3D.js?v=20261227a"></script><script src="根拠資料/ページ/書類原文.js?v=20261227a"></script><script src="根拠資料/ページ/書類抜粋.js?v=20261227a"></script><script src="素材/書類原本.js?v=20261227a"></script><script src="素材/書類図.js?v=20261227a"></script><script src="素材/書類現場.js?v=20261227a"></script><script src="素材/書類案内.js?v=20261227a"></script><script src="素材/枠のこびと.js?v=20261227a" data-section="書類"></script><link rel="stylesheet" href="素材/工程の窓.css?v=20261227a"><script src="素材/工程の窓.js?v=20261227a"></script><link rel="stylesheet" href="素材/現場から原文へ.css?v=20261227a"><script src="素材/原文ごとの一言.js?v=20261227a"></script><script src="素材/現場から原文へ.js?v=20261227a"></script></body></html>

@@ -47,14 +47,49 @@
     mats.forEach(m=>m.dispose());geos.forEach(g=>g.dispose())
     window.bridgeTaskModel=model=null
   }
+  // Original material grain for the explanatory section models, shared
+  // across work changes. No site imagery is used.
+  const textures=new Map()
+  function surface(kind){
+    if(textures.has(kind))return textures.get(kind)
+    const canvas=document.createElement('canvas');canvas.width=canvas.height=256
+    const ctx=canvas.getContext('2d'),pixels=ctx.createImageData(256,256)
+    let seed=793
+    const random=()=>((seed=(Math.imul(1664525,seed)+1013904223)>>>0)/4294967296)
+    const rain=Array.from({length:256},()=>Math.pow(random(),5)*24)
+    for(let y=0;y<256;y++)for(let x=0;x<256;x++){
+      const band=Math.sin(x*.14+y*.02)*3+Math.sin(y*.069-x*.037)*4
+      const value=kind==='concrete'?230+band-rain[x]*(y/256)+random()*22-(random()<.014?66:0):
+       kind==='water'?221+random()*8+Math.sin(x*.21+Math.cos(y*.056)*3)*12+band:
+       kind==='paving'?171+random()*81+band:222+band+random()*13-rain[x]*.23+Math.sin(y*Math.PI/255)*11
+      const k=(y*256+x)*4
+      pixels.data[k]=pixels.data[k+1]=pixels.data[k+2]=value;pixels.data[k+3]=255
+    }
+    ctx.putImageData(pixels,0,0)
+    if(kind==='concrete')for(let j=0;j<3;j++)for(let k=0;k<4;k++){
+      ctx.fillStyle='#9f9c93';ctx.beginPath();ctx.arc(32+k*64,42+j*86,1.64,0,Math.PI*2);ctx.fill()
+    }
+    const t=new T.CanvasTexture(canvas);t.colorSpace=T.SRGBColorSpace;t.name=kind;t.anisotropy=4
+    textures.set(kind,t);return t
+  }
   function build(i){
     const g=new T.Group(),palette=new Map(),cube=new T.BoxGeometry(1,1,1)
     g.name='橋の仕事・'+tasks[i].name
-    const gold=0xffad25,stone=0xc2c9c6,shadow=0x879e9c,iron=0x265665,slate=0x425d62
+    const gold=0xffad25,stone=0xd5d3ca,shadow=0x879e9c,iron=0x286277,slate=0x45555c
     function box(name,x,y,z,w,h,d,color){
-      if(!palette.has(color))palette.set(color,new T.MeshStandardMaterial({color,roughness:.78,metalness:.02}))
+      if(!palette.has(color)){
+        const kind=color===stone?'concrete':color===0x59a1b3?'water':color===slate?'paving':'steel'
+        const map=surface(kind),metal=kind==='steel'
+        const mat=new T.MeshStandardMaterial({color,map,roughness:metal?.54:.89,metalness:metal?.16:0,bumpMap:map,bumpScale:metal?.002:.004})
+        mat.name=kind+' '+color.toString(16);palette.set(color,mat)
+      }
       const m=new T.Mesh(cube,palette.get(color));m.name=name
-      m.position.set(x,y,z);m.scale.set(w,h,d);g.add(m);return m
+      m.position.set(x,y,z);m.scale.set(w,h,d);m.castShadow=m.receiveShadow=true;g.add(m);return m
+    }
+    const head=new T.CylinderGeometry(.5,.5,1,6)
+    function bolt(name,x,y,z,size,face=false){
+      const m=box(name,x,y,z,size,.54*size,size,0xa3b0b1)
+      m.geometry=head;if(face)m.rotation.x=Math.PI/2
     }
     const support=i===1||i===4
     box('河床',0,-1.99,0,8.28,.22,3.68,0x948371)
@@ -62,21 +97,31 @@
     for(let j=0;j<13;j++)box('水面',Math.sin(j*13)*2.7,-1.729,Math.sin(j*2.1)*1.44,.035,.009,.28,0x99cfce)
     for(const n of [-1,1]){
       box('岸',n*3.7,-1.15,0,.88,1.46,3.67,0x9aa680)
-      box('橋台',n*3.4,-.07,0,.58,1.1,2.54,stone)
+      box('橋台',n*3.4,-.742,0,.58,2.04,2.54,stone)
+      box('橋台の底版',n*3.4,-1.71,0,.84,.22,2.84,stone)
       box('橋台の橋座',n*3.4,.37,0,.68,.18,2.6,i===0?gold:stone)
     }
-    box('橋脚 柱',0,-.83,0,.82,2.13,1.29,stone)
+    box('橋脚 柱',0,-.912,0,.82,1.694,1.29,stone)
+    box('橋脚・基部',0,-1.723,0,1.16,.127,1.636,stone)
+    for(const s of [-1,1]){
+      box('橋脚・張出部',0,-.13,s*.754,1.036,.176,.491,stone).rotation.x=-s*.45
+      box('梁の縁',0,.412,s*1.28,1.15,.061,.05,stone)
+    }
     box('橋脚 梁',0,.19,0,1.13,.53,2.55,i===0?gold:stone)
     if(i===2){
       for(const d of [-1,1]){
         box('鋼板・側面',d*.44,-.87,0,.06,1.66,1.42,gold)
         box('鋼板・正面と背面',0,-.87,d*.68,.84,1.66,.07,gold)
+        box('鋼板の縁',0,-.88,d*.718,.014,1.572,.006,0xb87520)
+        for(const edge of [-1,1])box('鋼板の縁部',edge*.423,-.88,d*.713,.013,1.607,.009,0xc88721)
       }
     }
     for(const x of [-3.39,-.29,.29,3.39])for(const z of [-.86,0,.86]){
       const c=i===0||support&&Math.abs(x)<1?gold:slate
       box('支承・下側',x,.49,z,.39,.06,.41,c)
       box('支承・中央',x,.59,z,.29,.15,.3,c===gold?0xc77011:0x172f39)
+      for(const dx of [-1,1])for(const dz of [-1,1])bolt('支承の取付部',x+dx*.166,.534,z+dz*.174,.04)
+      for(const y of [.535,.651])box('支承の端部',x,y,z,.315,.019,.319,c===gold?0xf8b44f:0x57656b)
       box('支承・上側',x,.69,z,.39,.06,.41,c)
     }
     if(i===0)return g
@@ -86,6 +131,11 @@
         const c=i===3&&z>0?gold:iron
         box('主桁・腹板',x,1.01,z,3.59,.5,.065,c)
         for(const y of [.755,1.265])box('主桁・フランジ',x,y,z,3.59,.07,.26,c)
+        for(const sign of [-1,1]){
+          const join=x+sign*.98
+          box('主桁の継手・添接板',join,1.01,z+.046,.254,.382,.026,c)
+          if(z>0)for(let r=-1;r<2;r++)for(const k of [-.086,-.032,.032,.086])bolt('継手のボルト頭',join+k,1.01+r*.119,z+.067,.033,true)
+        }
         for(const dx of [-1.54,-.53,.53,1.54])box('主桁・補剛材',x+dx,1.01,z,.052,.44,.21,c)
       }
       for(const dx of [-1.54,.53,1.54])box('横桁',x+dx,1.07,0,.065,.32,1.66,iron)
@@ -94,6 +144,8 @@
       for(const dx of [-1.28,-.42,.42,1.28])box('区画線',x+dx,1.532,0,.45,.009,.042,0xfffef4)
       for(const d of [-1,1]){
         box('地覆',x,1.561,d*1.185,3.64,.16,.16,stone)
+        box('路側線',x,1.531,d*.96,3.618,.006,.031,0xfffef4)
+        for(let j=-3;j<=3;j++)box('高欄の基部',x+j*.54,1.657,d*1.18,.095,.042,.1,slate)
         for(let j=-3;j<=3;j++)box('高欄 柱',x+j*.54,1.77,d*1.18,.033,.31,.04,shadow)
         for(const y of [1.77,1.92])box('高欄 横材',x,y,d*1.18,3.64,.033,.034,shadow)
       }
@@ -119,9 +171,14 @@
     scene=new T.Scene();camera=new T.OrthographicCamera(-5,5,3,-3,.1,60)
     renderer=new T.WebGLRenderer({antialias:true,alpha:true})
     renderer.setPixelRatio(Math.min(devicePixelRatio,2))
-    scene.add(new T.HemisphereLight(0xfffef8,0xe2e4e2,1.55))
+    renderer.shadowMap.enabled=true;renderer.shadowMap.type=T.PCFSoftShadowMap
+    scene.add(new T.HemisphereLight(0xfffef8,0xcbd6dc,1.74))
     const sun=new T.DirectionalLight(0xfff9e7,1.75)
-    sun.position.set(-2,6,4);scene.add(sun)
+    sun.position.set(-3,7,5);sun.castShadow=true
+    sun.shadow.mapSize.set(1024,1024)
+    Object.assign(sun.shadow.camera,{left:-5,right:5,top:4,bottom:-4,near:.1,far:22})
+    sun.shadow.camera.updateProjectionMatrix();sun.shadow.normalBias=.009;sun.shadow.bias=-.00024
+    scene.add(sun)
     const cv=renderer.domElement
     stage.replaceChildren(cv);cv.tabIndex=0
     cv.onpointerdown=e=>{cv.setPointerCapture(e.pointerId);drag=[e.clientX,e.clientY]}
@@ -160,13 +217,33 @@
     root.querySelector('.btText').innerHTML='<h2>'+t.title+'</h2><div class="speak"><i aria-hidden="true"></i><span><b>ツギ</b>　'+t.hint+'</span></div><p>'+t.text+'</p><div class="btSource">'+source+clause(url,t.section+' ／ '+(inspection?'':'冊子10-'+t.page+'・')+'PDF '+t.page+'頁')+
       (sub?clause(spec+sub[0],'道路修繕からの参照 '+sub[1]+' ／ PDF '+sub[0]+'頁'):'')+
       (i===2?clause('https://www.ktr.mlit.go.jp/chiba/chiba00134.html','千葉国道事務所　鋼板巻き立てによる耐震補強の事例'):'')+'</div><small>'+(inspection?'要領の適用範囲と自治体の点検要領を確認してください。':'契約で採用した仕様書・設計図書と自治体の基準を確認してください。')+'</small>'
+    const pages=Object.entries(window.crossPages||{}).filter(([,row])=>row.group===i)
+    const refs=root.querySelector('.btSource')
+    const tag=(a,k)=>{a.dataset.guardKey=k;a.dataset.site='bridge'}
+    for(const a of refs.querySelectorAll('a')){
+      const match=pages.find(([,row])=>row.url===a.href)
+      if(match)tag(a,match[0])
+    }
+    if(pages.length>2){
+      const menu=document.createElement('details'),title=document.createElement('summary')
+      title.textContent='項目を選んで原文を見る'
+      menu.className='btRead';menu.append(title)
+      for(const [k,r] of pages.slice(1)){
+       if(k.endsWith('Ref'))continue
+       const a=document.createElement('a')
+       a.href=r.url;a.textContent=r.short+'　'+r.clause;a.title=r.label
+       tag(a,k);menu.append(a)
+      }
+      refs.append(menu)
+    }
+    if(inspection)root.querySelector('.btText').insertAdjacentHTML('beforeend','<div class="line"><a data-periodic href="道路橋の定期点検.html#bearing">3Dで場所を探し、要領の写真を開く →</a></div>')
     root.querySelector('.btControls b').textContent=t.focus
     zoom.hidden=i===0
     try{
       init()
       model=window.bridgeTaskModel=build(i);scene.add(model)
       renderer.domElement.setAttribute('aria-label','橋の3D模式図。オレンジ色は'+t.focus+'。ドラッグまたは矢印キーで回転')
-      orientation();magnify(i===1||i===2||i===4)
+      orientation();magnify(i===1||i===2||i===3||i===4)
     }catch(error){
       stage.textContent='この環境では3D模型を表示できません。解説と原本を確認できます。'
       console.warn('橋の模型',error)
@@ -175,7 +252,7 @@
   zoom.onclick=()=>magnify(!close)
   reset.onclick=orientation
   buttons.forEach((button,i)=>button.onclick=()=>choose(i===selected?-1:i))
-  function route(){choose(-1);root.hidden=!/^#field\/(bridge|inspect)$/.test(location.hash)}
+  function route(){choose(-1);root.hidden=!/^#field\/(bridge|inspect)(?:\/(?:part[0-5]|stage[0-7]|work[1-5]|type[0-3]|book[0-5]|all))?$/.test(location.hash)}
   window.addEventListener('hashchange',route)
   route()
 })()

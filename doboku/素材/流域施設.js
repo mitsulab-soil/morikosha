@@ -7,6 +7,166 @@ function shape(g,x,y,z,w,h,d,col,geo=cube){
  if(!mats.has(col))mats.set(col,new T.MeshStandardMaterial({color:col,roughness:.87}))
  const o=new T.Mesh(geo,mats.get(col));o.position.set(x,y,z);o.scale.set(w,h,d);o.castShadow=o.receiveShadow=true;g.add(o);return o
 }
+// 教材用の模式模型。俯瞰図の配置・縮尺とは別に、施設の違いが分かる視点を用意。
+const diorama=new Map(),finishes=new Map()
+function basinFinish(o,color){
+ const preset=[soil,lawn,0x7e954e,water,0xc5c4bb,0xaaa99e,stone].indexOf(color)
+ if(preset<0)return o
+ if(!finishes.has(color)){
+  let seed=9187
+  const rnd=()=>((seed=(Math.imul(seed,1664525)+1013904223)>>>0)/4294967296)
+  const n=128,bytes=new Uint8Array(n*n*4)
+  const flow=preset===3
+  for(let j=0;j<n;j++)for(let i=0;i<n;i++){
+   const k=(j*n+i)*4
+   const t=i/n*2*Math.PI,v=j/n*2*Math.PI
+   const grain=flow?.43*Math.sin(t*13+Math.sin(v*2+t*3))+.25*Math.sin(t*28+v*4)+.32*rnd():(rnd()-.5)+.17*Math.sin(t*4+1.3*Math.sin(v*6))+.13*Math.cos(7*v-4*t)
+   const l=Math.round(Math.min(255,222+grain*(preset<3?61:27)))
+   bytes[k]=bytes[k+1]=bytes[k+2]=l;bytes[k+3]=255
+  }
+  const texture=new T.DataTexture(bytes,n,n,T.RGBAFormat)
+  texture.wrapS=texture.wrapT=T.RepeatWrapping
+  texture.magFilter=T.LinearFilter;texture.minFilter=T.LinearMipmapLinearFilter
+  texture.generateMipmaps=true;texture.anisotropy=4;texture.needsUpdate=true
+  finishes.set(color,new T.MeshStandardMaterial({color,map:texture,bumpMap:texture,bumpScale:flow?.008:.019,roughness:flow?.43:.95}))
+ }
+ o.material=finishes.get(color);return o
+}
+function basinDetail(id){
+ if(diorama.has(id))return diorama.get(id)
+ const g=new T.Group();g.name=id
+ const B=(...p)=>basinFinish(shape(g,...p),p[6])
+ const concrete=0xc5c4bb,grey=0xaaa99e,panel=0x2b6c67,reed=0x7e954e
+ let seed=87
+ const rnd=()=>((seed=(Math.imul(seed,1664525)+1013904223)>>>0)/4294967296)
+ const wedge=(profile,depth,material,x,y,z,angle=0)=>{
+  const polygon=new T.Shape()
+  profile.forEach(([u,v],i)=>i?polygon.lineTo(u,v):polygon.moveTo(u,v))
+  polygon.closePath()
+  const geo=new T.ExtrudeGeometry(polygon,{depth,bevelEnabled:false})
+  geo.translate(0,0,-depth/2)
+  const o=B(x,y,z,1,1,1,material,geo);o.rotation.y=angle
+ }
+ const abutment=(x,h,z,w,d)=>{
+  B(x,h/2-.035,z,w,h+.07,d,concrete)
+  B(x,h+.025,z,w+.065,.06,d+.046,white)
+  B(x,.038,z,w+.011,.084,d+.008,grey)
+ }
+ const fence=(x,y,z,w)=>{
+  const n=Math.ceil(w/.27)
+  for(let i=0;i<=n;i++)B(x-w*.5+w*i/n,y+.099,z,.013,.197,.014,steel)
+  for(let j=1;j<=2;j++)B(x,y+j*.095,z,w+.013,.013,.013,j===2?white:steel)
+ }
+ B(0,-.38,0,6,.59,5,soil)
+ B(0,-.044,0,id==='levee'?2.35:3.22,.087,4.994,water)
+ for(let side of [-1,1]){
+  const high=id==='levee'
+  if(!high){
+   B(side*2.314,.119,0,1.37,.425,5,soil)
+   B(side*2.314,.337,0,1.37,.048,5,lawn)
+  }
+  if(high){
+   const profile=[[1.032,-.085],[1.95,.963],[2.455,.963],[3,.02],[3,-.085]]
+   wedge(profile.map(([x,y])=>[x*side,y]),5,soil,0,0,0)
+   const top=profile.slice(0,4).map(([x,y])=>[x*side,y+.045])
+   wedge([...top,...profile.slice(0,4).reverse().map(([x,y])=>[x*side,y])],5.001,reed,0,0,0)
+  }else{
+   B(side*1.48,.136,0,.197,.642,5,id==='bank'?grey:reed).rotation.z=-side*.69
+   if(id==='bank')for(let k=0;k<14;k++)for(let j=0;j<5;j++)
+    B(side*(1.18+j*.078),.017+j*.087,-2.322+k*.357,.135,.113,.343,j?concrete:grey).rotation.z=-side*.724
+   B(side*2.36,.366,0,.375,.016,4.999,0xbdb59f)
+   for(let k=0;k<135;k++){
+    const z=rnd()*4.86-2.43,x=side*(rnd()*.432+1.68)
+    if((id==='pipeGate'||id==='sluice')&&Math.abs(z)<1.64)continue
+    const h=.015+.076*rnd()
+    B(x,.36+h/2,z,.016,h,.02,k%3?reed:0x566d33).rotation.z=rnd()-.5
+   }
+  }
+ }
+ for(let i=0;i<126;i++){
+  const x=2.34*rnd()-1.17,z=4.91*rnd()-2.455
+  B(x,.002,z,.012,.003,.048+.135*rnd(),i%5?0x619eab:0x92c2c5).rotation.y=.18*Math.sin(z*7.28+x)
+ }
+ if(id==='sluice'||id==='weir'){
+  const h=id==='sluice'?1.58:.78
+  for(const x of [-1.36,0,1.36])abutment(x,h,0,.222,.736)
+  for(const x of [-.68,.68]){
+   B(x,h*.286,0,1.166,h*.623,.112,panel)
+   for(let j=1;j<=4;j++)B(x,.128*h*j,.07,1.159,.036,.056,steel)
+   for(const side of [-1,1])B(x+.428*side,h*.29,.076,.037,h*.56,.046,steel)
+   B(x,h*.754,0,.054,h*.526,.054,steel)
+   B(x,h+.16,0,.42,.209,.28,0x356174)
+   B(x,h+.282,0,.479,.044,.326,grey)
+  }
+  B(0,h+.062,.312,3.02,.079,.291,concrete);fence(0,h+.101,.45,3.01)
+  if(id==='sluice')for(const sign of [-1,1]){
+   B(sign*2.21,.76,0,1.58,1.523,.82,soil)
+   B(sign*2.21,1.56,0,1.58,.08,.866,lawn)
+   for(let z of [-1,1]){
+    wedge([[.4*z,.031],[.4*z,1.583],[1.71*z,.321],[1.71*z,.031]],1.58,soil,sign*2.21,0,0,-Math.PI/2)
+    B(sign*2.21,.977,z*1.055,1.58,.083,1.839,lawn).rotation.x=z*.766
+   }
+  }
+ }
+ if(id==='pipeGate'){
+  for(const side of [-1,1]){
+   B(side*1.79,.592,0,2.395,1.25,1.112,soil)
+   for(let z of [-1,1]){
+    B(side*1.792,.578,z*1.088,2.394,.179,1.604,lawn).rotation.x=z*.835
+    wedge([[.54*z,.021],[.54*z,1.22],[1.65*z,.021]],2.39,soil,1.791*side,0,0,-Math.PI/2)
+   }
+   abutment(side*.567,.739,.17,.149,3.025)
+  }
+  B(0,.761,.17,1.3,.13,3.15,concrete)
+  B(0,.987,0,1.275,.46,1.113,soil)
+  B(0,1.245,0,6,.062,1.174,lawn)
+  B(0,.358,-1.32,1,.71,.066,shadow)
+  for(const s of [-1,1])B(.466*s,.652,1.575,.067,1.366,.117,steel)
+  B(0,1.305,1.575,1.066,.09,.116,steel)
+  B(0,.882,1.575,.061,.878,.062,steel)
+  B(0,.593,1.575,.917,.319,.056,panel)
+ }
+ if(id==='pump'){
+  B(0,.16,-.41,2.33,.37,1.927,grey)
+  B(0,.916,-.509,2.182,1.176,1.592,concrete)
+  B(0,1.526,-.509,2.297,.107,1.711,steel)
+  B(.37,1.717,-.587,.846,.298,.614,white)
+  for(let i=-3;i<=3;i++)B(.37+i*.099,1.712,-.268,.05,.184,.028,steel)
+  for(const x of [-.762,0,.762]){
+   B(x,1.017,.301,.55,.51,.05,0x36515a)
+   B(x,1.017,.332,.022,.511,.016,white)
+   B(x,.197,.797,.602,.483,.866,concrete)
+   B(x,.152,1.239,.456,.316,.018,shadow)
+   for(let j=-2;j<3;j++)B(x+j*.081,.155,1.26,.021,.314,.029,steel)
+   B(x,.017,1.608,.437,.035,.735,0x84c0c5)
+  }
+  for(let sign of [-1,1])fence(sign*.945,.455,.92,.364)
+ }
+ if(id==='fish'||id==='bed'){
+  const fish=id==='fish'
+  if(!fish){
+   B(0,.041,0,2.716,.278,.51,concrete)
+   for(let j=-6;j<=6;j++)B(j*.204,.186,0,.19,.012,.509,grey)
+   for(let j=0;j<140;j++){
+    const s=.06+.094*rnd()
+    B(rnd()*2.44-1.22,.012,.391+rnd()*.69,s,s*.63,s*1.21,j%3?grey:stone,rock).rotation.y=j
+   }
+  }else{
+   B(-.506,.28,0,1.994,.72,.588,concrete)
+   for(let k=0;k<10;k++){
+    const z=k*.38-1.714,h=.748-.078*k
+    B(.837,h*.5-.04,z,.682,h+.07,.4,water)
+    for(const x of [.477,1.202])B(x,h*.5+.01,z,.11,h+.29,.392,concrete)
+    B(.837+(k%2?1:-1)*.081,h+.018,z+.108,.478,.12,.075,grey)
+   }
+   B(-.447,.28,-1.397,1.732,.696,2.183,water)
+   for(const sign of [-1,1])B(1.38*sign,.336,-1.397,.249,.748,2.199,concrete)
+   B(.817,.312,-2.204,.77,.786,.584,water)
+  }
+ }
+ diorama.set(id,g);return g
+}
+
 function build(id,land=false){
  const g=new T.Group();g.name=id;const b=(...a)=>shape(g,...a)
  if(!land){
@@ -123,15 +283,62 @@ search.addEventListener('input',()=>{
  if(hits.length&&!finder.querySelector('a'))finder.replaceChildren()
  for(const i of hits)finder.append(link(i))
 })
+const parentLink=document.createElement('a')
+parentLink.className='btn basinBack';$('#worksName').after(parentLink)
 const quick=$('#worksNav');for(const item of items)quick.append(link(item))
 $('#study').append(quick.cloneNode(true));$('#study').lastChild.id='worksIndex'
-let renderer,scene,cam,g,dist,theta,phi,last
+const details={
+ bank:['岸の表面',[-1.32,.19,.04],.73,.395,4.48],
+ levee:['堤防の断面',[2.087,.465,2.494],-.18,.355,4.83],
+ sluice:['堤防と水門',[1.22,.78,0],-.53,.381,5.55],
+ pipeGate:['函渠の開口',[0,.411,1.31],.157,.235,4.03],
+ weir:['ゲート',[.677,.411,.041],.52,.336,4.17],
+ pump:['排水機場の正面',[0,.673,.875],-.49,.45,4.35],
+ bed:['川を横切る部分',[0,.129,.12],.373,.781,4.81],
+ fish:['魚の通り道',[.82,.414,.142],-.465,.73,5.6]
+}
+const cue=document.createElement('button'),dot=document.createElement('span')
+cue.type='button';cue.className='basinFocus'
+dot.className='basinDot';dot.setAttribute('aria-hidden','true')
+$('#nearW').before(cue);stage.append(dot)
+let renderer,scene,cam,g,dist,theta,phi,last,detail,focused=false,center=[0,.65,0]
+function choose(focus){
+ focused=focus;dot.hidden=!focus
+ cue.setAttribute('aria-pressed',String(focus));cue.hidden=!detail
+ if(focus){
+  const [label,aim,x,y,d]=detail
+  center=aim;theta=x;phi=y;dist=d;cue.textContent='全体を見る'
+ }else{
+  center=[0,detail ? .09 : .65,0];theta=g.name==='pipeGate'?.328:.54;phi=g.name==='fish'?.681:.49
+  dist=detail?10.1:11.3
+  cue.textContent=detail?detail[0]+'を拡大':''
+ }
+ draw()
+}
+cue.onclick=()=>choose(!focused)
+
+
+function resizeBasin(){
+ if(!renderer||!g||!stage.clientWidth||!stage.clientHeight)return
+ const w=stage.clientWidth,h=stage.clientHeight
+ const scale=Math.min(window.devicePixelRatio||1.35,1800/w,1400/h)
+ renderer.setSize(Math.round(w*scale),Math.round(h*scale),false)
+ cam.aspect=w/h;cam.updateProjectionMatrix()
+ draw()
+}
+new ResizeObserver(resizeBasin).observe(stage)
 function draw(){
- cam.position.set(dist*Math.cos(phi)*Math.sin(theta),.65+dist*Math.sin(phi),dist*Math.cos(phi)*Math.cos(theta));cam.lookAt(0,.65,0);renderer.render(scene,cam)
+ const [x,y,z]=center
+ const radius=dist*(focused?1:Math.max(1,1.27/cam.aspect))
+ cam.position.set(x+radius*Math.cos(phi)*Math.sin(theta),y+radius*Math.sin(phi),z+radius*Math.cos(phi)*Math.cos(theta))
+ cam.lookAt(x,y,z);renderer.render(scene,cam)
 }
 function route(){
  if(location.hash.split('/')[0]!=='#works')return
  const item=items.find(i=>i.id===location.hash.split('/')[1])||items[0]
+ const parent=item.group==='災害'?'disaster':item.group==='砂防'?'sabo':'river'
+ parentLink.textContent='← '+({river:'河川・護岸',disaster:'災害復旧',sabo:'砂防'})[parent]
+ parentLink.href='#field/'+parent
  $('#worksName').textContent=item.name
  $('#wf').textContent=item.fact;$('#wp').textContent=item.point
  $('#wSource').textContent=item.page;$('#wSource').href=item.url
@@ -139,9 +346,11 @@ function route(){
  for(const a of quick.children)a.setAttribute('aria-current',String(a.hash===location.hash))
  if(!renderer){
   try{renderer=new T.WebGLRenderer({antialias:true,alpha:true})}catch{stage.textContent='3D表示を利用できません。下の出典から確認してください。';return}
-  renderer.setSize(1040,670,false);renderer.outputColorSpace=T.SRGBColorSpace;stage.append(renderer.domElement)
+  renderer.shadowMap.enabled=true;renderer.shadowMap.type=T.PCFSoftShadowMap
+  renderer.outputColorSpace=T.SRGBColorSpace;stage.append(renderer.domElement)
   scene=new T.Scene();scene.add(new T.HemisphereLight(0xfff8ee,0xaba791,1.93))
-  const sun=new T.DirectionalLight(0xfff2de,2.35);sun.position.set(-3,8,3);scene.add(sun)
+  const sun=new T.DirectionalLight(0xfff2de,2.35);sun.position.set(-4,8,4);sun.castShadow=true;sun.shadow.mapSize.set(1024,1024)
+  sun.shadow.normalBias=.004;sun.shadow.bias=-.00024;scene.add(sun)
   cam=new T.PerspectiveCamera(36,1040/670,.01,80)
   stage.onpointerdown=e=>{last=[e.clientX,e.clientY];stage.setPointerCapture(e.pointerId)}
   stage.onpointermove=e=>{if(!last)return;theta-=(e.clientX-last[0])*.012;phi=Math.max(.1,Math.min(1.42,phi+(e.clientY-last[1])*.009));last=[e.clientX,e.clientY];draw()}
@@ -150,7 +359,11 @@ function route(){
   $('#farW').onclick=()=>{dist=Math.min(16,dist+1);draw()}
  }
  if(g)scene.remove(g)
- g=window.basinModel=build(item.id);scene.add(g);theta=.54;phi=.49;dist=11.3;draw()
+ const waterway=item.group==='河川'
+ g=window.basinModel=waterway?basinDetail(item.id):build(item.id)
+ scene.add(g);detail=details[item.id];choose(false);resizeBasin()
+ const link=quick.querySelector('[aria-current="true"]')
+ if(link&&quick.scrollWidth>quick.clientWidth)quick.scrollLeft+=link.getBoundingClientRect().left-quick.getBoundingClientRect().left-30
 }
 window.addEventListener('hashchange',route);route()
 })()

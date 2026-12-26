@@ -1,0 +1,70 @@
+#field.revetVisit #siteButtons .revetStart{display:inline-flex;align-items:center;border:1px solid #cfb163;background:#ffe7a2;color:#2f3723;font-size:14px;min-height:44px;padding:8px 13px;border-radius:23px;text-decoration:none;font-weight:700;white-space:nowrap}
+#field.revetVisit .hillPins .revetOption{right:12px;top:91%;transform:translateY(-50%);left:auto;background:#20493f;color:white;border-color:white}
+#field.revetVisit .hillPins .revetOption:nth-last-child(2){right:145px}
+#field.revetVisit .hillPins .revetOption:after{content:' ›'}
+#field.revetVisit .revetCompare{display:flex;gap:6px;max-width:660px}
+#field.revetVisit .revetCompare button{background:#fffefa;min-height:44px;color:#1f443e;flex:1;min-width:0;padding:5px;border:1px solid #c0cec7;border-radius:10px;font-weight:bold;font-size:14px}
+#field.revetVisit .revetCompare button[aria-pressed=true]{background:#20493f;color:white}
+#field.revetVisit .revetAsk{border-radius:10px;background:#ffefc3;margin:7px 0}
+#field.revetVisit .revetAsk summary{padding:12px;cursor:pointer;font-weight:bold;min-height:44px;font-size:15px}
+#field.revetVisit .revetAsk p{margin:0}
+#field.revetVisit .revetAsk .hillSource{margin-top:0}
+@media(max-width:680px){
+ #field.revetVisit .hillPins .revetOption{font-size:13px;right:6px;padding:6px}
+ #field.revetVisit .hillPins .revetOption:nth-last-child(2){right:113px}
+ #field.revetVisit .hillSelect{display:grid;grid-template-columns:repeat(3,minmax(0,1fr)) minmax(52px,.8fr);gap:4px}
+ #field.revetVisit .hillSelect button{font-size:13px;padding:4px;white-space:normal}
+ #field.revetVisit .hillSelect .hillBack{grid-area:1/4/3/5;height:100%;margin:0}
+ #field.revetVisit .revetCompare{gap:3px}
+ #field.revetVisit .revetCompare button{font-size:13px;padding:4px}
+ #field.revetVisit .mtnTabs{grid-template-columns:repeat(2,minmax(0,1fr))}
+ #field.revetVisit .mtnSections:not([hidden]){grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+#field.revetVisit:has(.hillBrief:not([hidden])) .revetStart{display:none}
+#field.revetVisit .revetHead,#field.revetVisit .revetFurther{display:flex;align-items:center;gap:5px}
+#field.revetVisit .revetHead strong{font-size:16px;margin-right:auto;line-height:1.35}
+#field.revetVisit .revetFurther .hillSource{flex:1}
+#field.revetVisit .revetStages{display:grid;gap:5px;grid-template-columns:repeat(8,minmax(0,1fr))}
+#field.revetVisit :is(.revetHead,.revetStages) button{min-height:44px;min-width:44px;border-radius:10px;border:1px solid #b6c7bd;background:#fffefb;font-size:14px;color:#26483e;font-weight:bold;padding:5px}
+#field.revetVisit .revetStages button[aria-current],#field.revetVisit .revetHead .revetNext{background:#194f43;color:white}
+#field.revetVisit .revetHead button:disabled{opacity:.47}
+#field.revetVisit .revetTrack{appearance:none;-webkit-appearance:none;cursor:pointer;border:0;min-height:44px;background:transparent;width:100%;margin:2px 0;padding:0 4px;box-sizing:border-box;touch-action:pan-y;display:block}
+.revetTrack::-webkit-slider-runnable-track{height:7px;background:linear-gradient(to right,#225b51 var(--played),#dee4d8 var(--played));border-radius:6px}
+.revetTrack::-moz-range-track{height:7px;background:#dee4d8;border-radius:6px}
+.revetTrack::-moz-range-progress{height:7px;background:#225b51;border-radius:6px}
+.revetTrack::-webkit-slider-thumb{appearance:none;-webkit-appearance:none;width:43px;height:40px;margin-top:-17px;border:0;background:transparent url(時間のヘルメット.svg) center/contain no-repeat}
+.revetTrack::-moz-range-thumb{width:43px;height:40px;border:0;background:transparent url(時間のヘルメット.svg) center/contain no-repeat}
+@media(max-width:840px){
+ #field.revetVisit .revetStages{grid-template-columns:repeat(4,minmax(0,1fr));gap:4px}
+ #field.revetVisit .revetStages button{font-size:13px;padding:4px;line-height:1.3}
+ #field.revetVisit .revetHead strong{font-size:14px}
+}
+@media(forced-colors:active){#field.revetVisit .revetTrack{appearance:auto}}
+
+@media(max-width:365px){
+ #field.revetVisit .revetStages button{font-size:12.5px;padding:3px 2px;text-wrap:balance}
+}
+#field.revetVisit .hillPins .revetOption:nth-last-child(2){right:calc(5.4em + 24px)}
+#field.revetVisit .hillPins button{min-width:44px}
+#field.revetVisit .revetProfiles{width:100%;max-width:520px;box-sizing:border-box;margin:10px 0 12px;padding:9px;background:#f9f6ec;border-radius:14px;grid-column:1/-1}
+#field.revetVisit .revetProfiles .revetCross{width:100%;max-width:412px;margin:8px auto}
+#field.revetVisit .revetCross svg{width:100%;display:block;border-radius:8px;background:#e9f4f4}
+#field.revetVisit .revetProfiles small{color:#5d4d38;font-size:13px;display:block;line-height:1.5}
+#field.revetVisit .revetProfiles p{margin:6px 0 0;font-size:15px;line-height:1.6}
+#works #basinStage{aspect-ratio:1.55;overflow:hidden}
+#works #basinStage canvas{width:100%;height:100%}
+#works .chips>button,#worksNav a,#works .basinBack{min-height:44px;display:inline-flex;align-items:center;justify-content:center;box-sizing:border-box}
+#works .chips>button{min-width:44px}
+@media(max-width:740px){
+ #works #basinStage{aspect-ratio:1.14;margin-inline:-2.7vw}
+ #works>.row{gap:8px}
+ #works>.row h1{margin:0;font-size:22px}
+ #works .basinBack{margin-left:auto}
+ #worksNav{margin:10px 0 12px;scrollbar-width:thin}
+}
+#field.revetVisit .revetFurther{flex-wrap:wrap;margin-top:12px}
+#field.revetVisit .revetFurther .hillSource{flex:1 1 240px;margin-top:0}
+@media(max-width:660px){
+ #field.revetVisit .revetFurther{display:grid;grid-template-columns:minmax(0,1fr)}
+ #field.revetVisit .revetFurther .hillSource{width:100%;min-height:44px}
+}

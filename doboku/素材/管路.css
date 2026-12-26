@@ -1,0 +1,35 @@
+body.duct main{max-width:1120px}
+.ductHead,.scrub,.ductNav,.docTop,.tools{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px}
+.ductHead{margin:5px 0 14px}.ductHead h1{font:700 clamp(19px,2.2vw,29px)/1.5 var(--min,serif);margin:0}.ductHead h1 span{display:inline-block;color:#80501a}
+#lesson{min-height:44px;max-width:100%;padding:6px 14px;border:1px solid #aec4b8;border-radius:9px;background:#fffdf5;color:#154638;font-weight:700}
+#ductScene{width:var(--display,100%);margin-left:calc((100% - var(--display,100%))/2);height:clamp(350px,min(57vh,51vw),780px);position:relative;overflow:hidden;cursor:grab;touch-action:pan-y;background:#1e3831;color:white;isolation:isolate}
+#ductScene:active{cursor:grabbing}#ductScene canvas{width:100%;height:100%;display:block}#ductScene>*:not(canvas){position:absolute;pointer-events:none}
+#loading{inset:42% 5% auto;text-align:center}
+#callout{background:#fffdf1;color:#13392e;line-height:1.55;padding:10px 15px;border-radius:16px;box-shadow:0 4px 14px #18252229;font-size:clamp(14px,1.1vw,17px);font-weight:700;width:max-content;max-width:min(355px,40%)}
+#callout:after{position:absolute;content:"";left:var(--arrow);top:99%;border:8px solid transparent;border-top:14px solid #fffdf1}
+#legend{bottom:9px;left:14px;background:#182d29c9;padding:3px 10px;border-radius:7px;font-size:12px}
+#where{width:30px;height:30px;box-shadow:0 0 0 3px white,0 2px 11px #14221f77;border:4px solid #ce3327;border-radius:50%;transform:translate(-50%,-50%)}
+#obj{line-height:1.45;padding:5px 10px;background:#173f34ee;font-size:14px;border-radius:8px;white-space:nowrap}
+.scrub,.copy{max-width:870px;margin:auto}.scrub{flex-wrap:nowrap;padding:13px 0}
+#cursor{flex:1;min-width:100px;padding:0;margin:0}#timer{white-space:nowrap;font-size:14px;font-variant-numeric:tabular-nums}
+#play{min-width:88px;background:#165741;color:white;border-radius:24px;min-height:44px}
+#issue{font-size:clamp(19px,1.9vw,24px);line-height:1.55}.copy p{margin:8px 0 14px}#asideTip{background:#f3eedc;padding:9px 13px;border-radius:11px;color:#305341;font-weight:700}
+#proof{display:block;background:var(--tint);color:var(--doc);border:0;box-shadow:inset 4px 0 0 var(--doc);text-align:left;margin:12px 0 18px;width:100%;padding:11px 14px;line-height:1.65}#proof:after{content:'　原文を見る ›';white-space:nowrap}
+.copy details{padding:10px 0;border-top:1px solid #d8d8cb}.copy summary{cursor:pointer;font-weight:bold}.ductNav{padding:20px 0 40px}
+#original{padding:0;max-height:100dvh;height:100dvh;width:min(760px,100%);max-width:100%;margin:0 0 0 auto;background:#fffaf0;color:#183b32;border:0}
+#original::backdrop{background:#102b278a}.docTop{padding:8px 16px;background:#824615;color:white;height:58px}.docTop button{color:#683402}
+#original .readBody{height:calc(100dvh - 58px);padding:16px;overflow:auto;overflow-wrap:anywhere}#original .readBody h2{font-size:19px}
+#viewport{overflow:auto;max-height:41dvh;min-height:180px;border:1px solid #ccc2af;background:#fff;overscroll-behavior:contain}
+#folio{position:relative;width:126%;margin:0}#folio.wide{width:1100px;min-width:160%}
+#photo{display:block;width:100%;height:auto}#folio i{position:absolute;outline:3px solid #d23c24}
+.tools{margin:12px 0}.tools button{min-height:42px}.readBody p,.readInfo{font-size:14px}
+@media(max-width:760px){
+ .duct .limits span{font-size:11px}.duct .limits{padding:6px 0;gap:3px}.ductHead{gap:7px;margin-bottom:9px}.ductHead h1{font-size:17px}
+ #lesson{width:100%;font-size:15px}#ductScene{height:clamp(280px,86vw,48vh)}
+ #callout{max-width:65%;padding:7px 10px;font-size:13px}
+ #legend{bottom:6px;font-size:10px;left:7px}#obj{font-size:12px}#where{height:23px;width:23px;border-width:3px}.scrub{gap:8px;padding:8px 0}
+ #original .readBody{padding:11px}#timer{font-size:12px}.copy{font-size:15px}
+}
+
+#duct{padding:0!important;box-shadow:none!important;border:none!important;background:none!important}
+#obj:after{content:"";display:block;width:2px;height:23px;position:absolute;left:50%;top:var(--stem);background:white;box-shadow:0 0 2px #0006}

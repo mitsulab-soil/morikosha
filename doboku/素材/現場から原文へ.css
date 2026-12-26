@@ -1,0 +1,62 @@
+:root{--doc:#315f52;--tint:#e7f1e8}
+[data-doc-group="1"]{--doc:#464478;--tint:#efedfa}
+[data-doc-group="2"]{--doc:#12634f;--tint:#e3f3e9}
+[data-doc-group="3"]{--doc:#844411;--tint:#fff0d7}
+[data-doc-group="4"]{--doc:#814366;--tint:#f9ebf3}
+[data-doc-group="5"]{--doc:#355b26;--tint:#edf4e2}
+[data-doc-group="6"]{--doc:#08577e;--tint:#e4f3fb}
+[data-doc-group="7"]{--doc:#903828;--tint:#ffebe4}
+[data-doc-group="8"]{--doc:#88420c;--tint:#fff0df}
+[data-doc-group="9"]{--doc:#155f64;--tint:#e1f1f2}
+#bookTypes button[data-doc-group]{border:1px solid var(--doc);color:var(--doc);background:var(--tint);box-shadow:none;line-height:1.4;min-height:41px}
+#bookTypes button[data-doc-group][aria-pressed=true],#reader[data-doc-group] .readerHead{background:var(--doc);color:white}
+#reader[data-doc-group] .readerHead button{background:#fffef8;color:var(--doc)}
+#library section[data-doc-group] h2{border-color:var(--doc);color:var(--doc)}
+#library section[data-doc-group] .recent{background:var(--tint);border-color:var(--doc)}
+#library section[data-doc-group] .recent :is(a,b){color:var(--doc)}
+#field #siteRef[data-doc-group]{text-decoration:none;border-radius:12px;background:var(--tint);color:var(--doc);padding:8px 13px;font-weight:700;box-shadow:inset 4px 0 0 var(--doc)}
+#reader .pieceTitle{font-weight:700;color:var(--doc);font-size:15px;line-height:1.6}
+#reader .lawStamp,#reader .readInfo small{display:block;overflow-wrap:anywhere;font-size:12px;line-height:1.7;color:#465953}
+#reader .sourceQuote{margin:12px 0 16px}
+#reader .sourceQuote b{color:var(--doc);display:block;margin:6px 0;font-weight:700}
+#reader .sourceQuote mark{display:block;background:#fff;color:#233d33;line-height:1.87;padding:13px;border:2px solid #be3523;border-radius:7px;white-space:pre-line;overflow-wrap:anywhere;text-align:start}
+#reader .readCopy{font-size:15px;line-height:1.85;margin:9px 0 14px}
+#reader .snippetView{max-width:100%;overflow:auto}
+#reader .snippet{background:#fff;padding:4px;border-radius:4px;border:2px solid #be3523;width:100%;cursor:zoom-in;display:block;transform:none}
+#reader .snippet.wide{width:1150px;max-width:none;cursor:zoom-out}
+#reader .snippet img{display:block;width:100%}
+body dialog .sourceAside{display:flex;gap:10px;align-items:center;flex-shrink:0;line-height:1.5;background:var(--tint);color:#1c3933;margin:8px 0 13px;padding:11px 13px;border-radius:13px;box-sizing:border-box;min-width:0;max-width:100%;text-align:left;letter-spacing:0;white-space:normal}
+body dialog .sourceAside>i{display:block;position:relative;inset:auto;width:56px;height:56px;flex:0 0 56px;background:url(ツギとゲンの足どり.webp) 72.72727% 100%/1200% 200% no-repeat;border:0;transform:none}
+body dialog .sourceAside b{display:inline;color:var(--doc);font-size:13px;font-weight:700}
+body dialog .sourceAside .paperTag{display:inline-block;color:#fff;background:var(--doc);padding:2px 9px;margin:0 9px 3px 0;font:700 12px/1.55 system-ui;border-radius:6px}
+body dialog .sourceAside .briefTip{font:600 15px/1.65 system-ui;color:#18392e;overflow-wrap:anywhere;margin:1px 0 0}
+body dialog.pavProof .sourceAside{margin:4px 0;padding:7px 12px}
+body dialog .sourceAside>div{min-width:0}
+#reader #docTitle{font-size:clamp(18px,2.5vw,23px);line-height:1.52}
+@media(max-width:650px){
+ body dialog .sourceAside{padding:9px 10px;gap:5px}
+ body dialog .sourceAside>i{width:45px;height:45px;flex-basis:45px}
+ body dialog .sourceAside .briefTip{font-size:14px;line-height:1.52}
+ #field #siteRef[data-doc-group]{font-size:12.5px;padding:7px 9px}
+}
+@media(max-height:540px){body dialog .sourceAside>i{display:none}body dialog .sourceAside{padding:6px;font-size:12px;max-height:85px;overflow:auto}}
+/* ブラウザのrangeを保持。数値入力用のスライダーは対象外。 */
+input.helmetTime:is(#cursor,#sectionTime){appearance:none;-webkit-appearance:none;cursor:pointer;box-shadow:none;border:0;background:transparent;outline-offset:3px;min-height:46px;height:46px;margin:0;padding:0 3px;min-width:90px;box-sizing:border-box;--played:0%}
+input.helmetTime:is(#cursor,#sectionTime):focus-visible{outline:3px solid #c27816}
+input.helmetTime::-webkit-slider-runnable-track{height:8px;border-radius:10px;background:linear-gradient(90deg,#1e6552 var(--played),#d3dfd5 var(--played));box-shadow:inset 0 0 0 1px #30523c26}
+input.helmetTime::-moz-range-track{height:8px;background:#d3dfd5;border-radius:10px}
+input.helmetTime::-moz-range-progress{height:8px;background:#1e6552;border-radius:10px}
+input.helmetTime::-webkit-slider-thumb{appearance:none;-webkit-appearance:none;width:44px;height:41px;margin-top:-18px;border:none;background:transparent url(時間のヘルメット.svg) center/contain no-repeat;filter:drop-shadow(0 2px 1px #6c572c38)}
+input.helmetTime::-moz-range-thumb{width:44px;height:41px;border:none;background:transparent url(時間のヘルメット.svg) center/contain no-repeat}
+@media(prefers-reduced-motion:no-preference){input.helmetTime:active::-webkit-slider-thumb{transform:translateY(-2px) rotate(-6deg)}}
+@media(forced-colors:active){input.helmetTime:is(#cursor,#sectionTime){appearance:auto}}
+
+:is(#books,#law) .refGuide{display:flex;gap:4px 18px;flex-wrap:wrap;margin:14px 0;align-items:center;border-block:1px solid #cdd7cb;padding:8px 0}
+:is(#books,#law) .refGuide a{display:inline-block;color:#175342;font-size:15px;font-weight:bold;text-underline-offset:4px;padding:8px 0}
+:is(#books,#law) .refGuide a:last-child::before{display:inline-block;content:'';width:8px;height:8px;border-radius:50%;background:#dd781b;margin-right:5px}
+
+[data-doc-group="10"]{--doc:#755420;--tint:#fff0da}
+[data-doc-group="11"]{--doc:#30596b;--tint:#e8f1f4}
+[data-doc-group="12"]{--doc:#485f2e;--tint:#eff4e1}
+body dialog .sourceAside[data-speaker="ツギ"]>i{background-position-y:0}
+body dialog.pavProof .formTip[hidden]{display:none!important}
