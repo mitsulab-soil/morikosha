@@ -1,0 +1,27 @@
+<!doctype html><html lang="ja"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>VegeX 日報版｜東京の野菜の卸値と取引量｜杜工舎</title>
+<style>
+*{box-sizing:border-box}body{margin:auto;padding:4vw;max-width:900px;background:#f6f5ec;color:#183f37;font:16px/1.7 system-ui}a{color:inherit}header,form,section,nav{display:flex;gap:14px;flex-wrap:wrap;justify-content:space-between}h1{font-size:clamp(28px,6vw,54px);letter-spacing:.02em;margin:28px 0 0}label,article{flex:1 1 170px}select,article{background:white;border:1px solid #d8e1d7;padding:12px;border-radius:12px;color:inherit}select{display:block;width:100%;font-size:16px}section{margin:20px 0}strong{display:block;font-size:26px}table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}th,td{text-align:right;padding:9px 2px;border-bottom:1px solid #cadad1}th:first-child{text-align:left}td{background:linear-gradient(to right,#cae6cf var(--w),transparent var(--w)) no-repeat bottom left/100% 4px}footer{font-size:14px;margin:32px 0}summary{cursor:pointer;padding:12px 0}
+</style>
+<nav><a href="../profile.html">← 杜工舎</a> VegeX　日報版 ／ 無料</nav>
+<h1>東京の野菜、日ごとの動き。</h1><p>東京都中央卸売市場の販売結果から、26品目を比較できます。2026年7月17日〜9月14日の収録分です。</p>
+<form><label>品目<select id="crop"></select></label><label>開市日<select id="day"></select></label></form>
+<section aria-live="polite"></section>
+<h2>選んだ日までの推移</h2><p>棒の長さは各列の最大値に対する割合です。記録のない値は「—」で示します。</p>
+<table><thead><tr><th>月 / 日</th><th>卸値（円/kg）</th><th>取引量（kg）</th></tr></thead><tbody></tbody></table>
+<footer>出典　<a href="https://www.shijou-nippo.metro.tokyo.lg.jp/">東京都卸売市場日報</a>、東京都、<a href="https://creativecommons.org/licenses/by/4.0/deed.ja">CC BY 4.0</a>。杜工舎が集計・加工して利用しています。</footer>
+<script src="data.js"></script><script>
+const crop=document.querySelector('#crop'),day=document.querySelector('#day')
+market.items.forEach((x,i)=>crop.add(new Option(x.item,i)))
+market.days.forEach((x,i)=>day.add(new Option(x,i),0))
+day.selectedIndex=0
+function render(){
+ const n=+day.value,x=market.items[crop.value],keys=['price','kg'],fmt=v=>v==null?'—':v.toLocaleString('ja-JP',{maximumFractionDigits:1})
+ document.querySelector('section').innerHTML=keys.map((k,i)=>{
+ const v=x[k][n],p=x[k][n-1]
+ return '<article>'+x.item+'の'+(i?'取引量':'卸値')+'<strong>'+fmt(v)+(i?' kg':' 円/kg')+'</strong>前開市日比 '+(p&&v!=null?fmt((v/p-1)*100)+'%':'—')+'</article>'
+ }).join('')
+ const max=keys.map(k=>Math.max(1,...x[k].slice(0,n+1)))
+ document.querySelector('tbody').innerHTML=market.days.slice(0,n+1).map((d,j)=>'<tr><th scope="row">'+d.slice(5).replace('-','/')+'</th>'+keys.map((k,i)=>'<td style="--w:'+100*(x[k][j]||0)/max[i]+'%">'+fmt(x[k][j])+'</td>').join('')+'</tr>').reverse().join('')
+}
+crop.onchange=day.onchange=render;render()
+</script></html>
