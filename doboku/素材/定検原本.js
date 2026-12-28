@@ -35,7 +35,7 @@
   b.dataset.srcIndex=k;b.className='paveRef';b.textContent=meta[k].short+'　'+heading+'　'+printed+'・PDF '+page+'頁'
   b.onclick=()=>{
    document.dispatchEvent(new Event('periodic:open'))
-   el('strong').textContent=meta[k].short+'　'+heading+'　'+printed+'・PDF '+page+'頁';el('p').textContent=title+'。2026年12月27日照合。杜工舎が該当頁に赤枠を追加。'
+   el('strong').textContent=meta[k].short+'　'+heading+'　'+printed+'・PDF '+page+'頁';el('p').textContent=title+'。2026年12月27日照合。mitsulabが該当頁に赤枠を追加。'
    el('code').textContent=url;el('a').href=url;el('a').textContent='発行元の原本へ'
    el('[data-copy]').textContent='公式URLをコピー';el('[data-zoom]').textContent='拡大'
    el('[data-move]').textContent=rect.length>1?'次の赤枠':'赤枠へ'

@@ -420,7 +420,7 @@ h1,h2,h3{text-wrap:balance;word-break:auto-phrase;}
 if(window.self!==window.top){b.style.display="none";return;}
 /* 札を押して開くのはスマホ・タブレットだけ。PC では札をボタンにしない（中のリンクと二重になる。3周目 P4） */
 if(window.innerWidth<=1100){b.setAttribute("tabindex","0");b.setAttribute("role","button");b.setAttribute("aria-expanded","false");}
-b.setAttribute("aria-label","見本の札。押すと、見本についての説明と、杜工舎・料金へのリンクを開きます");
+b.setAttribute("aria-label","見本の札。押すと、見本についての説明と、mitsulab・料金へのリンクを開きます");
 function f(){b.classList.toggle("is-mini",(window.innerWidth<=1100||window.scrollY>window.innerHeight*0.6)&&!b.classList.contains("is-open"));}
 function t(){if(window.innerWidth<=1100){b.classList.toggle("is-open");b.setAttribute("aria-expanded",b.classList.contains("is-open")?"true":"false");f();}}
 /* 下の電話・メールの帯の高さを測り、札をその上に置く */

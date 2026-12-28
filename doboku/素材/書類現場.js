@@ -309,7 +309,7 @@ window.papersSite=function(host){
   ctx.drawImage(img,x,y,w,h);ctx.strokeStyle='#bf3125';ctx.lineWidth=5
   const focus=[[.008,.215,.986,.213],[.01,.308,.96,.373],[.001,.015,.993,.956],[.01,.05,.983,.91],[.007,.023,.972,.92],[.008,.025,.984,.96],[.01,.035,.98,.935],[.009,.02,.982,.968]][i]
   ctx.strokeRect(x+w*focus[0]-6,y+h*focus[1]-4,w*focus[2]+12,h*focus[3]+8)
-  ctx.fillStyle='#173933';ctx.font='bold 30px sans-serif';ctx.fillText('関東地方整備局　'+data.short+'　令和8年3月　｜　杜工舎が抜粋・赤枠を追加',31,662,1474)
+  ctx.fillStyle='#173933';ctx.font='bold 30px sans-serif';ctx.fillText('関東地方整備局　'+data.short+'　令和8年3月　｜　mitsulabが抜粋・赤枠を追加',31,662,1474)
   tex.needsUpdate=true
  }
  const views=[

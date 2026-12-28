@@ -22,7 +22,7 @@
   b.dataset.form=k;b.className='paveRef';b.textContent=meta[k].short+'　'+heading+'　PDF '+page+' / '+meta[k].total+'頁'
   b.onclick=()=>{
    active=k;document.dispatchEvent(new Event('assessment:open'))
-   el('.formTip').textContent=meta[k].note;el('strong').textContent=b.textContent;el('p').textContent=title+'。2026年12月26日取得。杜工舎が赤枠・解説を追加。'
+   el('.formTip').textContent=meta[k].note;el('strong').textContent=b.textContent;el('p').textContent=title+'。2026年12月26日取得。mitsulabが赤枠・解説を追加。'
    el('code').textContent=url;el('a').href=url;el('a').textContent='発行元の原本へ'
    el('[data-copy]').textContent='規則URLをコピー';el('[data-zoom]').textContent='拡大'
    el('[data-move]').textContent=rect.length>1?'次の赤枠':'赤枠へ'

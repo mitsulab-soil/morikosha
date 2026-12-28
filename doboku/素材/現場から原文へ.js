@@ -73,7 +73,7 @@
    paper.append(group)
   }
   if(v.revision)paper.append(node('small','施行版ID　'+v.revision,'lawStamp'))
-  paper.append(node('small','出典　'+v.issuer+'。杜工舎が該当箇所を抜粋し、見出しと改行を整え、赤枠を追加。','lawStamp'))
+  paper.append(node('small','出典　'+v.issuer+'。mitsulabが該当箇所を抜粋し、見出しと改行を整え、赤枠を追加。','lawStamp'))
  }
  window.showFieldPart=(paper,info,v,n,apply)=>{
   const special=v.id==='water',drone=v.id==='drone'
@@ -117,7 +117,7 @@
    zoom.append(pic);const scroll=node('div','','snippetView');scroll.append(zoom);wrap.append(scroll)
    const tr=node('div',t,'readCopy');wrap.append(tr)
   }
-  wrap.append(node('small','出典　'+publisher+'　PDF '+n+'頁。2026年12月26日取得。杜工舎が文字欄を抜粋して赤枠を追加。下の文は読取り用に整形。画像を押すと拡大できます。','lawStamp'))
+  wrap.append(node('small','出典　'+publisher+'　PDF '+n+'頁。2026年12月26日取得。mitsulabが文字欄を抜粋して赤枠を追加。下の文は読取り用に整形。画像を押すと拡大できます。','lawStamp'))
   paper.append(wrap)
  }
  let lastSource=null

@@ -50,7 +50,7 @@ const binder=(()=>{
   const [page,a,b,title,left,width]=recordSources[k],item=document.createElement('details')
   item.className='memoRef'
   const summary=document.createElement('summary');summary.textContent=title+'　冊子'+(page-1)+'・PDF '+page+'頁'
-  const info=document.createElement('p');info.textContent='国土交通省「市町村における災害復旧事業の円滑な実施のためのガイドライン」第2稿・令和5年4月。2026年12月26日照合。杜工舎が本文を抜粋し赤枠を追加。'
+  const info=document.createElement('p');info.textContent='国土交通省「市町村における災害復旧事業の円滑な実施のためのガイドライン」第2稿・令和5年4月。2026年12月26日照合。mitsulabが本文を抜粋し赤枠を追加。'
   const pane=document.createElement('div'),sheet=document.createElement('div'),img=new Image(),mark=document.createElement('i')
   img.alt=title+'の原本抜粋';img.src='根拠資料/ページ/記録原文'+page+'.png'
   mark.style.cssText='position:absolute;outline:2px solid #c5271e;top:'+a+'%;height:'+(b-a)+'%;left:'+left+'%;width:'+width+'%'
