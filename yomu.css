@@ -21,3 +21,4 @@ dialog.yomu-z{position:fixed;inset:0;width:100vw;max-width:none;height:100dvh;ma
 @media(max-height:560px) and (min-aspect-ratio:1/1){.yomu{--h:calc(100svh - 70px)}}
 .yomu-ichiran button[hidden]{display:none}
 @media(max-width:760px){#read .yomu-atama h2{font-size:24px}#read .yomu-atama p{font-size:13px}.yomu{--w:min(84vw,calc((100svh - 330px)*.71))}.mi figure,.tsuzuki{margin:14px 0 16px}}
+.yomu-tobu{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:10px;margin:16px auto 0;padding:0 4vw}.yomu-tobu select{min-height:46px;border:1.5px solid #1f5c47;border-radius:3px;background:#fffaf0;color:inherit;font:inherit;font-size:16px;padding:4px 12px}
