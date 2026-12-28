@@ -41,6 +41,6 @@ if(get('walk')){
  }
  document.querySelectorAll('#choices button').forEach((b,i)=>b.addEventListener('click',()=>pick(i)))
  get('entry').oninput=e=>{logs[current]=e.target.value;try{localStorage.setItem('mori-field-1',JSON.stringify(logs));saved=true}catch{saved=false}count()}
- get('export').onclick=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['まちの観察帳　杜工舎\n\n'+labels.map((x,i)=>x+'\n'+logs[i]).join('\n\n')],{type:'text/plain;charset=utf-8'}));a.download='まちの観察帳.txt';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1500)}
+ get('export').onclick=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['まちの観察帳　mitsulab\n\n'+labels.map((x,i)=>x+'\n'+logs[i]).join('\n\n')],{type:'text/plain;charset=utf-8'}));a.download='まちの観察帳.txt';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1500)}
  pick(0)
 }

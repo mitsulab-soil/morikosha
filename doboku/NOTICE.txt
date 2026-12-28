@@ -1,4 +1,4 @@
-杜工舎　自治体の土木実務ガイド　開発中
+mitsulab　自治体の土木実務ガイド　開発中
 国土地理院 標高タイル・地理院タイル（標準地図）を加工して作成。
 https://maps.gsi.go.jp/development/demtile.html
 https://maps.gsi.go.jp/development/ichiran.html
@@ -37,9 +37,9 @@ https://www.mlit.go.jp/road/sisaku/yobohozen/tenken/yobo7_16.pdf
 https://www.mlit.go.jp/road/sisaku/yobohozen/tenken/yobo7_20.pdf
 国土交通省『道路橋示方書』Ⅰ編 令和7年8月通知 PDF 10・11頁
 https://www.mlit.go.jp/road/sign/kijyun/pdf/hashikouka.pdf
-杜工舎が各PDFの頁を画像化し、画面に注目範囲の赤枠を追加。原資料の写真の画素を加工せず、元の頁と出典を併記しています。説明・3Dの模式図は杜工舎が作成。公開機関が制作・認定した教材ではありません。
+mitsulabが各PDFの頁を画像化し、画面に注目範囲の赤枠を追加。原資料の写真の画素を加工せず、元の頁と出典を併記しています。説明・3Dの模式図はmitsulabが作成。公開機関が制作・認定した教材ではありません。
 
-本文の出典　各画面に表示する国土交通省、関東地方整備局などの公表資料。公表資料を杜工舎が抜粋・整形し、着目箇所を枠で囲んでいます。
+本文の出典　各画面に表示する国土交通省、関東地方整備局などの公表資料。公表資料をmitsulabが抜粋・整形し、着目箇所を枠で囲んでいます。
 法令　e-Gov法令検索（https://laws.e-gov.go.jp/）と法令APIによる。見出し、改行、読み仮名を整理しています。
 最新掲載版が実際の設計や契約に適用されるとは限りません。現行の条文、指定された基準書、契約図書、所属自治体の取決めを確認してください。
 地図、3Dモデル、図解は実在する地点、事業、施設の設計や現状を表すものではありません。

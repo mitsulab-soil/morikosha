@@ -6,7 +6,7 @@
   const open=el('button','頁全体'),title=el('strong','赤枠で見る')
   const designation=item.stem==='002024996'
   const date=item.book?'出典　'+item.publisher+'　'+item.book:item.stem==='000258734'?'出典　国土地理院ウェブサイト「作業規程の準則」令和8年12月3日改正':designation?'国土交通省　低騒音型建設機械指定状況 バックホウ 令和8年9月現在':item.id==='inspect'||item.stem==='yobo7_2'?'国土交通省 道路局　令和6年3月・技術的助言':'関東地方整備局　令和8年3月改定・土木工事共通仕様書'
-  const credit=el('small',date+'。2026年12月'+(designation||item.book||item.stem==='000258734'||item.short&&['traffic','safety'].includes(item.id)?27:26)+'日取得。杜工舎が該当箇所を切り出し、赤枠を重ねています。')
+  const credit=el('small',date+'。2026年12月'+(designation||item.book||item.stem==='000258734'||item.short&&['traffic','safety'].includes(item.id)?27:26)+'日取得。mitsulabが該当箇所を切り出し、赤枠を重ねています。')
   host.className='siteSheet'
   img.src=item.excerpt||'根拠資料/現場の原頁/'+stem+'.png'
   img.alt=item.label+'　PDF '+n+'頁。'+(item.excerpt?'写真を除いた抜粋です。':designation?'下に容量などを抜粋しています。':'赤枠内の本文は下に掲載しています。')

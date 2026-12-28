@@ -7,7 +7,7 @@ const exhibits=[
  [['日本の町','30点の立体素材　／　980円','town.webp','town.html','収録内容を見る'],['路線バス','日本の町　／　乗りもの','town_bus.webp','town.html?exhibit=2#pack','セットを見る'],['銭湯','日本の町　／　建物','town_sento.webp','town.html?exhibit=3#pack','セットを見る'],['桜','日本の町　／　植物','town_sakura.webp','town.html?exhibit=4#pack','セットを見る'],['四季と生きもの','40点の立体素材　／　980円','seasons.webp','index.html#seasons','作品と購入先を見る']]
 ];
 const panel=document.createElement('dialog');
-panel.id='inside';panel.setAttribute('aria-label','杜工舎の島・室内展示');
+panel.id='inside';panel.setAttribute('aria-label','mitsulabの島・室内展示');
 panel.innerHTML='<div class="tour"><div class="tour-head"><button class="leave" autofocus>← 島に戻る</button><nav aria-label="建物を移動">'+names.map(n=>'<button>'+n+'</button>').join('')+'</nav></div><div class="hall"><canvas aria-hidden="true"></canvas><img alt="" hidden><button class="step back" aria-label="前の展示">←</button><button class="step forward" aria-label="次の展示">→</button></div><div class="caption"><div aria-live="polite" aria-atomic="true"><small></small><h2></h2><p></p></div><div class="routes-in"><a class="explore"></a><a class="more-in"></a></div></div><div class="dots" role="group" aria-label="作品を選ぶ"></div></div>';
 document.body.append(panel);
 const get=s=>panel.querySelector(s),tabs=[...panel.querySelectorAll('nav button')],hall=get('.hall'),canvas=get('canvas'),img=get('img');

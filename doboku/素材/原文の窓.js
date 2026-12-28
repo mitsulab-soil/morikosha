@@ -19,7 +19,7 @@
   const token=++seq
   i=0;body.classList.remove('large');body.replaceChildren()
   q('strong').textContent=title;q('a').href=url;q('code').textContent=url
-  q('small').textContent=credit+'　2026年12月26日取得。杜工舎が'+(file?'該当頁に赤枠を追加。':'抜粋し、読み仮名や改行を整えて赤枠を追加。頁番号のないWeb資料です。')
+  q('small').textContent=credit+'　2026年12月26日取得。mitsulabが'+(file?'該当頁に赤枠を追加。':'抜粋し、読み仮名や改行を整えて赤枠を追加。頁番号のないWeb資料です。')
   zoom.hidden=!file;zoom.textContent='拡大';next.hidden=true
   if(!modal.open)modal.showModal()
   if(file){

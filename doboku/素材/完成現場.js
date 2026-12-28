@@ -157,7 +157,7 @@ window.handoverSite=function(host,shared=false){
   ctx.drawImage(img,x,y,w,h);ctx.strokeStyle='#bf3125';ctx.lineWidth=5
   const focus=i===6?[.004,.734,.991,.252]:[0,0,1,1]
   ctx.strokeRect(x+w*focus[0]-6,y+h*focus[1]-4,w*focus[2]+12,h*focus[3]+8)
-  ctx.fillStyle='#173933';ctx.font='bold 30px sans-serif';ctx.fillText('関東地方整備局　'+data.short+'　令和8年3月　｜　杜工舎が抜粋・赤枠を追加',31,662,1474)
+  ctx.fillStyle='#173933';ctx.font='bold 30px sans-serif';ctx.fillText('関東地方整備局　'+data.short+'　令和8年3月　｜　mitsulabが抜粋・赤枠を追加',31,662,1474)
   tex.needsUpdate=true
  }
  function draw(t,scale,mode,turn,aligned=false){

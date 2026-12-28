@@ -395,7 +395,7 @@
       if(p.querySelector('.nk-end')) return;
       /* 屋号と、プロフィールの職名・部門名 */
       /* 第3周：値段の表記と言葉の組（（税込）・2週間ほど など）も割らない */
-      ['前金なし・2週間ほど', '杜工舎', '技術職', '部門', '（税込）', '（税別）', '98,000円', '50,000円', '20,000円', '2週間ほど', '前金なし', '月額なし'].forEach(function(w){
+      ['前金なし・2週間ほど', 'mitsulab', '技術職', '部門', '（税込）', '（税別）', '98,000円', '50,000円', '20,000円', '2週間ほど', '前金なし', '月額なし'].forEach(function(w){
         texts(p).forEach(function(t){
           var i; while(t && (i = t.data.indexOf(w)) >= 0){
             if(t.parentNode.closest('.nw-b')) break;

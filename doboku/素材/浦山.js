@@ -65,7 +65,7 @@ function cite(k){
     p.textContent=line;$('#proofBody').append(p)
    }
   }
-  $('#proofCredit').textContent='出典　独立行政法人水資源機構'+(['kanri','shogen','dam'].includes(item.source)?' 荒川ダム総合管理所':'')+'　'+evidence.checked+'取得。杜工舎が'+(pdf?'原図のみを抜粋し赤枠を追加。':'該当本文を抜粋し、改行・余白を整えて赤枠を追加。ページ番号のないWeb資料です。')
+  $('#proofCredit').textContent='出典　独立行政法人水資源機構'+(['kanri','shogen','dam'].includes(item.source)?' 荒川ダム総合管理所':'')+'　'+evidence.checked+'取得。mitsulabが'+(pdf?'原図のみを抜粋し赤枠を追加。':'該当本文を抜粋し、改行・余白を整えて赤枠を追加。ページ番号のないWeb資料です。')
   pop.showModal();pop.scrollTop=0;$('#proofBody').scrollTo(0,0)
  }
  return b

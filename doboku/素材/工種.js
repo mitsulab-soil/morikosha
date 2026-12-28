@@ -275,7 +275,7 @@ function sheet(host,ns){
  b.onclick=()=>{
  host.querySelectorAll('.refTools button').forEach(el=>el.setAttribute('aria-pressed',el===b))
  const [x,y,w,h,label,info]=charts[n],f=host.lastChild
- f.innerHTML='<div class="sheet"><div><img src="点検図版/p'+n+'.png" alt="'+label+'　原本掲載ページ"><mark></mark></div></div><div class="mini"><button>全ページを見る</button><button>赤枠を外す</button></div><figcaption>出典　国土交通省 道路局 '+ext(u+'#page='+n,name+' PDF '+n+'頁')+'　'+label+'。杜工舎が原本のページを画像化し、赤枠を重ねて部分表示。'+ext("https://www.mlit.go.jp/link.html","利用条件")+'</figcaption><div class="speak"><i></i><div><b>ゲンのポイント</b><br>'+info+'</div></div>'
+ f.innerHTML='<div class="sheet"><div><img src="点検図版/p'+n+'.png" alt="'+label+'　原本掲載ページ"><mark></mark></div></div><div class="mini"><button>全ページを見る</button><button>赤枠を外す</button></div><figcaption>出典　国土交通省 道路局 '+ext(u+'#page='+n,name+' PDF '+n+'頁')+'　'+label+'。mitsulabが原本のページを画像化し、赤枠を重ねて部分表示。'+ext("https://www.mlit.go.jp/link.html","利用条件")+'</figcaption><div class="speak"><i></i><div><b>ゲンのポイント</b><br>'+info+'</div></div>'
  const frame=f.querySelector('.sheet'),image=frame.firstChild,mark=image.querySelector('mark')
  const pic=image.querySelector('img')
  const loading=document.createElement('small');loading.setAttribute('role','status');loading.textContent='原本のページを読み込んでいます…';frame.before(loading);mark.hidden=true

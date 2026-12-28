@@ -147,7 +147,7 @@
   for(const [i,j] of ranges)block.append(el('mark',lines.slice(i,j+1).join('\n')))
   const view=el('details'),text=el('div',lines.join('\n'),'quoted')
   view.append(el('summary','この頁の本文全体を読む'),text)
-  paper.append(block,el('small','国土交通省の原本から該当行を抜粋。改行を整理し、杜工舎が赤枠を付けています。図表と前後の条件は公式原本で確認してください。'),view)
+  paper.append(block,el('small','国土交通省の原本から該当行を抜粋。改行を整理し、mitsulabが赤枠を付けています。図表と前後の条件は公式原本で確認してください。'),view)
  }
  // 保存済みの第1・2項の原頁から、現場で選択した項だけを抜き出す。
  function roadSheet(a,item,stem,u){
@@ -233,7 +233,7 @@
   heading.textContent='原本と照らし合わせる'
   if(flagged)review(flagged.failed?'直近の照会で取得できませんでした。前回保存した資料です。公式原本を確認してください。':flagged.mismatch?'施行版に差があります。現在適用される条文はe-Govで確認してください。':flagged.kind==='pdf'?'公式PDFと保存版のファイルが異なります。変更箇所と適用日は発行元で確認してください。':'掲載先または改正履歴に変更候補があります。公式原本と施行・適用日を確認してください。')
   const direct=link(u,'公式原本に移動（同じタブ）');direct.dataset.direct='true'
-  foot.append(el('small','出典　'+u),direct,el('p','表示は杜工舎による抜粋・整形です。改行、図表、読み仮名は原本と異なる場合があります。適用日と原文は必ず発行元で確認してください。'))
+  foot.append(el('small','出典　'+u),direct,el('p','表示はmitsulabによる抜粋・整形です。改行、図表、読み仮名は原本と異なる場合があります。適用日と原文は必ず発行元で確認してください。'))
   if(!dlg.open)dlg.showModal();document.documentElement.classList.add('reading');body.scrollTop=0
   const loading=el('p','該当箇所を読み込んでいます。');paper.append(loading)
   const alert=window.fieldLibrary?.news.find(item=>item.id===a.dataset.noticeKey&&item.pageUrl===u)
@@ -256,7 +256,7 @@
    img.alt='原本の該当行。上の抜粋の前後を含みます。'
    img.onerror=()=>{frame.textContent='写しを表示できません。公式原本のPDF '+alert.page+'頁をご確認ください。';toggle.hidden=true}
    frame.tabIndex=0;frame.setAttribute('aria-label','原本の該当行。拡大時は横にスクロール')
-   frame.append(img);view.append(summary,frame,toggle,el('small','国土交通省の原本から該当行を切り出し、杜工舎が赤枠を追加。前後の条件は原本で確認してください。'))
+   frame.append(img);view.append(summary,frame,toggle,el('small','国土交通省の原本から該当行を切り出し、mitsulabが赤枠を追加。前後の条件は原本で確認してください。'))
    view.ontoggle=()=>{if(view.open&&!img.hasAttribute('src'))img.src='根拠資料/通知の原文/'+alert.id+'.png'}
    toggle.onclick=()=>{const zoom=frame.classList.toggle('wide');toggle.textContent=zoom?'全体を表示':'拡大する';frame.scrollLeft=zoom?Math.max(0,(img.clientWidth-frame.clientWidth)*.08):0}
    quote.after(view)
@@ -511,7 +511,7 @@
      applyPoint(null,'ここで分かるのは点検の項目名だよ。実施の条件や方法は公式原本の本文で確認しよう。')
      const box=el('div','','quoted waterQuote')
      box.append(el('mark',section.join('\n')))
-     paper.append(box,el('small','国土交通省の目次から杜工舎が見出しを抜粋し、赤枠を追加しました。この画面には点検の手順や判定基準の本文は含まれません。'))
+     paper.append(box,el('small','国土交通省の目次からmitsulabが見出しを抜粋し、赤枠を追加しました。この画面には点検の手順や判定基準の本文は含まれません。'))
      return
     }
     // 吹付工程の各項は、見出し行から次の項の直前までを元PDF上で囲う。
@@ -633,7 +633,7 @@
      offline.dataset.direct='true'
      copy.onclick=async()=>{try{await navigator.clipboard.writeText(sourceURL);copy.textContent='コピーしました'}catch{copy.textContent='表示されたURLを選択してコピーしてください'}}
      direct.href=sourceURL
-     foot.replaceChildren(el('small','出典　国土交通省　'+sourceURL),direct,copy,el('p','杜工舎が該当部分に赤枠を追加。下のテキストは読取り用の抜粋です。実務の前に発行元で原本と改定を確認してください。'))
+     foot.replaceChildren(el('small','出典　国土交通省　'+sourceURL),direct,copy,el('p','mitsulabが該当部分に赤枠を追加。下のテキストは読取り用の抜粋です。実務の前に発行元で原本と改定を確認してください。'))
      if(n<=3){
       const part=current&&n===2&&a.dataset.site==='patrol'?Number(a.dataset.roadPart):0
       const selection=part&&[

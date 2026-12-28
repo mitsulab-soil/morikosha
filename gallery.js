@@ -12,7 +12,7 @@ let current=0, renderer, scene, camera, model, angle, pitch, frame;
 const T=window.THREE;
 function fallback(){
  running=false;cancelAnimationFrame(tick);canvas.hidden=true;$('.spin').hidden=true;still.hidden=false;
- still.src=(current===4&&cover?.src)||samples[current];still.alt=en?'Design preview':(cover?.alt||['朝麦パン店の看板','花ごよみの贈答箱','ホームページ制作例','撮影プランの見積もり画面','おしごと図鑑の表紙','日本の町の収録例','杜工舎のロゴ','杜工舎のロゴ'][current]);
+ still.src=(current===4&&cover?.src)||samples[current];still.alt=en?'Design preview':(cover?.alt||['朝麦パン店の看板','花ごよみの贈答箱','ホームページ制作例','撮影プランの見積もり画面','おしごと図鑑の表紙','日本の町の収録例','mitsulabのロゴ','mitsulabのロゴ'][current]);
 }
 let motion,finishMotion;
 const reduced=matchMedia('(prefers-reduced-motion: reduce)');
@@ -58,7 +58,7 @@ function select(i){
  model.children.forEach(o=>o.position.sub(center));
  angle=[-.35,-.32,-.33,-.4,-.42,-.52,-.28,-.4][i];pitch=[.18,.83,.22,.21,.28,.4,.18,.24][i];
  canvas.setAttribute('role','img');
- canvas.setAttribute('aria-label',en?'3D model. Drag or use arrow keys to rotate.':(cover?.alt&&i===4?cover.alt:['朝麦パン店の食パンと日の出のロゴ','花の和菓子を六つ収めた贈答箱','建築会社のWebサイト見本','見積もりアプリ','図鑑','赤いポストと植木','封蝋を押した手紙','杜工舎の印'][i])+'の3D模型。左右ドラッグ・矢印キーで回転');
+ canvas.setAttribute('aria-label',en?'3D model. Drag or use arrow keys to rotate.':(cover?.alt&&i===4?cover.alt:['朝麦パン店の食パンと日の出のロゴ','花の和菓子を六つ収めた贈答箱','建築会社のWebサイト見本','見積もりアプリ','図鑑','赤いポストと植木','封蝋を押した手紙','mitsulabの印'][i])+'の3D模型。左右ドラッグ・矢印キーで回転');
  draw();reveal();
 }
 function draw(){
@@ -90,7 +90,7 @@ function inkArt(obj,kind){
  g.fillStyle=['#a5b9a2','#72947b','#426c5e','#173e38'][k];
  g.beginPath();g.moveTo(0,768);for(let x=0;x<=768;x++)g.lineTo(x,365+k*85+74*Math.sin(x*.009+k*1.9)+12*Math.sin(x*.034+k));g.lineTo(768,768);g.fill();
  }
- g.fillStyle='#193d32';g.font='bold 58px serif';g.fillText(kind==='book'?'杜工舎の図鑑':'杜 工 舎',52,98);
+ g.fillStyle='#193d32';g.font='bold 58px serif';g.fillText(kind==='book'?'mitsulabの図鑑':'mitsulab',52,98);
  if(kind==='phone'){g.fillStyle='#fff5e3';g.fillRect(40,490,688,237);g.fillStyle='#16463b';g.font='48px sans-serif';g.fillText(en?'Estimate':location.pathname.endsWith('party.html')?'ケータリング':location.pathname.endsWith('clean.html')?'お掃除プラン':'撮影プラン',84,574);g.fillRect(86,635,590,6);g.fillStyle='#c16733';g.beginPath();g.arc(425,638,24,0,7);g.fill()}
  const map=new T.CanvasTexture(c);map.colorSpace=T.SRGBColorSpace;obj.material.map=map;
 }
